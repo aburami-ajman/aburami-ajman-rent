@@ -11,7 +11,6 @@ button{font:inherit;cursor:pointer}
 #lang img.logo{width:min(300px,70vw);border-radius:18px}
 #lang h1{color:#d4af37;font-size:26px;line-height:1.4}
 .langbtns{display:flex;gap:14px}.langbtns button{background:#d4af37;color:#111;border:0;border-radius:14px;padding:16px 42px;font-size:22px;font-weight:700}
-#lang img.barcode{width:min(220px,55vw);background:#fff;border-radius:10px;padding:6px}
 header{position:sticky;top:0;z-index:5;background:rgba(10,10,10,.94);padding:10px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #3a2f14}
 header img{width:44px;height:44px;border-radius:10px}header b{color:#d4af37;font-size:18px}
 header small{display:block;color:#b8a97e;font-size:12px}
@@ -29,16 +28,13 @@ header small{display:block;color:#b8a97e;font-size:12px}
 .avail .badge{background:#14532d;color:#4ade80}.soon .badge{background:#450a0a;color:#f87171}
 .price{color:#d4af37;font-size:24px;font-weight:800}
 .illus{color:#fbbf24;font-size:13px}
-#filters{position:fixed;bottom:0;inset-inline:0;z-index:6;background:rgba(16,14,10,.97);border-top:1px solid #3a2f14;padding:6px 8px}
 .frow{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:3px 0}.frow::-webkit-scrollbar{display:none}
 .frow button{flex:0 0 auto;background:#211d15;color:#f5ead2;border:1px solid #57491f;border-radius:999px;padding:5px 13px;font-size:14px}
 .frow button.on{background:#d4af37;color:#111;font-weight:700}
-#list{padding-bottom:110px}
-#choose{padding:18px 14px 110px;text-align:center}
+#list{padding-bottom:24px}
+#choose{padding:18px 14px 24px;text-align:center}
 #choose h2{color:#d4af37;margin:18px 0 10px}
 #choose h2:first-child{margin-top:0}
-.fwrap{display:flex;align-items:center;gap:6px}.fwrap .frow{flex:1}
-.flabel{flex:0 0 auto;color:#d4af37;font-size:13px;font-weight:700;min-width:54px;text-align:start}
 #choose .frow{justify-content:center;flex-wrap:wrap;overflow:visible}
 #choose .frow button{padding:11px 20px;font-size:17px;border-radius:14px}
 #show{background:#d4af37;color:#111;border:0;border-radius:14px;padding:14px 44px;font-size:19px;font-weight:800;margin-top:20px}
@@ -49,7 +45,6 @@ header small{display:block;color:#b8a97e;font-size:12px}
  <img class="logo" src="logo.webp" alt="AL GHAZAL">
  <h1>شقق مفروشة للإيجار في عجمان<br>Furnished Apartments for Rent in Ajman</h1>
  <div class="langbtns"><button onclick="setLang('ar')">عربي</button><button onclick="setLang('en')">English</button></div>
- <img class="barcode" src="barcode.webp" alt="Permit barcode">
 </section>
 
 <section id="main" class="hidden">
@@ -59,7 +54,6 @@ header small{display:block;color:#b8a97e;font-size:12px}
  <div id="list" class="hidden"><div id="note"></div><div id="cards"></div></div>
 </section>
 
-<div id="filters" class="hidden"><div class="fwrap"><span class="flabel" id="ltype"></span><div class="frow" id="ftype"></div></div><div class="fwrap"><span class="flabel" id="larea"></span><div class="frow" id="farea"></div></div></div>
 
 <script>
 let L='ar',U=[],selT='all',selA='all',screen='lang';
@@ -95,7 +89,7 @@ function setLang(l){L=l;document.documentElement.lang=l;document.documentElement
  $('back').textContent=T[l].back;
  history.pushState({s:'choose'},'');showChoose()}
 function showChoose(){screen='choose';selT='all';selA='all';
- $('list').classList.add('hidden');$('filters').classList.add('hidden');
+ $('list').classList.add('hidden');
  const c=$('choose');c.classList.remove('hidden');c.innerHTML='';
  const h1=document.createElement('h2');h1.textContent=T[L].what;
  const t=document.createElement('div');t.className='frow';
@@ -107,11 +101,9 @@ function showChoose(){screen='choose';selT='all';selA='all';
  [...t.children].forEach((b,i)=>b.onclick=()=>{selT=['all',...Object.keys(T[L].types)][i];selA='all';open()});
  [...a.children].forEach((b,i)=>b.onclick=()=>{selA=['all',...T[L].areas][i];selT='all';open()})}
 function showList(){screen='list';$('choose').classList.add('hidden');$('list').classList.remove('hidden');
- $('filters').classList.remove('hidden');$('note').textContent=T[L].note;
- $('ltype').textContent=T[L].what;$('larea').textContent=T[L].area;render();
- const drawF=()=>{filtersInto($('ftype'),$('farea'),()=>{});
-  [...$('ftype').children].forEach((b,i)=>b.onclick=()=>{selT=['all',...Object.keys(T[L].types)][i];drawF();render()});
-  [...$('farea').children].forEach((b,i)=>b.onclick=()=>{selA=['all',...T[L].areas][i];drawF();render()})};drawF()}
+ $('back').textContent=T[L].back;
+ const sel=[selT==='all'?T[L].all:T[L].types[selT],selA==='all'?T[L].allA:selA].join(' - ');
+ $('note').textContent=sel+' | '+T[L].note;render()}
 function render(){const t=T[L],box=$('cards');box.innerHTML='';
  const list=U.filter(u=>(selT==='all'||u.type===selT)&&(selA==='all'||areaKey(u)===selA));
  if(!list.length){box.innerHTML='<p style="text-align:center;padding:30px">'+t.none+'</p>';return}
@@ -146,6 +138,6 @@ function render(){const t=T[L],box=$('cards');box.innerHTML='';
   box.append(d)})}
 onpopstate=e=>{const s=e.state&&e.state.s;
  if(s==='list')showList();else if(s==='choose')showChoose();
- else{$('main').classList.add('hidden');$('filters').classList.add('hidden');
+ else{$('main').classList.add('hidden');
   $('lang').classList.remove('hidden');screen='lang'}};
 </script></body></html>
