@@ -1,0 +1,23 @@
+name: Organize photos
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  organize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move photos into folders
+        run: |
+          for f in photos/*__*.webp; do
+            [ -e "$f" ] || continue
+            base=$(basename "$f" .webp)
+            folder=${base%%__*}
+            num=${base##*__}
+            mkdir -p "photos/$folder"
+            git mv "$f" "photos/$folder/$num.webp"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "Organize batch 1 photos into apartment folders" || echo "No changes"
+          git push
