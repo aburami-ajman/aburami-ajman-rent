@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>شقق مفروشة للإيجار في عجمان - AL GHAZAL</title>
-<meta name="description" content="شقق مفروشة للإيجار الشهري في عجمان شامل فواتير الكهرباء والماء والإنترنت - AL GHAZAL 0542002940">
+<meta name="description" content="شقق مفروشة للإيجار الشهري في عجمان شامل فواتير الكهرباء والماء والإنترنت - AL GHAZAL">
 <link rel="icon" href="logo.webp">
 <style>
 *{box-sizing:border-box;margin:0}body{background:#0a0a0a;color:#f5ead2;font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif}
@@ -29,15 +29,12 @@ header small{display:block;color:#b8a97e;font-size:12px}
 .avail .badge{background:#14532d;color:#4ade80}.soon .badge{background:#450a0a;color:#f87171}
 .price{color:#d4af37;font-size:24px;font-weight:800}
 .illus{color:#fbbf24;font-size:13px}
-#filters{position:fixed;bottom:52px;inset-inline:0;z-index:6;background:rgba(16,14,10,.97);border-top:1px solid #3a2f14;padding:6px 8px}
+#filters{position:fixed;bottom:0;inset-inline:0;z-index:6;background:rgba(16,14,10,.97);border-top:1px solid #3a2f14;padding:6px 8px}
 .frow{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:3px 0}.frow::-webkit-scrollbar{display:none}
 .frow button{flex:0 0 auto;background:#211d15;color:#f5ead2;border:1px solid #57491f;border-radius:999px;padding:5px 13px;font-size:14px}
 .frow button.on{background:#d4af37;color:#111;font-weight:700}
-#contact{position:fixed;bottom:0;inset-inline:0;z-index:6;display:flex;height:52px}
-#contact a{flex:1;display:flex;align-items:center;justify-content:center;text-decoration:none;font-weight:800;font-size:17px}
-#wa{background:#22c55e;color:#052e12}#call{background:#d4af37;color:#111}
-#list{padding-bottom:150px}
-#choose{padding:18px 14px 150px;text-align:center}
+#list{padding-bottom:110px}
+#choose{padding:18px 14px 110px;text-align:center}
 #choose h2{color:#d4af37;margin-bottom:16px}
 #choose .frow{justify-content:center;flex-wrap:wrap;overflow:visible}
 #choose .frow button{padding:11px 20px;font-size:17px;border-radius:14px}
@@ -50,7 +47,6 @@ header small{display:block;color:#b8a97e;font-size:12px}
  <h1>شقق مفروشة للإيجار في عجمان<br>Furnished Apartments for Rent in Ajman</h1>
  <div class="langbtns"><button onclick="setLang('ar')">عربي</button><button onclick="setLang('en')">English</button></div>
  <img class="barcode" src="barcode.webp" alt="Permit barcode">
- <div>0542002940</div>
 </section>
 
 <section id="main" class="hidden">
@@ -61,10 +57,6 @@ header small{display:block;color:#b8a97e;font-size:12px}
 </section>
 
 <div id="filters" class="hidden"><div class="frow" id="ftype"></div><div class="frow" id="farea"></div></div>
-<div id="contact" class="hidden">
- <a id="wa" href="https://wa.me/971542002940"></a>
- <a id="call" href="tel:+971542002940"></a>
-</div>
 
 <script>
 let L='ar',U=[],selT='all',selA='all',screen='lang';
@@ -72,17 +64,17 @@ const T={ar:{dir:'rtl',back:'رجوع',what:'شو بدك؟',show:'عرض الش�
  types:{studio:'استديو', '1bhk':'غرفة وصالة','2bhk':'غرفتين وصالة','3bhk':'3 غرف وصالة'},
  areas:['النعيمية','الروضة','الراشدية','الكورنيش','المويهات','الصناعية'],
  avail:'متاحة الآن',from:'تتوفر',rent:'الإيجار',month:'درهم / شهر',incl:'شامل فواتير الكهرباء والماء والإنترنت',
- dep:'التأمين المسترد',com:'العمولة',permit:'رقم التصريح',illus:'صور توضيحية لنفس البناية والنوع',
- fam:'بناية عائلية',bath:'حمام',balc:'مع شرفة',note:'عجبتك شقة؟ خذ سكرين شوت إلها وابعته واتساب',
- wa:'تواصل واتساب',call:'اتصال 0542002940',upd:'آخر تحديث',ajman:'عجمان',none:'ما في شقق بهالاختيار حاليًا',
+ dep:'التأمين المسترد',permit:'رقم التصريح',illus:'صور توضيحية لنفس البناية والنوع',
+ fam:'بناية عائلية',bath:'حمام',balc:'مع شرفة',note:'عجبتك شقة؟ خذ سكرين شوت إلها',
+ upd:'آخر تحديث',ajman:'عجمان',none:'ما في شقق بهالاختيار حاليًا',
  terms:'الإيجار شهري 30 يوم - العقد يبدأ من ثاني يوم كحد أدنى'},
 en:{dir:'ltr',back:'Back',what:'What are you looking for?',show:'Show apartments',all:'All',allA:'All areas',
  types:{studio:'Studio','1bhk':'1 Bedroom + Hall','2bhk':'2 Bedrooms + Hall','3bhk':'3 Bedrooms + Hall'},
  areas:['Al Nuaimiya','Al Rawda','Al Rashidiya','Corniche','Al Mowaihat','Al Sinaeya'],
  avail:'Available now',from:'Available from',rent:'Rent',month:'AED / month',incl:'Including electricity, water and internet bills',
- dep:'Refundable deposit',com:'Commission',permit:'Permit No.',illus:'Illustrative photos of the same building and type',
- fam:'Family building',bath:'bathroom(s)',balc:'With balcony',note:'Like an apartment? Take a screenshot and send it on WhatsApp',
- wa:'WhatsApp us',call:'Call 0542002940',upd:'Last updated',ajman:'Ajman',none:'No apartments for this choice right now',
+ dep:'Refundable deposit',permit:'Permit No.',illus:'Illustrative photos of the same building and type',
+ fam:'Family building',bath:'bathroom(s)',balc:'With balcony',note:'Like an apartment? Take a screenshot of it',
+ upd:'Last updated',ajman:'Ajman',none:'No apartments for this choice right now',
  terms:'Monthly rent (30 days) - contract starts from the next day at the earliest'}};
 const $=id=>document.getElementById(id);
 fetch('units.json').then(r=>r.json()).then(d=>{U=d.units;$('upd').textContent=T[L].upd+': '+d.updated;});
@@ -97,8 +89,7 @@ function filtersInto(tEl,aEl,fn){const t=T[L];tEl.innerHTML='';aEl.innerHTML='';
  t.areas.forEach(a=>{const c=count(selT,a);aEl.append(chip(a,a,selA,fn,c))})}
 function setLang(l){L=l;document.documentElement.lang=l;document.documentElement.dir=T[l].dir;
  $('lang').classList.add('hidden');$('main').classList.remove('hidden');
- $('contact').classList.remove('hidden');$('back').textContent=T[l].back;
- $('wa').textContent=T[l].wa;$('call').textContent=T[l].call;
+ $('back').textContent=T[l].back;
  history.pushState({s:'choose'},'');showChoose()}
 function showChoose(){screen='choose';$('list').classList.add('hidden');$('filters').classList.add('hidden');
  const c=$('choose');c.classList.remove('hidden');c.innerHTML='<h2>'+T[L].what+'</h2>';
@@ -128,7 +119,7 @@ function render(){const t=T[L],box=$('cards');box.innerHTML='';
    +'<div><b>'+t.types[u.type]+' - '+t.ajman+' - '+(L==='ar'?u.areaAr:u.areaEn)+'</b></div>'
    +'<div>'+(L==='ar'?u.lmAr:u.lmEn)+(u.family?' - '+t.fam:'')+' - '+u.bath+' '+t.bath+(u.balcony?' - '+t.balc:'')+'</div>'
    +'<div class="price">'+(u.price-1).toLocaleString('en')+' '+t.month+'</div>'
-   +'<div>'+t.incl+'</div><div>'+t.dep+': '+u.deposit+' - '+t.com+': 500</div>'
+   +'<div>'+t.incl+'</div><div>'+t.dep+': '+u.deposit+'</div>'
    +'<div>'+t.terms+'</div><div>'+t.permit+' '+u.permit+' (09/11/2027)</div></div>';
   const gal=d.querySelector('.gal'),dots=d.querySelector('.dots');
   gal.onscroll=()=>{dots.textContent=(Math.round(gal.scrollLeft/gal.clientWidth)+1)+' / '+u.n};
@@ -136,5 +127,5 @@ function render(){const t=T[L],box=$('cards');box.innerHTML='';
 onpopstate=e=>{const s=e.state&&e.state.s;
  if(s==='list')showList();else if(s==='choose')showChoose();
  else{$('main').classList.add('hidden');$('filters').classList.add('hidden');
-  $('contact').classList.add('hidden');$('lang').classList.remove('hidden');screen='lang'}};
+  $('lang').classList.remove('hidden');screen='lang'}};
 </script></body></html>
