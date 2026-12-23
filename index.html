@@ -14,7 +14,7 @@ button{font:inherit;cursor:pointer}
 header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);padding:10px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #d7e0d7}
 header img{width:44px;height:44px;border-radius:10px;object-fit:contain;background:#fff}header b{color:#1e3a5f;font-size:16px}
 header small{display:block;color:#5b6b7a;font-size:12px}
-#back{background:#fff;border:1px solid #1e3a5f;color:#1e3a5f;border-radius:10px;padding:6px 14px;margin-inline-start:auto}
+#back{background:#1e3a5f;border:2px solid #1e3a5f;color:#fff;border-radius:14px;padding:14px 30px;margin-inline-start:auto;font-size:20px;font-weight:800;min-height:54px;box-shadow:0 2px 8px rgba(30,58,95,.35)}
 #note{text-align:center;color:#1e3a5f;padding:12px;font-size:16px}
 .card{margin:14px;background:#fff;border:1px solid #d7e0d7;border-radius:18px;overflow:hidden}
 .card.avail{box-shadow:0 0 18px rgba(34,197,94,.55);border-color:#22c55e}
@@ -58,22 +58,22 @@ header small{display:block;color:#5b6b7a;font-size:12px}
 
 <script>
 let L='ar',U=[],selT='all',selA='all',screen='lang';
-const T={ar:{dir:'rtl',back:'رجوع',what:'شو طلبك؟',where:'المنطقة',area:'المنطقة',show:'عرض الشقق',all:'الكل',allA:'كل المناطق',
+const T={ar:{dir:'rtl',back:'‹ رجوع',what:'شو طلبك؟',where:'المنطقة',area:'المنطقة',show:'عرض الشقق',all:'الكل',allA:'كل المناطق',
  types:{studio:'استديو', '1bhk':'غرفة وصالة','2bhk':'غرفتين وصالة','3bhk':'3 غرف وصالة'},
  areas:['النعيمية','الروضة','الراشدية','الكورنيش','المويهات','الصناعية'],
  avail:'متاحة الآن',from:'تتوفر',rent:'الإيجار',month:'درهم / شهر',incl:'شامل فواتير الكهرباء والماء والإنترنت',
  dep:'التأمين المسترد',permit:'رقم التصريح',illus:'صور توضيحية لنفس البناية والنوع',
  fam:'بناية عائلية',bath:'حمام',balc:'مع شرفة',note:'عجبتك شقة؟ خذ سكرين شوت إلها',
  upd:'آخر تحديث',ajman:'عجمان',none:'ما في شقق بهالاختيار حاليًا',
- terms:'الإيجار شهري 30 يوم - العقد يبدأ من ثاني يوم كحد أدنى'},
-en:{dir:'ltr',back:'Back',what:'What do you need?',where:'Area',area:'Area',show:'Show apartments',all:'All',allA:'All areas',
+ terms:'الإيجار شهري 30 يوم'},
+en:{dir:'ltr',back:'‹ Back',what:'What do you need?',where:'Area',area:'Area',show:'Show apartments',all:'All',allA:'All areas',
  types:{studio:'Studio','1bhk':'1 Bedroom + Hall','2bhk':'2 Bedrooms + Hall','3bhk':'3 Bedrooms + Hall'},
  areas:['Al Nuaimiya','Al Rawda','Al Rashidiya','Corniche','Al Mowaihat','Al Sinaeya'],
  avail:'Available now',from:'Available from',rent:'Rent',month:'AED / month',incl:'Including electricity, water and internet bills',
  dep:'Refundable deposit',permit:'Permit No.',illus:'Illustrative photos of the same building and type',
  fam:'Family building',bath:'bathroom(s)',balc:'With balcony',note:'Like an apartment? Take a screenshot of it',
  upd:'Last updated',ajman:'Ajman',none:'No apartments for this choice right now',
- terms:'Monthly rent (30 days) - contract starts from the next day at the earliest'}};
+ terms:'Monthly rent (30 days)'}};
 const $=id=>document.getElementById(id);
 fetch('units.json').then(r=>r.json()).then(d=>{U=d.units;$('upd').textContent=T[L].upd+': '+d.updated;});
 function areaKey(u){return (L==='ar'?u.areaAr:u.areaEn).replace(/\s*\d+$/,'')}
@@ -113,7 +113,7 @@ function render(){const t=T[L],box=$('cards');box.innerHTML='';
  const list=U.filter(u=>(selT==='all'||u.type===selT)&&(selA==='all'||areaKey(u)===selA));
  if(!list.length){box.innerHTML='<p style="text-align:center;padding:30px">'+t.none+'</p>';return}
  list.forEach(u=>{const d=document.createElement('div');d.className='card '+(u.date?'soon':'avail');
-  let imgs='';for(let i=1;i<=u.n;i++)imgs+='<img loading="lazy" src="photos/'+u.photos+'/'+String(i).padStart(2,'0')+'.webp" alt="">';
+  let imgs='';for(let i=1;i<=u.n;i++)imgs+='<img loading="lazy" decoding="async" src="photos/'+u.photos+'/'+String(i).padStart(2,'0')+'.webp" alt="">';
   const date=u.date?u.date.split('-').reverse().join('/'):'';
   d.innerHTML='<div class="gal">'+imgs+'</div><div class="dots">1 / '+u.n+'</div><div class="body">'
    +'<span class="badge">'+(u.date?t.from+' '+date:t.avail)+'</span> '
