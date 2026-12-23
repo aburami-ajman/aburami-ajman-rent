@@ -17,15 +17,17 @@ header small{display:block;color:#5b6b7a;font-size:12px}
 #back{background:#1e3a5f;border:2px solid #1e3a5f;color:#fff;border-radius:14px;padding:14px 30px;margin-inline-start:auto;font-size:20px;font-weight:800;min-height:54px;box-shadow:0 2px 8px rgba(30,58,95,.35)}
 #note{text-align:center;color:#1e3a5f;padding:12px;font-size:16px}
 .card{margin:14px;background:#fff;border:1px solid #d7e0d7;border-radius:18px;overflow:hidden}
-.card.avail{box-shadow:0 0 18px rgba(34,197,94,.55);border-color:#22c55e}
-.card.soon{border-color:#f0b4b4}
+.card.avail{box-shadow:0 0 0 2px rgba(34,197,94,.65),0 0 24px rgba(34,197,94,.65);border-color:#16a34a}
+.card.soon{border-color:#f87171}
 .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .gal::-webkit-scrollbar{display:none}
 .gal img{flex:0 0 100%;scroll-snap-align:start;width:100%;aspect-ratio:4/3;object-fit:cover;background:#e8eee8;user-select:none;-webkit-user-drag:none}
 .dots{text-align:center;color:#5b6b7a;font-size:12px;padding:4px}
 .body{padding:12px 16px 16px;line-height:1.9;font-size:16px}
 .badge{display:inline-block;border-radius:999px;padding:2px 14px;font-weight:700;font-size:14px}
-.avail .badge{background:#dcfce7;color:#166534}.soon .badge{background:#fee2e2;color:#b91c1c}
+.avail .badge{background:#16a34a;color:#fff;box-shadow:0 0 10px rgba(34,197,94,.95),0 0 20px rgba(34,197,94,.55)}
+.soon .badge{background:#dc2626;color:#fff}
+.date-red{color:#dc2626;font-weight:800;white-space:nowrap}
 .price{color:#2e7d32;font-size:24px;font-weight:800}
 .illus{color:#b45309;font-size:13px}
 .frow{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:3px 0}.frow::-webkit-scrollbar{display:none}
@@ -42,11 +44,31 @@ header small{display:block;color:#5b6b7a;font-size:12px}
 .cnt{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 8px;border-radius:999px;font-size:16px;font-weight:800;line-height:1}
 .cnt.glow{background:#16a34a;color:#fff;box-shadow:0 0 10px rgba(34,197,94,.95),0 0 22px rgba(34,197,94,.65)}
 .cnt.zero{background:#e5e7eb;color:#9aa3ad;box-shadow:none;font-weight:600}
+.cnt.soon{background:#eef1f4;color:#7a8794;box-shadow:none;font-weight:700;border:1px solid #d3dae1;min-width:26px;height:26px;font-size:14px}
+.cnt.soonred{background:#dc2626;color:#fff;box-shadow:none;font-weight:800;border:1px solid #b91c1c}
+.legend{display:flex;gap:16px;justify-content:center;align-items:center;color:#5b6b7a;font-size:14px;margin:2px 0 14px;flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.dot.now{background:#16a34a;box-shadow:0 0 8px rgba(34,197,94,.95)}
+.dot.soon{background:#c3ccd4;box-shadow:none}
+.dot.soonred{background:#dc2626;box-shadow:none}
 .frow button.has{border-color:#22c55e;box-shadow:0 0 10px rgba(34,197,94,.35)}
 .frow button.zero{color:#9aa3ad}
 #choose .frow button:last-child:nth-child(odd){grid-column:1/-1}
 #show{background:#1e3a5f;color:#fff;border:0;border-radius:14px;padding:14px 44px;font-size:19px;font-weight:800;margin-top:20px}
 .hidden{display:none!important}
+.sharebtn{background:#25d366;color:#fff;border:0;border-radius:12px;padding:10px 22px;font-size:16px;font-weight:800;margin-top:8px}
+#viewer{position:fixed;inset:0;z-index:50;background:#000;display:flex;flex-direction:column}
+#viewer.hidden{display:none!important}
+#vtop{display:flex;align-items:center;gap:10px;padding:10px 12px;color:#fff;background:rgba(0,0,0,.85)}
+#vcounter{font-size:17px;font-weight:700;direction:ltr}
+#vclose{margin-inline-start:auto;background:#fff;color:#000;border:0;border-radius:12px;width:48px;height:48px;font-size:24px;font-weight:800}
+#vshare{background:#25d366;color:#fff;border:0;border-radius:12px;padding:12px 18px;font-size:16px;font-weight:800}
+#vstage{flex:1;position:relative;overflow:hidden;touch-action:none}
+#vimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none;will-change:transform}
+.vnav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;background:rgba(255,255,255,.85);color:#000;border:0;border-radius:50%;width:52px;height:52px;font-size:32px;font-weight:800;line-height:1}
+#vprev{left:10px}#vnext{right:10px}
+
 </style></head><body>
 
 <section id="lang">
@@ -59,84 +81,89 @@ header small{display:block;color:#5b6b7a;font-size:12px}
  <header><img src="logo.webp" alt=""><div><b>أبو رامي - ABU RAMI REAL ESTATE</b><small id="upd"></small></div>
  <button id="back" onclick="history.back()"></button></header>
  <div id="choose"></div>
- <div id="list" class="hidden"><div id="note"></div><div id="cards"></div></div>
+ <div id="list" class="hidden"><div id="note"></div><div id="listlegend"></div><div id="cards"></div></div>
 </section>
 
+
+<div id="viewer" class="hidden" role="dialog" aria-modal="true">
+ <div id="vtop"><span id="vcounter"></span><button id="vshare"></button><button id="vclose" aria-label="Close">✕</button></div>
+ <div id="vstage"><img id="vimg" alt=""><button class="vnav" id="vprev">‹</button><button class="vnav" id="vnext">›</button></div>
+</div>
 
 <script>
 let L='ar',U=[],selT='all',selA='all',screen='lang',UPD='';
 const T={ar:{dir:'rtl',back:'‹ رجوع',welcome:'أهلًا وسهلًا بك في أبو رامي للعقارات',welcomesub:'يسعدنا خدمتك، اختر نوع الشقة المناسبة لك',what:'عن ماذا تبحث؟',where:'المنطقة',area:'المنطقة',show:'عرض الشقق',all:'الكل',allA:'كل المناطق',
  types:{studio:'استديو', '1bhk':'غرفة وصالة','2bhk':'غرفتين وصالة','3bhk':'3 غرف وصالة'},
  areas:{'Al Nuaimiya':'النعيمية','Al Rawda':'الروضة','Al Rashidiya':'الراشدية','Corniche':'الكورنيش','Al Mowaihat':'المويهات','Al Sinaeya':'الصناعية'},
- avail:'متاحة الآن',from:'تتوفر',rent:'الإيجار',month:'درهم / شهر',incl:'شامل فواتير الكهرباء والماء والإنترنت',
+ avail:'متاحة الآن',soon:'قادمة',from:'تتوفر',rent:'الإيجار',month:'درهم / شهر',incl:'شامل فواتير الكهرباء والماء والإنترنت',
  dep:'التأمين المسترد',permit:'رقم التصريح',illus:'صور توضيحية لنفس البناية والنوع',
  fam:'بناية عائلية',bath:'حمام',balc:'مع شرفة',note:'عجبتك شقة؟ خذ سكرين شوت إلها',
  upd:'آخر تحديث',ajman:'عجمان',none:'ما في شقق بهالاختيار حاليًا',
- terms:'الإيجار شهري 30 يوم'},
+ share:'مشاركة',terms:'الإيجار شهري 30 يوم'},
 en:{dir:'ltr',back:'‹ Back',welcome:'Welcome to Abu Rami Real Estate',welcomesub:'We are happy to help you, choose the apartment type that suits you',what:'What are you looking for?',where:'Area',area:'Area',show:'Show apartments',all:'All',allA:'All areas',
  types:{studio:'Studio','1bhk':'1 Bedroom + Hall','2bhk':'2 Bedrooms + Hall','3bhk':'3 Bedrooms + Hall'},
  areas:{'Al Nuaimiya':'Al Nuaimiya','Al Rawda':'Al Rawda','Al Rashidiya':'Al Rashidiya','Corniche':'Corniche','Al Mowaihat':'Al Mowaihat','Al Sinaeya':'Al Sinaeya'},
- avail:'Available now',from:'Available from',rent:'Rent',month:'AED / month',incl:'Including electricity, water and internet bills',
+ avail:'Available now',soon:'Upcoming',from:'Available from',rent:'Rent',month:'AED / month',incl:'Including electricity, water and internet bills',
  dep:'Refundable deposit',permit:'Permit No.',illus:'Illustrative photos of the same building and type',
  fam:'Family building',bath:'bathroom(s)',balc:'With balcony',note:'Like an apartment? Take a screenshot of it',
  upd:'Last updated',ajman:'Ajman',none:'No apartments for this choice right now',
- terms:'Monthly rent (30 days)'},
+ share:'Share',terms:'Monthly rent (30 days)'},
 ru:{dir:'ltr',back:'‹ Назад',welcome:'Добро пожаловать в Abu Rami Real Estate',welcomesub:'Мы рады помочь вам, выберите подходящий тип квартиры',what:'Что вы ищете?',where:'Район',area:'Район',show:'Показать квартиры',all:'Все',allA:'Все районы',
  types:{studio:'Студия','1bhk':'1 спальня + зал','2bhk':'2 спальни + зал','3bhk':'3 спальни + зал'},
  areas:{'Al Nuaimiya':'Аль-Нуаймия','Al Rawda':'Аль-Равда','Al Rashidiya':'Аль-Рашидия','Corniche':'Корниш','Al Mowaihat':'Аль-Мувайхат','Al Sinaeya':'Аль-Синайя'},
- avail:'Доступна сейчас',from:'Доступна с',rent:'Аренда',month:'дирхам / месяц',incl:'Включая счета за электричество, воду и интернет',
+ avail:'Доступна сейчас',soon:'Скоро',from:'Доступна с',rent:'Аренда',month:'дирхам / месяц',incl:'Включая счета за электричество, воду и интернет',
  dep:'Возвращаемый залог',permit:'№ разрешения',illus:'Иллюстративные фото того же дома и типа',
  fam:'Семейный дом',bath:'ванная(ых)',balc:'С балконом',note:'Понравилась квартира? Сделайте скриншот',
  upd:'Последнее обновление',ajman:'Аджман',none:'Сейчас нет квартир по этому выбору',
- terms:'Ежемесячная аренда (30 дней)'},
+ share:'Поделиться',terms:'Ежемесячная аренда (30 дней)'},
 hi:{dir:'ltr',back:'‹ वापस',welcome:'Abu Rami Real Estate में आपका स्वागत है',welcomesub:'हम आपकी मदद करके खुश हैं, अपने लिए उपयुक्त अपार्टमेंट का प्रकार चुनें',what:'आप क्या ढूंढ रहे हैं?',where:'क्षेत्र',area:'क्षेत्र',show:'अपार्टमेंट दिखाएँ',all:'सभी',allA:'सभी क्षेत्र',
  types:{studio:'स्टूडियो','1bhk':'1 बेडरूम + हॉल','2bhk':'2 बेडरूम + हॉल','3bhk':'3 बेडरूम + हॉल'},
  areas:{'Al Nuaimiya':'अल नुऐमिया','Al Rawda':'अल रौदा','Al Rashidiya':'अल राशिदिया','Corniche':'कॉर्निश','Al Mowaihat':'अल मोवैहात','Al Sinaeya':'अल सिनैया'},
- avail:'अभी उपलब्ध',from:'उपलब्ध होगा',rent:'किराया',month:'दिरहम / महीना',incl:'बिजली, पानी और इंटरनेट के बिल शामिल',
+ avail:'अभी उपलब्ध',soon:'आने वाले',from:'उपलब्ध होगा',rent:'किराया',month:'दिरहम / महीना',incl:'बिजली, पानी और इंटरनेट के बिल शामिल',
  dep:'वापसी योग्य जमा',permit:'परमिट नंबर',illus:'उसी इमारत और प्रकार की उदाहरणात्मक तस्वीरें',
  fam:'पारिवारिक इमारत',bath:'बाथरूम',balc:'बालकनी के साथ',note:'अपार्टमेंट पसंद आया? उसका स्क्रीनशॉट लें',
  upd:'अंतिम अपडेट',ajman:'अजमान',none:'इस विकल्प के लिए अभी कोई अपार्टमेंट नहीं है',
- terms:'मासिक किराया (30 दिन)'},
+ share:'साझा करें',terms:'मासिक किराया (30 दिन)'},
 ur:{dir:'rtl',back:'‹ واپس',welcome:'ابو رامی رئیل اسٹیٹ میں خوش آمدید',welcomesub:'ہمیں آپ کی خدمت کر کے خوشی ہوگی، اپنے لیے موزوں اپارٹمنٹ کی قسم منتخب کریں',what:'آپ کیا تلاش کر رہے ہیں؟',where:'علاقہ',area:'علاقہ',show:'اپارٹمنٹس دکھائیں',all:'تمام',allA:'تمام علاقے',
  types:{studio:'اسٹوڈیو','1bhk':'1 بیڈروم + ہال','2bhk':'2 بیڈروم + ہال','3bhk':'3 بیڈروم + ہال'},
  areas:{'Al Nuaimiya':'النعیمیہ','Al Rawda':'الروضہ','Al Rashidiya':'الراشدیہ','Corniche':'کارنیش','Al Mowaihat':'المویہات','Al Sinaeya':'الصناعیہ'},
- avail:'ابھی دستیاب',from:'دستیاب ہوگا',rent:'کرایہ',month:'درہم / مہینہ',incl:'بجلی، پانی اور انٹرنیٹ کے بل شامل',
+ avail:'ابھی دستیاب',soon:'آنے والے',from:'دستیاب ہوگا',rent:'کرایہ',month:'درہم / مہینہ',incl:'بجلی، پانی اور انٹرنیٹ کے بل شامل',
  dep:'قابل واپسی ضمانت',permit:'اجازت نمبر',illus:'اسی عمارت اور قسم کی مثالی تصاویر',
  fam:'خاندانی عمارت',bath:'باتھ روم',balc:'بالکونی کے ساتھ',note:'اپارٹمنٹ پسند آیا؟ اس کا اسکرین شاٹ لیں',
  upd:'آخری اپڈیٹ',ajman:'عجمان',none:'اس انتخاب کے لیے فی الحال کوئی اپارٹمنٹ نہیں',
- terms:'ماہانہ کرایہ (30 دن)'},
+ share:'شیئر کریں',terms:'ماہانہ کرایہ (30 دن)'},
 fr:{dir:'ltr',back:'‹ Retour',welcome:'Bienvenue chez Abu Rami Real Estate',welcomesub:"Nous sommes heureux de vous aider, choisissez le type d'appartement qui vous convient",what:'Que recherchez-vous ?',where:'Quartier',area:'Quartier',show:'Voir les appartements',all:'Tout',allA:'Tous les quartiers',
  types:{studio:'Studio','1bhk':'1 chambre + salon','2bhk':'2 chambres + salon','3bhk':'3 chambres + salon'},
  areas:{'Al Nuaimiya':'Al Nuaimiya','Al Rawda':'Al Rawda','Al Rashidiya':'Al Rashidiya','Corniche':'Corniche','Al Mowaihat':'Al Mowaihat','Al Sinaeya':'Al Sinaeya'},
- avail:'Disponible maintenant',from:'Disponible à partir du',rent:'Loyer',month:'AED / mois',incl:"Factures d'électricité, d'eau et d'internet incluses",
+ avail:'Disponible maintenant',soon:'Bientôt',from:'Disponible à partir du',rent:'Loyer',month:'AED / mois',incl:"Factures d'électricité, d'eau et d'internet incluses",
  dep:'Caution remboursable',permit:'N° de permis',illus:'Photos illustratives du même immeuble et du même type',
  fam:'Immeuble familial',bath:'salle(s) de bain',balc:'Avec balcon',note:"Un appartement vous plaît ? Prenez-en une capture d'écran",
  upd:'Dernière mise à jour',ajman:'Ajman',none:'Aucun appartement pour ce choix pour le moment',
- terms:'Location mensuelle (30 jours)'},
+ share:'Partager',terms:'Location mensuelle (30 jours)'},
 es:{dir:'ltr',back:'‹ Atrás',welcome:'Bienvenido a Abu Rami Real Estate',welcomesub:'Estamos encantados de ayudarle, elija el tipo de apartamento que le convenga',what:'¿Qué está buscando?',where:'Zona',area:'Zona',show:'Ver apartamentos',all:'Todo',allA:'Todas las zonas',
  types:{studio:'Estudio','1bhk':'1 dormitorio + salón','2bhk':'2 dormitorios + salón','3bhk':'3 dormitorios + salón'},
  areas:{'Al Nuaimiya':'Al Nuaimiya','Al Rawda':'Al Rawda','Al Rashidiya':'Al Rashidiya','Corniche':'Corniche','Al Mowaihat':'Al Mowaihat','Al Sinaeya':'Al Sinaeya'},
- avail:'Disponible ahora',from:'Disponible desde',rent:'Alquiler',month:'AED / mes',incl:'Incluye facturas de electricidad, agua e internet',
+ avail:'Disponible ahora',soon:'Próximamente',from:'Disponible desde',rent:'Alquiler',month:'AED / mes',incl:'Incluye facturas de electricidad, agua e internet',
  dep:'Depósito reembolsable',permit:'N.º de permiso',illus:'Fotos ilustrativas del mismo edificio y tipo',
  fam:'Edificio familiar',bath:'baño(s)',balc:'Con balcón',note:'¿Le gusta un apartamento? Haga una captura de pantalla',
  upd:'Última actualización',ajman:'Ajman',none:'No hay apartamentos para esta opción por ahora',
- terms:'Alquiler mensual (30 días)'},
+ share:'Compartir',terms:'Alquiler mensual (30 días)'},
 zh:{dir:'ltr',back:'‹ 返回',welcome:'欢迎来到 Abu Rami Real Estate',welcomesub:'我们很高兴为您服务，请选择适合您的公寓类型',what:'您在寻找什么？',where:'区域',area:'区域',show:'查看公寓',all:'全部',allA:'所有区域',
  types:{studio:'单间公寓','1bhk':'1间卧室 + 客厅','2bhk':'2间卧室 + 客厅','3bhk':'3间卧室 + 客厅'},
  areas:{'Al Nuaimiya':'阿尔努艾米亚','Al Rawda':'阿尔劳达','Al Rashidiya':'阿尔拉希迪亚','Corniche':'海滨大道','Al Mowaihat':'阿尔穆瓦伊哈特','Al Sinaeya':'阿尔西纳亚'},
- avail:'现在可入住',from:'可入住日期',rent:'租金',month:'迪拉姆 / 月',incl:'包含电费、水费和网络费',
+ avail:'现在可入住',soon:'即将推出',from:'可入住日期',rent:'租金',month:'迪拉姆 / 月',incl:'包含电费、水费和网络费',
  dep:'可退押金',permit:'许可证编号',illus:'同一栋楼和同一户型的示意图照片',
  fam:'家庭公寓楼',bath:'间浴室',balc:'带阳台',note:'喜欢这套公寓吗？请截图保存',
  upd:'最后更新',ajman:'阿治曼',none:'目前此选项没有公寓',
- terms:'月租（30天）'},
+ share:'分享',terms:'月租（30天）'},
 uk:{dir:'ltr',back:'‹ Назад',welcome:'Ласкаво просимо до Abu Rami Real Estate',welcomesub:'Ми раді допомогти вам, оберіть тип квартири, який вам підходить',what:'Що ви шукаєте?',where:'Район',area:'Район',show:'Показати квартири',all:'Усі',allA:'Усі райони',
  types:{studio:'Студія','1bhk':'1 спальня + вітальня','2bhk':'2 спальні + вітальня','3bhk':'3 спальні + вітальня'},
  areas:{'Al Nuaimiya':'Аль-Нуаймія','Al Rawda':'Аль-Равда','Al Rashidiya':'Аль-Рашидія','Corniche':'Корніш','Al Mowaihat':'Аль-Мувайхат','Al Sinaeya':'Аль-Сіная'},
- avail:'Доступна зараз',from:'Доступна з',rent:'Оренда',month:'дирхам / місяць',incl:'Включаючи рахунки за електроенергію, воду та інтернет',
+ avail:'Доступна зараз',soon:'Незабаром',from:'Доступна з',rent:'Оренда',month:'дирхам / місяць',incl:'Включаючи рахунки за електроенергію, воду та інтернет',
  dep:'Застава, що повертається',permit:'№ дозволу',illus:'Ілюстративні фото того ж будинку та типу',
  fam:'Сімейний будинок',bath:'ванна(и)',balc:'З балконом',note:'Сподобалася квартира? Зробіть скріншот',
  upd:'Останнє оновлення',ajman:'Аджман',none:'Зараз немає квартир за цим вибором',
- terms:'Щомісячна оренда (30 днів)'}};
+ share:'Поділитися',terms:'Щомісячна оренда (30 днів)'}};
 
 const LM={
 'behind Al Saj Hotel - opposite Al Ain Markets and Nesto':{ru:'за отелем Al Saj - напротив Al Ain Markets и Nesto',hi:'Al Saj होटल के पीछे - Al Ain Markets और Nesto के सामने',ur:'الساج ہوٹل کے پیچھے - العین مارکیٹس اور نیسٹو کے سامنے',fr:'derrière l’hôtel Al Saj - en face de Al Ain Markets et Nesto',es:'detrás del hotel Al Saj - frente a Al Ain Markets y Nesto',zh:'在 Al Saj 酒店后面 - Al Ain Markets 和 Nesto 对面',uk:'за готелем Al Saj - навпроти Al Ain Markets і Nesto'},
@@ -156,13 +183,25 @@ function lmDisp(u){if(L==='ar')return u.lmAr;const t=LM[u.lmEn];return (t&&t[L])
 const $=id=>document.getElementById(id);
 fetch('units.json').then(r=>r.json()).then(d=>{U=d.units;UPD=d.updated;$('upd').textContent=T[L].upd+': '+UPD;});
 function areaKey(u){return u.areaEn.replace(/\s*\d+$/,'')}
-function count(t,a){return U.filter(u=>(t==='all'||u.type===t)&&(a==='all'||areaKey(u)===a)).length}
+function count(t,a){const m=U.filter(u=>(t==='all'||u.type===t)&&(a==='all'||areaKey(u)===a));
+ return{now:m.filter(u=>!u.date).length,soon:m.filter(u=>u.date).length}}
 function chip(label,val,cur,fn,c){const b=document.createElement('button');
  const s=document.createElement('span');s.textContent=label;b.append(s);
- if(c!==undefined&&c!==null){const n=document.createElement('span');
-  n.className='cnt '+(c>0?'glow':'zero');n.textContent=c;b.append(n);
-  b.classList.add(c>0?'has':'zero')}
+ if(c){ // outside (type/area): ONLY available-now count glows green; upcoming count stays muted grey, never red/glowing
+  if(c.now>0){const n=document.createElement('span');
+   n.className='cnt glow';n.textContent=c.now;n.title=T[L].avail;b.append(n);
+   b.classList.add('has')}
+  if(c.soon>0){const n=document.createElement('span');
+   n.className='cnt soon';n.textContent=(c.now>0?'+':'')+c.soon;n.title=T[L].soon;b.append(n)}
+  if(c.now===0&&c.soon===0){const n=document.createElement('span');
+   n.className='cnt zero';n.textContent='0';b.append(n);b.classList.add('zero')}}
  if(val===cur)b.classList.add('on');b.onclick=()=>fn(val);return b}
+function legend(inside,c){const d=document.createElement('div');d.className='legend';
+ // outside: upcoming dot muted grey; inside the area/type list: upcoming count + dot in red
+ d.innerHTML='<span><i class="dot now"></i>'+T[L].avail
+  +(inside&&c?' <span class="cnt glow">'+c.now+'</span>':'')+'</span>'
+  +'<span><i class="dot '+(inside?'soonred':'soon')+'"></i>'+T[L].soon
+  +(inside&&c?' <span class="cnt soonred">'+(c.now>0?'+':'')+c.soon+'</span>':'')+'</span>';return d}
 function setLang(l){L=l;document.documentElement.lang=l;document.documentElement.dir=T[l].dir;
  selT='all';selA='all';
  $('lang').classList.add('hidden');$('main').classList.remove('hidden');
@@ -175,7 +214,7 @@ function showType(){screen='type';
  const ws=document.createElement('p');ws.className='welcomesub';ws.textContent=T[L].welcomesub;
  const h=document.createElement('h2');h.textContent=T[L].what;
  const t=document.createElement('div');t.className='frow';
- c.append(w,ws,h,t);
+ c.append(w,ws,h,legend(),t);
  const pick=v=>{selT=v;selA='all';history.pushState({s:'area'},'');showArea()};
  for(const k in T[L].types)t.append(chip(T[L].types[k],k,selT,pick,count(k,'all')))}
 function showArea(){screen='area';
@@ -185,14 +224,15 @@ function showArea(){screen='area';
  const sub=document.createElement('p');sub.style.color='#5b6b7a';sub.style.marginBottom='14px';
  sub.textContent=selT==='all'?T[L].all:T[L].types[selT];
  const a=document.createElement('div');a.className='frow';
- c.append(h,sub,a);
+ c.append(h,sub,legend(),a);
  const pick=v=>{selA=v;history.pushState({s:'list'},'');showList()};
  a.append(chip(T[L].allA+(selT==='all'?'':' - '+T[L].types[selT]),'all',selA,pick,count(selT,'all')));
  Object.entries(T[L].areas).forEach(([k,v])=>a.append(chip(v,k,selA,pick,count(selT,k))))}
 function showList(){screen='list';$('choose').classList.add('hidden');$('list').classList.remove('hidden');
  $('back').textContent=T[L].back;
  const sel=[selT==='all'?T[L].all:T[L].types[selT],selA==='all'?T[L].allA:(T[L].areas[selA]||selA)].join(' - ');
- $('note').textContent=sel+' | '+T[L].note;render()}
+ $('note').textContent=sel+' | '+T[L].note;
+ $('listlegend').replaceChildren(legend(true,count(selT,selA)));render()}
 function render(){const t=T[L],box=$('cards');box.innerHTML='';
  const list=U.filter(u=>(selT==='all'||u.type===selT)&&(selA==='all'||areaKey(u)===selA));
  if(!list.length){box.innerHTML='<p style="text-align:center;padding:30px">'+t.none+'</p>';return}
@@ -200,13 +240,15 @@ function render(){const t=T[L],box=$('cards');box.innerHTML='';
   let imgs='';for(let i=1;i<=u.n;i++)imgs+='<img loading="lazy" decoding="async" src="photos/'+u.photos+'/'+String(i).padStart(2,'0')+'.webp" alt="">';
   const date=u.date?u.date.split('-').reverse().join('/'):'';
   d.innerHTML='<div class="gal">'+imgs+'</div><div class="dots">1 / '+u.n+'</div><div class="body">'
-   +'<span class="badge">'+(u.date?t.from+' '+date:t.avail)+'</span> '
+   +(u.date?'<span class="badge">'+t.soon+'</span> <span class="date-red">'+t.from+' '+date+'</span> '
+            :'<span class="badge">'+t.avail+'</span> ')
    +(u.illus?'<span class="illus">'+t.illus+'</span>':'')
    +'<div><b>'+t.types[u.type]+' - '+t.ajman+' - '+areaDisp(u)+'</b></div>'
    +'<div>'+lmDisp(u)+(u.family?' - '+t.fam:'')+' - '+u.bath+' '+t.bath+(u.balcony?' - '+t.balc:'')+'</div>'
    +'<div class="price">'+(u.price-1).toLocaleString('en')+' '+t.month+'</div>'
    +'<div>'+t.incl+'</div><div>'+t.dep+': '+u.deposit+'</div>'
-   +'<div>'+t.terms+'</div><div>'+t.permit+' '+u.permit+' (09/11/2027)</div></div>';
+   +'<div>'+t.terms+'</div><div>'+t.permit+' '+u.permit+' (09/11/2027)</div>'
+   +'<button class="sharebtn">'+t.share+'</button></div>';
   const gal=d.querySelector('.gal'),dots=d.querySelector('.dots');
   let cur=0,downX=null,downT=0;
   const go=idx=>{const wrap=idx<0||idx>=u.n;cur=((idx%u.n)+u.n)%u.n;
@@ -222,10 +264,85 @@ function render(){const t=T[L],box=$('cards');box.innerHTML='';
   gal.addEventListener('click',e=>{
    if(downX!==null&&Math.abs(e.clientX-downX)>12)return; // was a swipe, not a tap
    if(Date.now()-downT>600)return;
-   const r=gal.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;
-   go(x<1/3?cur-1:cur+1)}); // left side prev, middle/right next, last loops to first
+   openViewer(u,cur)});
+  d.querySelector('.body').addEventListener('click',e=>{
+   if(e.target.closest('.sharebtn'))return;openViewer(u,cur)});
+  d.querySelector('.sharebtn').addEventListener('click',e=>{
+   e.stopPropagation();shareUnit(u)});
   box.append(d)})}
-onpopstate=e=>{const s=e.state&&e.state.s;
+
+// ---- full-screen photo viewer + share (no phone number) ----
+let V=null;
+function photoSrc(u,i){return 'photos/'+u.photos+'/'+String(i+1).padStart(2,'0')+'.webp'}
+function shareUnit(u){const t=T[L];
+ const date=u.date?u.date.split('-').reverse().join('/'):'';
+ const link=location.origin+location.pathname;
+ const txt=[t.types[u.type]+' - '+t.ajman+' - '+areaDisp(u),lmDisp(u),
+  (u.price-1).toLocaleString('en')+' '+t.month,t.incl,
+  t.dep+': '+u.deposit,u.date?t.from+' '+date:t.avail,link].join('\n');
+ if(navigator.share){navigator.share({title:t.types[u.type]+' - '+t.ajman,text:txt}).catch(()=>{})}
+ else{window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')}}
+function vApply(){const img=$('vimg');
+ img.style.transform='translate('+V.tx+'px,'+V.ty+'px) scale('+V.scale+')';
+ $('vcounter').textContent=(V.idx+1)+' / '+V.u.n;
+ $('vshare').textContent=T[L].share}
+function vShow(){V.scale=1;V.tx=0;V.ty=0;$('vimg').src=photoSrc(V.u,V.idx);vApply();
+ // preload neighbours for smooth swipe
+ [V.idx-1,V.idx+1].forEach(i=>{const im=new Image();
+  im.src=photoSrc(V.u,((i%V.u.n)+V.u.n)%V.u.n)})}
+function vGo(d){V.idx=((V.idx+d)%V.u.n+V.u.n)%V.u.n;vShow()}
+function openViewer(u,idx){V={u:u,idx:idx,scale:1,tx:0,ty:0};
+ $('viewer').classList.remove('hidden');document.body.style.overflow='hidden';
+ history.pushState({s:'viewer'},'');vShow()}
+function closeViewer(fromPop){if(!V)return;V=null;
+ $('viewer').classList.add('hidden');document.body.style.overflow='';
+ if(!fromPop)history.back()}
+$('vclose').onclick=()=>closeViewer(false);
+$('vprev').onclick=e=>{e.stopPropagation();vGo(-1)};
+$('vnext').onclick=e=>{e.stopPropagation();vGo(1)};
+$('vshare').onclick=()=>{if(V)shareUnit(V.u)};
+document.addEventListener('keydown',e=>{if(!V)return;
+ if(e.key==='Escape')closeViewer(false);
+ else if(e.key==='ArrowLeft')vGo(document.dir==='rtl'?1:-1);
+ else if(e.key==='ArrowRight')vGo(document.dir==='rtl'?-1:1)});
+(function(){const st=$('vstage'),pts=new Map();
+ let startDist=0,startScale=1,lastX=0,lastY=0,downX=0,downY=0,downT=0,moved=0,lastTap=0,tapTimer=null;
+ const dist=()=>{const a=[...pts.values()];
+  return Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)};
+ st.addEventListener('pointerdown',e=>{if(e.target.closest('.vnav'))return;
+  st.setPointerCapture(e.pointerId);
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pts.size===1){downX=lastX=e.clientX;downY=lastY=e.clientY;
+   downT=Date.now();moved=0}
+  if(pts.size===2){startDist=dist();startScale=V.scale;
+   if(tapTimer){clearTimeout(tapTimer);tapTimer=null}}});
+ st.addEventListener('pointermove',e=>{if(!V||!pts.has(e.pointerId))return;
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pts.size===2){V.scale=Math.min(4,Math.max(1,startScale*dist()/startDist));
+   if(V.scale===1){V.tx=0;V.ty=0}vApply();return}
+  const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;
+  moved=Math.max(moved,Math.hypot(e.clientX-downX,e.clientY-downY));
+  if(V.scale>1){V.tx+=dx;V.ty+=dy;vApply()}});
+ const up=e=>{if(!V||!pts.has(e.pointerId))return;
+  const wasPinch=pts.size===2;pts.delete(e.pointerId);
+  if(wasPinch)return;
+  const dx=e.clientX-downX,dt=Date.now()-downT;
+  if(V.scale===1&&Math.abs(dx)>50&&dt<800){vGo(dx<0?1:-1);return} // swipe
+  if(moved<10&&dt<350){ // tap / double-tap
+   const now=Date.now();
+   if(now-lastTap<320){lastTap=0;
+    if(tapTimer){clearTimeout(tapTimer);tapTimer=null}
+    V.scale=V.scale>1?1:2.5;if(V.scale===1){V.tx=0;V.ty=0}vApply()}
+   else{lastTap=now;const x=e.clientX;
+    tapTimer=setTimeout(()=>{tapTimer=null;if(!V||V.scale>1)return;
+     const r=st.getBoundingClientRect(),f=(x-r.left)/r.width;
+     if(f<1/3)vGo(-1);else if(f>2/3)vGo(1)},330)}}};
+ st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
+ st.addEventListener('wheel',e=>{if(!V)return;e.preventDefault();
+  V.scale=Math.min(4,Math.max(1,V.scale*(e.deltaY<0?1.15:0.87)));
+  if(V.scale===1){V.tx=0;V.ty=0}vApply()},{passive:false});
+})();
+onpopstate=e=>{if(V&&!(e.state&&e.state.s==='viewer'))closeViewer(true);const s=e.state&&e.state.s;
  if(s==='list')showList();else if(s==='area')showArea();
  else if(s==='type')showType();
  else{$('main').classList.add('hidden');
