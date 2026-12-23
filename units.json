@@ -20,6 +20,24 @@
       "avail": "now"
     },
     {
+      "areaAr": "الكورنيش",
+      "areaEn": "Al Corniche",
+      "balcony": true,
+      "bath": 2,
+      "family": true,
+      "illus": true,
+      "lmAr": "قرب دوار السفينة والبحر",
+      "lmEn": "near the Ship Roundabout and the sea",
+      "n": 10,
+      "permit": "AJRE 2546",
+      "photos": "corniche-1bhk",
+      "type": "1bhk",
+      "price": 4200,
+      "deposit": 700,
+      "date": null,
+      "avail": "now"
+    },
+    {
       "areaAr": "الروضة 1",
       "areaEn": "Al Rawda 1",
       "balcony": true,
