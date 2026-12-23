@@ -41,40 +41,31 @@ header small{display:block;color:#5b6b7a;font-size:12px}
 .frow button{flex:0 0 auto;background:#fff;color:#1c2b3a;border:1px solid #b9c9b9;border-radius:999px;padding:5px 13px;font-size:14px}
 .frow button.on{background:#1e3a5f;color:#fff;font-weight:700}
 #list{padding-bottom:24px}
-#choose{max-width:540px;margin:0 auto;padding:22px 16px 28px;text-align:center}
+#choose{max-width:540px;margin:0 auto;padding:28px 18px 34px;text-align:center}
 #choose .welcome{color:#1e3a5f;font-size:24px;font-weight:800;line-height:1.5;margin-bottom:6px}
 #choose .welcomesub{color:#5b6b7a;font-size:16px;line-height:1.7;margin-bottom:10px}
-#choose h2{color:#1e3a5f;font-size:25px;margin:28px 0 12px}
+#choose h2{color:#1e3a5f;font-size:27px;font-weight:800;letter-spacing:.2px;margin:30px 0 18px}
+#choose .sub{color:#5b6b7a;font-size:17px;margin:-8px 0 22px}
 #choose h2:first-child{margin-top:0}
-#choose .frow{display:grid;grid-template-columns:1fr 1fr;gap:10px;overflow:visible;padding:0}
-#choose .frow button{width:100%;min-height:58px;padding:10px 8px;font-size:17px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;line-height:1.35;flex-wrap:wrap}
+#choose .frow{display:grid;grid-template-columns:1fr 1fr;gap:12px;overflow:visible;padding:0}
+#choose .frow button{width:100%;min-height:66px;padding:14px 12px;font-size:18px;font-weight:600;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;line-height:1.35;flex-wrap:wrap;box-shadow:0 1px 4px rgba(30,58,95,.06)}
 .cnt{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 8px;border-radius:999px;font-size:16px;font-weight:800;line-height:1}
 .cnt.glow{background:#16a34a;color:#fff;box-shadow:0 0 10px rgba(34,197,94,.95),0 0 22px rgba(34,197,94,.65)}
 .cnt.zero{background:#dbeafe;color:#1e3a5f;box-shadow:0 0 8px rgba(59,130,246,.55),0 0 16px rgba(59,130,246,.30);font-weight:800}
-.cnt.todaycnt{background:#d97706;color:#fff;box-shadow:0 0 10px rgba(245,158,11,.95),0 0 20px rgba(245,158,11,.55);border:1px solid #b45309}
-.cnt.tomorrowcnt{background:#7c3aed;color:#fff;box-shadow:0 0 10px rgba(124,58,237,.95),0 0 20px rgba(124,58,237,.55);border:1px solid #6d28d9}
 .cnt.soonred{background:#dc2626;color:#fff;box-shadow:0 0 10px rgba(220,38,38,.95),0 0 20px rgba(220,38,38,.55);font-weight:800;border:1px solid #b91c1c}
-/* Outside (type screen): no blue/red circles - plain counts only */
+/* Type screen: plain counts only, no circles */
 .cnt.plain{background:transparent;box-shadow:none;border:0;min-width:auto;height:auto;padding:0}
 .cnt.plain.zero{background:transparent;color:#1e3a5f;box-shadow:none}
 .cnt.plain.soonred{background:transparent;color:#dc2626;box-shadow:none;border:0}
-.legend{display:flex;gap:16px;justify-content:center;align-items:center;color:#5b6b7a;font-size:14px;margin:2px 0 14px;flex-wrap:wrap}
-.legend.stacked{flex-direction:column;gap:6px}
-.legend .today{color:#b45309;font-weight:700}
-.legend .tomorrow{color:#6d28d9;font-weight:700}
+.legend{display:flex;gap:22px;justify-content:center;align-items:center;color:#5b6b7a;font-size:15px;margin:4px 0 6px;flex-wrap:wrap}
 .legend .later{color:#dc2626;font-weight:700}
 .legend span{display:inline-flex;align-items:center;gap:6px}
-#choose .frow button .cnt.soonred,#choose .frow button .cnt.todaycnt,#choose .frow button .cnt.tomorrowcnt{min-width:26px;height:26px;font-size:14px;padding:0 6px}
 .dot{width:12px;height:12px;border-radius:50%;display:inline-block}
 .dot.now{background:#16a34a;box-shadow:0 0 8px rgba(34,197,94,.95)}
-.dot.today{background:#f59e0b;box-shadow:0 0 8px rgba(245,158,11,.95)}
-.dot.tomorrow{background:#7c3aed;box-shadow:0 0 8px rgba(124,58,237,.95)}
 .dot.soonred{background:#dc2626;box-shadow:0 0 8px rgba(220,38,38,.95)}
 .frow button.has{border-color:#22c55e;box-shadow:0 0 10px rgba(34,197,94,.35)}
-.frow button.hastoday{border-color:#f59e0b;box-shadow:0 0 10px rgba(245,158,11,.45)}
-.frow button.hastomorrow{border-color:#7c3aed;box-shadow:0 0 10px rgba(124,58,237,.45)}
 .frow button.haslater{border-color:#dc2626;box-shadow:0 0 10px rgba(220,38,38,.45)}
-/* Area with nothing available now/later: plain button, still clickable */
+/* Area with nothing available: plain button, still clickable */
 #choose .frow button{transition:box-shadow .2s,transform .1s;cursor:pointer}
 #choose .frow button:active{transform:scale(.98)}
 #choose .frow button:last-child:nth-child(odd){grid-column:1/-1}
@@ -234,55 +225,37 @@ function count(t,a){const m=U.filter(u=>(t==='all'||u.type===t)&&(a==='all'||are
   today:m.filter(u=>state(u)==='today').length,
   tomorrow:m.filter(u=>state(u)==='tomorrow').length,
   soon:m.filter(u=>state(u)==='later').length}}
-function chip(label,val,cur,fn,c,showSoon){const b=document.createElement('button');
+function chip(label,val,cur,fn,c,area){const b=document.createElement('button');
  const s=document.createElement('span');s.textContent=label;b.append(s);
- if(c){ // Outside (type screen): only now (green) + later (red), where
-  // later = today + tomorrow + later combined. The today/tomorrow/later
-  // breakdown appears only after tapping, on the area screen (showSoon)
-  // and in the list.
-  // Area screen: no blue 0 badge when nothing is available now - only
-  // the today/tomorrow/later badges that exist (red later glows); an
-  // area with none of them is just a plain clickable button.
-  if(c.now>0||!showSoon){const n=document.createElement('span');
-   n.className='cnt '+(c.now>0?'glow':'zero plain');n.textContent=c.now;n.title=T[L].avail;b.append(n)}
-  if(showSoon){
-   if(c.today>0){const o=document.createElement('span');
-    o.className='cnt todaycnt';o.textContent=c.today;o.title=T[L].todayAvail;b.append(o)}
-   if(c.tomorrow>0){const o=document.createElement('span');
-    o.className='cnt tomorrowcnt';o.textContent='+'+c.tomorrow;o.title=T[L].tomorrowAvail;b.append(o)}
-   if(c.soon>0){const r=document.createElement('span');
-    r.className='cnt soonred';r.textContent='+'+c.soon;r.title=T[L].later;b.append(r)}}
-  else{const laterAll=c.today+c.tomorrow+c.soon;
-   if(laterAll>0){const r=document.createElement('span');
-    r.className='cnt soonred plain';r.textContent='+'+laterAll;r.title=T[L].later;b.append(r)}}
-  if(c.now>0)b.classList.add('has');
-  else if(showSoon&&c.today>0)b.classList.add('hastoday');
-  else if(showSoon&&c.tomorrow>0)b.classList.add('hastomorrow');
-  else if(showSoon&&c.soon>0)b.classList.add('haslater')}
+ if(c){
+  const badge=(cls,txt,title)=>{const n=document.createElement('span');
+   n.className='cnt '+cls;n.textContent=txt;n.title=title;b.append(n)};
+  if(area){ // Area screen: ONE number only. Available now+today in
+   // green; otherwise later (tomorrow included) as red +N; otherwise
+   // a plain clickable button with no number. Tomorrow is named only
+   // on the unit card itself, never in these counts.
+   const avail=c.now+c.today,later=c.tomorrow+c.soon;
+   if(avail>0){badge('glow',avail,T[L].avail);b.classList.add('has')}
+   else if(later>0){badge('soonred','+'+later,T[L].later);
+    b.classList.add('haslater')}}
+  else{ // Type screen: available now + later (today/tomorrow/later
+   // folded into later), plain text counts, no circles.
+   badge(c.now>0?'glow':'zero plain',c.now,T[L].avail);
+   const later=c.today+c.tomorrow+c.soon;
+   if(later>0)badge('soonred plain','+'+later,T[L].later);
+   if(c.now>0)b.classList.add('has')}}
  if(val===cur)b.classList.add('on');b.onclick=()=>fn(val);return b}
-function legend(inside,c,areaScreen){const d=document.createElement('div');
- d.className='legend'+(areaScreen?' stacked':'');
- const outside=!areaScreen&&!inside;
- const row=(cls,dot,label,n,plus,showCount=true)=>'<span class="'+cls+'">'+(outside?'':'<i class="dot '+dot+'"></i>')+label
-  +(c&&showCount?' <span class="cnt '+(dot==='now'?'glow':dot==='today'?'todaycnt':dot==='tomorrow'?'tomorrowcnt':'soonred')+'">'
-    +(plus&&n>0?'+':'')+n+'</span>':'')+'</span>';
- // states: now green, today orange, tomorrow purple, later red.
- // Outside (type screen): only now + later (today/tomorrow folded into
- // later). Today/tomorrow breakdown from the area screen onward.
- const hasTom=c&&c.tomorrow>0;
- // Area screen top legend: now + today combined under "available now",
- // later left as its own red row (tomorrow row only when it exists).
- // Inside the list the legend stays detailed, matching the card badges.
- if(areaScreen){d.innerHTML=row('','now',T[L].avail,c?c.now+c.today:0)
-   +(hasTom?row('tomorrow','tomorrow',T[L].tomorrowAvail,c.tomorrow,true):'')
-   +row('later','soonred',T[L].later,c?c.soon:0,true);return d}
- if(inside){d.innerHTML=row('','now',T[L].avail,c?c.now:0)
-   +row('today','today',T[L].todayAvail,c?c.today:0)
-   +(hasTom?row('tomorrow','tomorrow',T[L].tomorrowAvail,c.tomorrow,true):'')
-   +row('later','soonred',T[L].later,c?c.soon:0,true);return d}
- // type screen legend: now + later labels only (counts are on the buttons)
- d.innerHTML=row('','now',T[L].avail,0,false,false)
-  +row('later','soonred',T[L].later,0,false,false);return d}
+function legend(c){const d=document.createElement('div');
+ d.className='legend';
+ // Inside the list only, one quiet line: available now (now+today)
+ // and later (tomorrow included). Today/tomorrow are named on the
+ // unit card banner itself, not repeated here.
+ const avail=c.now+c.today,later=c.tomorrow+c.soon;let h='';
+ if(avail>0)h+='<span><i class="dot now"></i>'+T[L].avail
+  +' <span class="cnt glow">'+avail+'</span></span>';
+ if(later>0)h+='<span class="later"><i class="dot soonred"></i>'+T[L].later
+  +' <span class="cnt soonred">+'+later+'</span></span>';
+ d.innerHTML=h;return d}
 function applyLang(l){if(!T[l])l='ar';L=l;
  document.documentElement.lang=l;document.documentElement.dir=T[l].dir;
  selT='all';selA='all';
@@ -320,17 +293,17 @@ function showType(){screen='type';
  const ws=document.createElement('p');ws.className='welcomesub';ws.textContent=T[L].welcomesub;
  const h=document.createElement('h2');h.textContent=T[L].what;
  const t=document.createElement('div');t.className='frow';
- c.append(w,ws,h,legend(false,count('all','all')),t);
+ c.append(w,ws,h,t);
  const pick=v=>{selT=v;selA='all';history.pushState({s:'area'},'',location.pathname);showArea()};
  for(const k in T[L].types)t.append(chip(T[L].types[k],k,selT,pick,count(k,'all')))}
 function showArea(){screen='area';
  $('list').classList.add('hidden');$('back').textContent=T[L].back;
  const c=$('choose');c.classList.remove('hidden');c.innerHTML='';
  const h=document.createElement('h2');h.textContent=T[L].where;
- const sub=document.createElement('p');sub.style.color='#5b6b7a';sub.style.marginBottom='14px';
+ const sub=document.createElement('p');sub.className='sub';
  sub.textContent=selT==='all'?T[L].all:T[L].types[selT];
  const a=document.createElement('div');a.className='frow';
- c.append(h,sub,legend(false,count(selT,'all'),true),a);
+ c.append(h,sub,a);
  const pick=v=>{selA=v;history.pushState({s:'list'},'',location.pathname);showList()};
  a.append(chip(T[L].allA+(selT==='all'?'':' - '+T[L].types[selT]),'all',selA,pick,count(selT,'all'),true));
  Object.entries(T[L].areas).forEach(([k,v])=>a.append(chip(v,k,selA,pick,count(selT,k),true)))}
@@ -338,7 +311,7 @@ function showList(){screen='list';$('choose').classList.add('hidden');$('list').
  $('back').textContent=T[L].back;
  const sel=[selT==='all'?T[L].all:T[L].types[selT],selA==='all'?T[L].allA:(T[L].areas[selA]||selA)].join(' - ');
  $('note').textContent=sel+' | '+T[L].note;
- $('listlegend').replaceChildren(legend(true,count(selT,selA)));render()}
+ $('listlegend').replaceChildren(legend(count(selT,selA)));render()}
 function render(){const t=T[L],box=$('cards');box.innerHTML='';
  const list=U.filter(u=>(selT==='all'||u.type===selT)&&(selA==='all'||areaKey(u)===selA));
  if(!list.length){box.innerHTML='<p style="text-align:center;padding:30px">'+t.none+'</p>';return}
