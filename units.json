@@ -1,24 +1,6 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "units": [
-    {
-      "areaAr": "النعيمية 1",
-      "areaEn": "Al Nuaimiya 1",
-      "balcony": true,
-      "bath": 2,
-      "family": true,
-      "illus": false,
-      "lmAr": "خلف فندق الساج - مقابل أسواق العين ونيستو",
-      "lmEn": "behind Al Saj Hotel - opposite Al Ain Markets and Nesto",
-      "n": 9,
-      "permit": "AJRE 2661",
-      "photos": "nuaimiya1-1bhk",
-      "type": "1bhk",
-      "price": 4500,
-      "deposit": 700,
-      "date": null,
-      "avail": "now"
-    },
     {
       "areaAr": "الكورنيش",
       "areaEn": "Corniche",
