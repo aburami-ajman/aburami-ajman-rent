@@ -19,6 +19,8 @@ header small{display:block;color:#5b6b7a;font-size:12px}
 .card{margin:14px;background:#fff;border:1px solid #d7e0d7;border-radius:18px;overflow:hidden}
 .card.avail{box-shadow:0 0 0 2px rgba(34,197,94,.65),0 0 24px rgba(34,197,94,.65);border-color:#16a34a}
 .card.soon{border-color:#f87171}
+.card.target{outline:3px solid #1e3a5f;outline-offset:2px;animation:targetpulse 1s ease-in-out 3}
+@keyframes targetpulse{50%{outline-color:#f59e0b;box-shadow:0 0 0 6px rgba(245,158,11,.45)}}
 .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .gal::-webkit-scrollbar{display:none}
 .gal img{flex:0 0 100%;scroll-snap-align:start;width:100%;aspect-ratio:4/3;object-fit:cover;background:#e8eee8;user-select:none;-webkit-user-drag:none}
@@ -179,7 +181,19 @@ const LM={
 function areaDisp(u){const m=u.areaEn.match(/^(.*?)( \d+)?$/);return (T[L].areas[m[1]]||m[1])+(m[2]||'')}
 function lmDisp(u){if(L==='ar')return u.lmAr;const t=LM[u.lmEn];return (t&&t[L])||u.lmEn}
 const $=id=>document.getElementById(id);
-fetch('units.json').then(r=>r.json()).then(d=>{U=d.units;UPD=d.updated;$('upd').textContent=T[L].upd+': '+UPD;});
+// ---- deep link to a specific unit: #u=<photos-folder>&lang=<lang> ----
+function parseDeep(){const q=new URLSearchParams(location.search),
+ h=new URLSearchParams(location.hash.replace(/^#\/?/,''));
+ const u=h.get('u')||q.get('u');if(!u)return null;
+ return{u:u,lang:h.get('lang')||q.get('lang')||''}}
+function unitLink(u){return location.origin+location.pathname
+ +'#u='+encodeURIComponent(u.photos)+'&lang='+encodeURIComponent(L)}
+const DEEP=parseDeep();
+fetch('units.json').then(r=>r.json()).then(d=>{U=d.units;UPD=d.updated;
+ $('upd').textContent=T[L].upd+': '+UPD;
+ if(DEEP)openDeep(DEEP,true);
+ else if(screen==='type')showType();else if(screen==='area')showArea();
+ else if(screen==='list')showList();});
 function areaKey(u){return u.areaEn.replace(/\s*\d+$/,'')}
 function count(t,a){const m=U.filter(u=>(t==='all'||u.type===t)&&(a==='all'||areaKey(u)===a));
  return{now:m.filter(u=>!u.date).length,soon:m.filter(u=>u.date).length}}
@@ -197,11 +211,36 @@ function legend(inside,c){const d=document.createElement('div');d.className='leg
   +(inside&&c?' <span class="cnt glow">'+c.now+'</span>':'')+'</span>'
   +(inside?'<span><i class="dot soonred"></i>'+T[L].soon
    +(c?' <span class="cnt soonred">'+(c.now>0?'+':'')+c.soon+'</span>':'')+'</span>':'');return d}
-function setLang(l){L=l;document.documentElement.lang=l;document.documentElement.dir=T[l].dir;
+function applyLang(l){if(!T[l])l='ar';L=l;
+ document.documentElement.lang=l;document.documentElement.dir=T[l].dir;
  selT='all';selA='all';
  $('lang').classList.add('hidden');$('main').classList.remove('hidden');
- $('back').textContent=T[l].back;if(UPD)$('upd').textContent=T[l].upd+': '+UPD;
- history.pushState({s:'type'},'');showType()}
+ $('back').textContent=T[l].back;if(UPD)$('upd').textContent=T[l].upd+': '+UPD}
+function setLang(l){applyLang(l);
+ history.pushState({s:'type'},'',location.pathname);showType()}
+// Open a shared link straight on that unit's card, in the sharer's language,
+// with a normal in-page back stack (list -> area -> type -> language).
+function openDeep(deep,initial){
+ const u=U.find(x=>x.photos===deep.u);
+ applyLang(deep.lang||L);
+ if(!u){ // unit gone / bad link: land on the type screen in that language
+  if(initial){history.replaceState({s:'lang'},'',location.pathname);
+   history.pushState({s:'type'},'',location.pathname)}
+  showType();return}
+ selT=u.type;selA=areaKey(u);
+ if(initial){history.replaceState({s:'lang'},'',location.pathname);
+  history.pushState({s:'type'},'',location.pathname);
+  history.pushState({s:'area'},'',location.pathname)}
+ history.pushState({s:'list',u:u.photos},'',unitLink(u));
+ showList();
+ requestAnimationFrame(()=>{const el=document.querySelector(
+   '.card[data-unit="'+CSS.escape(u.photos)+'"]');
+  if(el){el.classList.add('target');
+   el.scrollIntoView({behavior:'smooth',block:'start'});
+   setTimeout(()=>el.classList.remove('target'),3200)}})}
+if(DEEP&&T[DEEP.lang])applyLang(DEEP.lang); // no language-screen flash
+addEventListener('hashchange',()=>{const d=parseDeep();
+ if(d&&U.length)openDeep(d,false)});
 function showType(){screen='type';
  $('list').classList.add('hidden');$('back').textContent=T[L].back;
  const c=$('choose');c.classList.remove('hidden');c.innerHTML='';
@@ -210,7 +249,7 @@ function showType(){screen='type';
  const h=document.createElement('h2');h.textContent=T[L].what;
  const t=document.createElement('div');t.className='frow';
  c.append(w,ws,h,legend(),t);
- const pick=v=>{selT=v;selA='all';history.pushState({s:'area'},'');showArea()};
+ const pick=v=>{selT=v;selA='all';history.pushState({s:'area'},'',location.pathname);showArea()};
  for(const k in T[L].types)t.append(chip(T[L].types[k],k,selT,pick,count(k,'all')))}
 function showArea(){screen='area';
  $('list').classList.add('hidden');$('back').textContent=T[L].back;
@@ -220,7 +259,7 @@ function showArea(){screen='area';
  sub.textContent=selT==='all'?T[L].all:T[L].types[selT];
  const a=document.createElement('div');a.className='frow';
  c.append(h,sub,legend(),a);
- const pick=v=>{selA=v;history.pushState({s:'list'},'');showList()};
+ const pick=v=>{selA=v;history.pushState({s:'list'},'',location.pathname);showList()};
  a.append(chip(T[L].allA+(selT==='all'?'':' - '+T[L].types[selT]),'all',selA,pick,count(selT,'all')));
  Object.entries(T[L].areas).forEach(([k,v])=>a.append(chip(v,k,selA,pick,count(selT,k))))}
 function showList(){screen='list';$('choose').classList.add('hidden');$('list').classList.remove('hidden');
@@ -231,7 +270,7 @@ function showList(){screen='list';$('choose').classList.add('hidden');$('list').
 function render(){const t=T[L],box=$('cards');box.innerHTML='';
  const list=U.filter(u=>(selT==='all'||u.type===selT)&&(selA==='all'||areaKey(u)===selA));
  if(!list.length){box.innerHTML='<p style="text-align:center;padding:30px">'+t.none+'</p>';return}
- list.forEach(u=>{const d=document.createElement('div');d.className='card '+(u.date?'soon':'avail');
+ list.forEach(u=>{const d=document.createElement('div');d.className='card '+(u.date?'soon':'avail');d.dataset.unit=u.photos;
   let imgs='';for(let i=1;i<=u.n;i++)imgs+='<img loading="lazy" decoding="async" src="photos/'+u.photos+'/'+String(i).padStart(2,'0')+'.webp" alt="">';
   const date=u.date?u.date.split('-').reverse().join('/'):'';
   d.innerHTML='<div class="gal">'+imgs+'</div><div class="dots">1 / '+u.n+'</div><div class="body">'
@@ -271,11 +310,11 @@ let V=null;
 function photoSrc(u,i){return 'photos/'+u.photos+'/'+String(i+1).padStart(2,'0')+'.webp'}
 function shareUnit(u){const t=T[L];
  const date=u.date?u.date.split('-').reverse().join('/'):'';
- const link=location.origin+location.pathname;
+ const link=unitLink(u);
  const txt=[t.types[u.type]+' - '+t.ajman+' - '+areaDisp(u),lmDisp(u),
   (u.price-1).toLocaleString('en')+' '+t.month,t.incl,
   t.dep+': '+u.deposit,u.date?t.from+' '+date:t.avail,link].join('\n');
- if(navigator.share){navigator.share({title:t.types[u.type]+' - '+t.ajman,text:txt}).catch(()=>{})}
+ if(navigator.share){navigator.share({title:t.types[u.type]+' - '+t.ajman,text:txt,url:link}).catch(()=>{})}
  else{window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')}}
 function vApply(){const img=$('vimg');
  img.style.transform='translate('+V.tx+'px,'+V.ty+'px) scale('+V.scale+')';
