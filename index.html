@@ -370,8 +370,11 @@ function parseDeep(){const q=new URLSearchParams(location.search),
  h=new URLSearchParams(location.hash.replace(/^#\/?/,''));
  const u=h.get('u')||q.get('u');if(!u)return null;
  return{u:u,lang:h.get('lang')||q.get('lang')||''}}
-function unitLink(u){return location.origin+location.pathname
- +'#u='+encodeURIComponent(u.photos)+'&lang='+encodeURIComponent(L)}
+function unitLink(u){const url=new URL(location.pathname,location.origin);
+ const tok=new URLSearchParams(location.search).get('t');
+ if(tok)url.searchParams.set('t',tok); // same expiry token, before the hash
+ url.hash='u='+encodeURIComponent(u.photos)+'&lang='+encodeURIComponent(L);
+ return url.toString()}
 const DEEP=parseDeep();
 fetch('units.json').then(r=>r.json()).then(d=>{U=d.units;UPD=d.updated;
  $('upd').textContent=T[L].upd+': '+UPD;
