@@ -222,14 +222,31 @@ header small{display:block;color:#5b6b7a;font-size:12px}
   if(expired()){kill(false);return}
   verified=true;
   document.documentElement.style.visibility='visible';
-  // Private visitor counter: increment only on a valid (verified,
-  // unexpired) open, once per browser session per link. Nothing is
-  // shown on this page; the total is read only in admin.html.
+  // Private visitor counter v2: increment only on a valid (verified,
+  // unexpired) open, once per browser session per link, and never for
+  // an owner device (Ghazal/brother: admin.html marks the device in
+  // localStorage after password login). Counts total + per-day
+  // (Asia/Dubai date) and stamps last-visit (epoch minutes) via
+  // Abacus. Nothing is shown on this page; read only in admin.html.
   try{
+   var owner=false;
+   try{owner=localStorage.getItem('aburami-owner')==='1'}catch(e){}
    var ck='aburami-counted-'+t;
-   if(!sessionStorage.getItem(ck)){
+   if(!owner&&!sessionStorage.getItem(ck)){
     sessionStorage.setItem(ck,'1');
-    fetch('https://abacus.jasoncameron.dev/hit/aburami-ajman-rent-affda9044507/visits',{keepalive:true}).catch(function(){});
+    var NS='aburami-ajman-rent-affda9044507';
+    var parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Dubai',
+     year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+    var dp={};parts.forEach(function(p){dp[p.type]=p.value});
+    var day=dp.year+'-'+dp.month+'-'+dp.day;
+    var hit=function(k){fetch('https://abacus.jasoncameron.dev/hit/'+NS+'/'+k,
+     {keepalive:true}).catch(function(){})};
+    hit('visits');
+    hit('visits-'+day);
+    fetch('https://abacus.jasoncameron.dev/set/'+NS+'/last-visit?value='
+     +Math.floor(Date.now()/60000),
+     {method:'POST',keepalive:true,
+      headers:{Authorization:'Bearer c9cf2263-5acb-4cfe-8af3-fbe429337433'}}).catch(function(){});
    }
   }catch(e){}
 
