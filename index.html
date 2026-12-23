@@ -103,7 +103,7 @@ function showArea(){screen='area';
  const a=document.createElement('div');a.className='frow';
  c.append(h,sub,a);
  const pick=v=>{selA=v;history.pushState({s:'list'},'');showList()};
- a.append(chip(T[L].allA,'all',selA,pick,count(selT,'all')));
+ a.append(chip(T[L].allA+(selT==='all'?'':' - '+T[L].types[selT]),'all',selA,pick,count(selT,'all')));
  T[L].areas.forEach(ar=>a.append(chip(ar,ar,selA,pick,count(selT,ar))))}
 function showList(){screen='list';$('choose').classList.add('hidden');$('list').classList.remove('hidden');
  $('back').textContent=T[L].back;
