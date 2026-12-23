@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>شقق مفروشة للإيجار في عجمان - ABU RAMI REAL ESTATE</title>
-<meta name="description" content="شقق مفروشة للإيجار الشهري في عجمان شامل فواتير الكهرباء والماء والإنترنت - ABU RAMI REAL ESTATE">
+<title>شقق مفروشة للإيجار في عجمان - أبو رامي ABU RAMI REAL ESTATE</title>
+<meta name="description" content="شقق مفروشة للإيجار الشهري في عجمان شامل فواتير الكهرباء والماء والإنترنت - أبو رامي ABU RAMI REAL ESTATE">
 <link rel="icon" href="logo.webp">
 <style>
 *{box-sizing:border-box;margin:0}body{background:#f6f8f6;color:#1c2b3a;font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif}
@@ -43,13 +43,13 @@ header small{display:block;color:#5b6b7a;font-size:12px}
 </style></head><body>
 
 <section id="lang">
- <img class="logo" src="logo.webp" alt="ABU RAMI REAL ESTATE">
+ <img class="logo" src="logo.webp" alt="أبو رامي ABU RAMI REAL ESTATE">
  <h1>شقق مفروشة للإيجار في عجمان<br>Furnished Apartments for Rent in Ajman</h1>
  <div class="langbtns"><button onclick="setLang('ar')">عربي</button><button onclick="setLang('en')">English</button></div>
 </section>
 
 <section id="main" class="hidden">
- <header><img src="logo.webp" alt=""><div><b>ABU RAMI REAL ESTATE</b><small id="upd"></small></div>
+ <header><img src="logo.webp" alt=""><div><b>أبو رامي - ABU RAMI REAL ESTATE</b><small id="upd"></small></div>
  <button id="back" onclick="history.back()"></button></header>
  <div id="choose"></div>
  <div id="list" class="hidden"><div id="note"></div><div id="cards"></div></div>
@@ -80,27 +80,31 @@ function areaKey(u){return (L==='ar'?u.areaAr:u.areaEn).replace(/\s*\d+$/,'')}
 function count(t,a){return U.filter(u=>(t==='all'||u.type===t)&&(a==='all'||areaKey(u)===a)).length}
 function chip(label,val,cur,fn,c){const b=document.createElement('button');b.textContent=label+(c?' ('+c+')':'');
  if(val===cur)b.className='on';b.onclick=()=>fn(val);return b}
-function filtersInto(tEl,aEl,fn){const t=T[L];tEl.innerHTML='';aEl.innerHTML='';
- tEl.append(chip(t.all,'all',selT,fn,count('all',selA)));
- for(const k in t.types){const c=count(k,selA);tEl.append(chip(t.types[k],k,selT,fn,c))}
- aEl.append(chip(t.allA,'all',selA,fn,count(selT,'all')));
- t.areas.forEach(a=>{const c=count(selT,a);aEl.append(chip(a,a,selA,fn,c))})}
 function setLang(l){L=l;document.documentElement.lang=l;document.documentElement.dir=T[l].dir;
+ selT='all';selA='all';
  $('lang').classList.add('hidden');$('main').classList.remove('hidden');
  $('back').textContent=T[l].back;
- history.pushState({s:'choose'},'');showChoose()}
-function showChoose(){screen='choose';selT='all';selA='all';
- $('list').classList.add('hidden');
+ history.pushState({s:'type'},'');showType()}
+function showType(){screen='type';
+ $('list').classList.add('hidden');$('back').textContent=T[L].back;
  const c=$('choose');c.classList.remove('hidden');c.innerHTML='';
- const h1=document.createElement('h2');h1.textContent=T[L].what;
+ const h=document.createElement('h2');h.textContent=T[L].what;
  const t=document.createElement('div');t.className='frow';
- const h2=document.createElement('h2');h2.textContent=T[L].where;
+ c.append(h,t);
+ const pick=v=>{selT=v;selA='all';history.pushState({s:'area'},'');showArea()};
+ t.append(chip(T[L].all,'all',selT,pick,count('all','all')));
+ for(const k in T[L].types)t.append(chip(T[L].types[k],k,selT,pick,count(k,'all')))}
+function showArea(){screen='area';
+ $('list').classList.add('hidden');$('back').textContent=T[L].back;
+ const c=$('choose');c.classList.remove('hidden');c.innerHTML='';
+ const h=document.createElement('h2');h.textContent=T[L].where;
+ const sub=document.createElement('p');sub.style.color='#5b6b7a';sub.style.marginBottom='14px';
+ sub.textContent=selT==='all'?T[L].all:T[L].types[selT];
  const a=document.createElement('div');a.className='frow';
- c.append(h1,t,h2,a);
- filtersInto(t,a,()=>{});
- const open=()=>{history.pushState({s:'list'},'');showList()};
- [...t.children].forEach((b,i)=>b.onclick=()=>{selT=['all',...Object.keys(T[L].types)][i];selA='all';open()});
- [...a.children].forEach((b,i)=>b.onclick=()=>{selA=['all',...T[L].areas][i];selT='all';open()})}
+ c.append(h,sub,a);
+ const pick=v=>{selA=v;history.pushState({s:'list'},'');showList()};
+ a.append(chip(T[L].allA,'all',selA,pick,count(selT,'all')));
+ T[L].areas.forEach(ar=>a.append(chip(ar,ar,selA,pick,count(selT,ar))))}
 function showList(){screen='list';$('choose').classList.add('hidden');$('list').classList.remove('hidden');
  $('back').textContent=T[L].back;
  const sel=[selT==='all'?T[L].all:T[L].types[selT],selA==='all'?T[L].allA:selA].join(' - ');
@@ -138,7 +142,8 @@ function render(){const t=T[L],box=$('cards');box.innerHTML='';
    go(x<1/3?cur-1:cur+1)}); // left side prev, middle/right next, last loops to first
   box.append(d)})}
 onpopstate=e=>{const s=e.state&&e.state.s;
- if(s==='list')showList();else if(s==='choose')showChoose();
+ if(s==='list')showList();else if(s==='area')showArea();
+ else if(s==='type')showType();
  else{$('main').classList.add('hidden');
   $('lang').classList.remove('hidden');screen='lang'}};
 </script></body></html>
