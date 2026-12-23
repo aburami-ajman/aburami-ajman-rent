@@ -42,7 +42,7 @@ jobs:
           fi
           rm -f photos-update.zip
           # Sanity checks for this update
-          test "$(find photos/nuaimiya2-2bhk-sannara-b -name '*.webp' | wc -l)" -eq 11
+          test ! -e photos/rawda2-1bhk
 
       - name: Commit and push
         run: |
@@ -54,5 +54,5 @@ jobs:
             echo "No changes to commit"
             exit 0
           fi
-          git commit -m "Apply photos update: add nuaimiya2-2bhk-sannara-b"
+          git commit -m "Apply photos update: remove rawda2-1bhk (rented)"
           git push
