@@ -92,7 +92,6 @@ function showType(){screen='type';
  const t=document.createElement('div');t.className='frow';
  c.append(h,t);
  const pick=v=>{selT=v;selA='all';history.pushState({s:'area'},'');showArea()};
- t.append(chip(T[L].all,'all',selT,pick,count('all','all')));
  for(const k in T[L].types)t.append(chip(T[L].types[k],k,selT,pick,count(k,'all')))}
 function showArea(){screen='area';
  $('list').classList.add('hidden');$('back').textContent=T[L].back;
