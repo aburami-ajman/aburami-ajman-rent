@@ -11,16 +11,26 @@ input{width:100%;padding:16px;border-radius:14px;border:1px solid #d4af37;backgr
 button{width:100%;padding:16px;border:0;border-radius:14px;background:#d4af37;color:#111;font-size:20px;font-weight:800;cursor:pointer;margin:6px 0}
 #out{display:none;margin-top:16px}#link{word-break:break-all;background:#161616;border:1px solid #444;border-radius:14px;padding:14px;color:#fff;direction:ltr;font-size:14px;line-height:1.6}
 #msg{min-height:28px;color:#ffb4b4;font-weight:700}#exp{color:#9be29b}
+label{display:block;font-size:18px;font-weight:700;color:#f5e6c4;margin-top:8px}
+.presets{display:flex;gap:8px}.presets button{flex:1;padding:12px 4px;font-size:17px;background:#222;color:#f5e6c4;border:1px solid #d4af37}.presets button.active{background:#d4af37;color:#111}
 </style></head><body>
 <main>
 <h1>رابط زبون مؤقت</h1>
-<p>الرابط بيشتغل ساعة وحدة من لحظة توليده، وبعدها بيسكّر لحالو.</p>
+<p>اختار مدة الرابط بالدقائق، وبعدها بيسكّر لحالو.</p>
 <div id="gate">
 <input id="pw" type="password" placeholder="كلمة السر" autocomplete="current-password">
 <button id="enter">دخول</button>
 </div>
 <div id="panel" style="display:none">
-<button id="gen">توليد رابط جديد - ساعة</button>
+<label for="mins">مدة الرابط (دقيقة)</label>
+<input id="mins" type="number" inputmode="numeric" min="1" max="10080" step="1" value="60">
+<div class="presets">
+<button type="button" data-mins="15">15 دقيقة</button>
+<button type="button" data-mins="30">30 دقيقة</button>
+<button type="button" data-mins="60" class="active">ساعة</button>
+<button type="button" data-mins="120">ساعتين</button>
+</div>
+<button id="gen">توليد رابط جديد</button>
 <div id="out"><div id="link"></div><p id="exp"></p>
 <button id="copy">نسخ الرابط</button>
 <button id="wa">إرسال واتساب</button></div>
@@ -36,20 +46,24 @@ async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncod
 async function enter(){
  if(await sha($('pw').value)!==PW_HASH){$('msg').textContent='كلمة السر غلط';return}
  $('msg').textContent='';$('gate').style.display='none';$('panel').style.display='block';
- sessionStorage.setItem('aburami-admin','1');generate()}
+ sessionStorage.setItem('aburami-admin','1')}
 let current='';
 async function generate(){
- const exp=Math.floor(Date.now()/1000)+3600;
+ const mins=Math.floor(Number($('mins').value));
+ if(!mins||mins<1||mins>10080){$('msg').style.color='#ffb4b4';$('msg').textContent='حط مدة من 1 لـ 10080 دقيقة';return}
+ const exp=Math.floor(Date.now()/1000)+mins*60;
  const sig=(await sha(exp+'.'+SECRET)).slice(0,16);
  current=location.origin+location.pathname.replace(/admin\.html$/,'')+'?t='+exp.toString(36)+'.'+sig;
  $('link').textContent=current;$('out').style.display='block';
- $('exp').textContent='بينتهي الساعة '+new Date(exp*1000).toLocaleTimeString('ar-AE',{timeZone:'Asia/Dubai',hour:'2-digit',minute:'2-digit'});
+ $('exp').textContent='مدتو '+mins+' دقيقة - بينتهي الساعة '+new Date(exp*1000).toLocaleTimeString('ar-AE',{timeZone:'Asia/Dubai',hour:'2-digit',minute:'2-digit'});
  $('msg').textContent=''}
+document.querySelectorAll('.presets button').forEach(b=>b.onclick=()=>{$('mins').value=b.dataset.mins;document.querySelectorAll('.presets button').forEach(x=>x.classList.toggle('active',x===b))});
+$('mins').addEventListener('input',()=>{document.querySelectorAll('.presets button').forEach(x=>x.classList.toggle('active',x.dataset.mins===$('mins').value))});
 $('enter').onclick=enter;
 $('pw').addEventListener('keydown',e=>{if(e.key==='Enter')enter()});
 $('gen').onclick=generate;
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(current);$('msg').style.color='#9be29b';$('msg').textContent='اننسخ الرابط'}
  catch(e){$('msg').textContent='انسخو يدوي من فوق'}};
 $('wa').onclick=()=>{location.href='https://wa.me/?text='+encodeURIComponent(current)};
-if(sessionStorage.getItem('aburami-admin')==='1'){$('gate').style.display='none';$('panel').style.display='block';generate()}
+if(sessionStorage.getItem('aburami-admin')==='1'){$('gate').style.display='none';$('panel').style.display='block'}
 </script></body></html>
