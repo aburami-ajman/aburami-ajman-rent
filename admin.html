@@ -26,8 +26,6 @@ label{display:block;font-size:18px;font-weight:700;color:#f5e6c4;margin-top:8px}
 <p id="visitorsToday" style="font-size:18px;font-weight:700;color:#f5e6c4;margin:0 0 2px">زوار اليوم: …</p>
 <p id="lastVisit" style="font-size:16px;color:#cfc4a5;margin:0 0 4px">آخر زيارة: …</p>
 <button type="button" id="vrefresh" style="padding:10px;font-size:16px;background:#222;color:#f5e6c4;border:1px solid #d4af37">تحديث العدد</button>
-<p id="ownerNote" style="font-size:14px;color:#9be29b;margin:6px 0 0"></p>
-<button type="button" id="unmark" style="padding:8px;font-size:14px;background:#222;color:#cfc4a5;border:1px solid #555">إلغاء تعليم هاد الجهاز كمالك</button>
 <label for="mins">اختر الوقت أو اكتبه</label>
 <input id="mins" type="number" inputmode="numeric" min="1" max="10080" step="1" value="60">
 <div class="presets">
@@ -49,12 +47,11 @@ const PW_HASH='a5bbc684863cf44b918b678206fb153d295f7e325842cb301234aad62f140ee6'
 const $=id=>document.getElementById(id);
 async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
  return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-const NS='aburami-ajman-rent-affda9044507';
+const NS='aburami-ajman-rent-aee27bd90784';
 function dubaiDay(){const p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Dubai',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);return p.year+'-'+p.month+'-'+p.day}
 async function getCount(k){const r=await fetch('https://abacus.jasoncameron.dev/get/'+NS+'/'+k);
  if(r.status===404)return 0;const d=await r.json();return d.value??null}
-function markOwner(){try{localStorage.setItem('aburami-owner','1')}catch(e){}
- $('ownerNote').textContent='هاد الجهاز معلّم كمالك: زياراتك أنت وأخوك منو ما بتنحسب.'}
+function markOwner(){try{localStorage.setItem('aburami-owner','1')}catch(e){}}
 async function loadVisitors(){
  $('visitors').textContent='عدد الزوار الكلي: …';
  $('visitorsToday').textContent='زوار اليوم: …';
@@ -90,7 +87,5 @@ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(current);$('
  catch(e){$('msg').textContent='انسخو يدوي من فوق'}};
 $('wa').onclick=()=>{location.href='https://wa.me/?text='+encodeURIComponent(current)};
 $('vrefresh').onclick=loadVisitors;
-$('unmark').onclick=()=>{try{localStorage.removeItem('aburami-owner')}catch(e){}
- $('ownerNote').textContent='انشال تعليم المالك عن هاد الجهاز: زياراتو رح تنحسب.'};
 if(sessionStorage.getItem('aburami-admin')==='1'){$('gate').style.display='none';$('panel').style.display='block';markOwner();loadVisitors()}
 </script></body></html>
