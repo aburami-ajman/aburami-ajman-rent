@@ -44,13 +44,11 @@ header small{display:block;color:#5b6b7a;font-size:12px}
 .cnt{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 8px;border-radius:999px;font-size:16px;font-weight:800;line-height:1}
 .cnt.glow{background:#16a34a;color:#fff;box-shadow:0 0 10px rgba(34,197,94,.95),0 0 22px rgba(34,197,94,.65)}
 .cnt.zero{background:#e5e7eb;color:#9aa3ad;box-shadow:none;font-weight:600}
-.cnt.soon{background:#eef1f4;color:#7a8794;box-shadow:none;font-weight:700;border:1px solid #d3dae1;min-width:26px;height:26px;font-size:14px}
 .cnt.soonred{background:#dc2626;color:#fff;box-shadow:none;font-weight:800;border:1px solid #b91c1c}
 .legend{display:flex;gap:16px;justify-content:center;align-items:center;color:#5b6b7a;font-size:14px;margin:2px 0 14px;flex-wrap:wrap}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .dot{width:12px;height:12px;border-radius:50%;display:inline-block}
 .dot.now{background:#16a34a;box-shadow:0 0 8px rgba(34,197,94,.95)}
-.dot.soon{background:#c3ccd4;box-shadow:none}
 .dot.soonred{background:#dc2626;box-shadow:none}
 .frow button.has{border-color:#22c55e;box-shadow:0 0 10px rgba(34,197,94,.35)}
 .frow button.zero{color:#9aa3ad}
@@ -97,7 +95,7 @@ const T={ar:{dir:'rtl',back:'‹ رجوع',welcome:'أهلًا وسهلًا بك
  areas:{'Al Nuaimiya':'النعيمية','Al Rawda':'الروضة','Al Rashidiya':'الراشدية','Corniche':'الكورنيش','Al Mowaihat':'المويهات','Al Sinaeya':'الصناعية'},
  avail:'متاحة الآن',soon:'قادمة',from:'تتوفر',rent:'الإيجار',month:'درهم / شهر',incl:'شامل فواتير الكهرباء والماء والإنترنت',
  dep:'التأمين المسترد',permit:'رقم التصريح',illus:'صور توضيحية لنفس البناية والنوع',
- fam:'بناية عائلية',bath:'حمام',balc:'مع شرفة',note:'عجبتك شقة؟ خذ سكرين شوت إلها',
+ fam:'بناية عائلية',bath:'حمام',balc:'مع شرفة',note:'خذ لقطة شاشة أو اعمل مشاركة للإعلان للوسيط',
  upd:'آخر تحديث',ajman:'عجمان',none:'ما في شقق بهالاختيار حاليًا',
  share:'مشاركة',terms:'الإيجار شهري 30 يوم'},
 en:{dir:'ltr',back:'‹ Back',welcome:'Welcome to Abu Rami Real Estate',welcomesub:'We are happy to help you, choose the apartment type that suits you',what:'What are you looking for?',where:'Area',area:'Area',show:'Show apartments',all:'All',allA:'All areas',
@@ -105,7 +103,7 @@ en:{dir:'ltr',back:'‹ Back',welcome:'Welcome to Abu Rami Real Estate',welcomes
  areas:{'Al Nuaimiya':'Al Nuaimiya','Al Rawda':'Al Rawda','Al Rashidiya':'Al Rashidiya','Corniche':'Corniche','Al Mowaihat':'Al Mowaihat','Al Sinaeya':'Al Sinaeya'},
  avail:'Available now',soon:'Upcoming',from:'Available from',rent:'Rent',month:'AED / month',incl:'Including electricity, water and internet bills',
  dep:'Refundable deposit',permit:'Permit No.',illus:'Illustrative photos of the same building and type',
- fam:'Family building',bath:'bathroom(s)',balc:'With balcony',note:'Like an apartment? Take a screenshot of it',
+ fam:'Family building',bath:'bathroom(s)',balc:'With balcony',note:'Take a screenshot or share the listing with the broker',
  upd:'Last updated',ajman:'Ajman',none:'No apartments for this choice right now',
  share:'Share',terms:'Monthly rent (30 days)'},
 ru:{dir:'ltr',back:'‹ Назад',welcome:'Добро пожаловать в Abu Rami Real Estate',welcomesub:'Мы рады помочь вам, выберите подходящий тип квартиры',what:'Что вы ищете?',where:'Район',area:'Район',show:'Показать квартиры',all:'Все',allA:'Все районы',
@@ -113,7 +111,7 @@ ru:{dir:'ltr',back:'‹ Назад',welcome:'Добро пожаловать в 
  areas:{'Al Nuaimiya':'Аль-Нуаймия','Al Rawda':'Аль-Равда','Al Rashidiya':'Аль-Рашидия','Corniche':'Корниш','Al Mowaihat':'Аль-Мувайхат','Al Sinaeya':'Аль-Синайя'},
  avail:'Доступна сейчас',soon:'Скоро',from:'Доступна с',rent:'Аренда',month:'дирхам / месяц',incl:'Включая счета за электричество, воду и интернет',
  dep:'Возвращаемый залог',permit:'№ разрешения',illus:'Иллюстративные фото того же дома и типа',
- fam:'Семейный дом',bath:'ванная(ых)',balc:'С балконом',note:'Понравилась квартира? Сделайте скриншот',
+ fam:'Семейный дом',bath:'ванная(ых)',balc:'С балконом',note:'Сделайте скриншот или поделитесь объявлением с брокером',
  upd:'Последнее обновление',ajman:'Аджман',none:'Сейчас нет квартир по этому выбору',
  share:'Поделиться',terms:'Ежемесячная аренда (30 дней)'},
 hi:{dir:'ltr',back:'‹ वापस',welcome:'Abu Rami Real Estate में आपका स्वागत है',welcomesub:'हम आपकी मदद करके खुश हैं, अपने लिए उपयुक्त अपार्टमेंट का प्रकार चुनें',what:'आप क्या ढूंढ रहे हैं?',where:'क्षेत्र',area:'क्षेत्र',show:'अपार्टमेंट दिखाएँ',all:'सभी',allA:'सभी क्षेत्र',
@@ -121,7 +119,7 @@ hi:{dir:'ltr',back:'‹ वापस',welcome:'Abu Rami Real Estate में �
  areas:{'Al Nuaimiya':'अल नुऐमिया','Al Rawda':'अल रौदा','Al Rashidiya':'अल राशिदिया','Corniche':'कॉर्निश','Al Mowaihat':'अल मोवैहात','Al Sinaeya':'अल सिनैया'},
  avail:'अभी उपलब्ध',soon:'आने वाले',from:'उपलब्ध होगा',rent:'किराया',month:'दिरहम / महीना',incl:'बिजली, पानी और इंटरनेट के बिल शामिल',
  dep:'वापसी योग्य जमा',permit:'परमिट नंबर',illus:'उसी इमारत और प्रकार की उदाहरणात्मक तस्वीरें',
- fam:'पारिवारिक इमारत',bath:'बाथरूम',balc:'बालकनी के साथ',note:'अपार्टमेंट पसंद आया? उसका स्क्रीनशॉट लें',
+ fam:'पारिवारिक इमारत',bath:'बाथरूम',balc:'बालकनी के साथ',note:'स्क्रीनशॉट लें या विज्ञापन ब्रोकर के साथ साझा करें',
  upd:'अंतिम अपडेट',ajman:'अजमान',none:'इस विकल्प के लिए अभी कोई अपार्टमेंट नहीं है',
  share:'साझा करें',terms:'मासिक किराया (30 दिन)'},
 ur:{dir:'rtl',back:'‹ واپس',welcome:'ابو رامی رئیل اسٹیٹ میں خوش آمدید',welcomesub:'ہمیں آپ کی خدمت کر کے خوشی ہوگی، اپنے لیے موزوں اپارٹمنٹ کی قسم منتخب کریں',what:'آپ کیا تلاش کر رہے ہیں؟',where:'علاقہ',area:'علاقہ',show:'اپارٹمنٹس دکھائیں',all:'تمام',allA:'تمام علاقے',
@@ -129,7 +127,7 @@ ur:{dir:'rtl',back:'‹ واپس',welcome:'ابو رامی رئیل اسٹیٹ �
  areas:{'Al Nuaimiya':'النعیمیہ','Al Rawda':'الروضہ','Al Rashidiya':'الراشدیہ','Corniche':'کارنیش','Al Mowaihat':'المویہات','Al Sinaeya':'الصناعیہ'},
  avail:'ابھی دستیاب',soon:'آنے والے',from:'دستیاب ہوگا',rent:'کرایہ',month:'درہم / مہینہ',incl:'بجلی، پانی اور انٹرنیٹ کے بل شامل',
  dep:'قابل واپسی ضمانت',permit:'اجازت نمبر',illus:'اسی عمارت اور قسم کی مثالی تصاویر',
- fam:'خاندانی عمارت',bath:'باتھ روم',balc:'بالکونی کے ساتھ',note:'اپارٹمنٹ پسند آیا؟ اس کا اسکرین شاٹ لیں',
+ fam:'خاندانی عمارت',bath:'باتھ روم',balc:'بالکونی کے ساتھ',note:'اسکرین شاٹ لیں یا اشتہار بروکر کے ساتھ شیئر کریں',
  upd:'آخری اپڈیٹ',ajman:'عجمان',none:'اس انتخاب کے لیے فی الحال کوئی اپارٹمنٹ نہیں',
  share:'شیئر کریں',terms:'ماہانہ کرایہ (30 دن)'},
 fr:{dir:'ltr',back:'‹ Retour',welcome:'Bienvenue chez Abu Rami Real Estate',welcomesub:"Nous sommes heureux de vous aider, choisissez le type d'appartement qui vous convient",what:'Que recherchez-vous ?',where:'Quartier',area:'Quartier',show:'Voir les appartements',all:'Tout',allA:'Tous les quartiers',
@@ -137,7 +135,7 @@ fr:{dir:'ltr',back:'‹ Retour',welcome:'Bienvenue chez Abu Rami Real Estate',we
  areas:{'Al Nuaimiya':'Al Nuaimiya','Al Rawda':'Al Rawda','Al Rashidiya':'Al Rashidiya','Corniche':'Corniche','Al Mowaihat':'Al Mowaihat','Al Sinaeya':'Al Sinaeya'},
  avail:'Disponible maintenant',soon:'Bientôt',from:'Disponible à partir du',rent:'Loyer',month:'AED / mois',incl:"Factures d'électricité, d'eau et d'internet incluses",
  dep:'Caution remboursable',permit:'N° de permis',illus:'Photos illustratives du même immeuble et du même type',
- fam:'Immeuble familial',bath:'salle(s) de bain',balc:'Avec balcon',note:"Un appartement vous plaît ? Prenez-en une capture d'écran",
+ fam:'Immeuble familial',bath:'salle(s) de bain',balc:'Avec balcon',note:"Prenez une capture d'écran ou partagez l'annonce avec le courtier",
  upd:'Dernière mise à jour',ajman:'Ajman',none:'Aucun appartement pour ce choix pour le moment',
  share:'Partager',terms:'Location mensuelle (30 jours)'},
 es:{dir:'ltr',back:'‹ Atrás',welcome:'Bienvenido a Abu Rami Real Estate',welcomesub:'Estamos encantados de ayudarle, elija el tipo de apartamento que le convenga',what:'¿Qué está buscando?',where:'Zona',area:'Zona',show:'Ver apartamentos',all:'Todo',allA:'Todas las zonas',
@@ -145,7 +143,7 @@ es:{dir:'ltr',back:'‹ Atrás',welcome:'Bienvenido a Abu Rami Real Estate',welc
  areas:{'Al Nuaimiya':'Al Nuaimiya','Al Rawda':'Al Rawda','Al Rashidiya':'Al Rashidiya','Corniche':'Corniche','Al Mowaihat':'Al Mowaihat','Al Sinaeya':'Al Sinaeya'},
  avail:'Disponible ahora',soon:'Próximamente',from:'Disponible desde',rent:'Alquiler',month:'AED / mes',incl:'Incluye facturas de electricidad, agua e internet',
  dep:'Depósito reembolsable',permit:'N.º de permiso',illus:'Fotos ilustrativas del mismo edificio y tipo',
- fam:'Edificio familiar',bath:'baño(s)',balc:'Con balcón',note:'¿Le gusta un apartamento? Haga una captura de pantalla',
+ fam:'Edificio familiar',bath:'baño(s)',balc:'Con balcón',note:'Haga una captura de pantalla o comparta el anuncio con el corredor',
  upd:'Última actualización',ajman:'Ajman',none:'No hay apartamentos para esta opción por ahora',
  share:'Compartir',terms:'Alquiler mensual (30 días)'},
 zh:{dir:'ltr',back:'‹ 返回',welcome:'欢迎来到 Abu Rami Real Estate',welcomesub:'我们很高兴为您服务，请选择适合您的公寓类型',what:'您在寻找什么？',where:'区域',area:'区域',show:'查看公寓',all:'全部',allA:'所有区域',
@@ -153,7 +151,7 @@ zh:{dir:'ltr',back:'‹ 返回',welcome:'欢迎来到 Abu Rami Real Estate',welc
  areas:{'Al Nuaimiya':'阿尔努艾米亚','Al Rawda':'阿尔劳达','Al Rashidiya':'阿尔拉希迪亚','Corniche':'海滨大道','Al Mowaihat':'阿尔穆瓦伊哈特','Al Sinaeya':'阿尔西纳亚'},
  avail:'现在可入住',soon:'即将推出',from:'可入住日期',rent:'租金',month:'迪拉姆 / 月',incl:'包含电费、水费和网络费',
  dep:'可退押金',permit:'许可证编号',illus:'同一栋楼和同一户型的示意图照片',
- fam:'家庭公寓楼',bath:'间浴室',balc:'带阳台',note:'喜欢这套公寓吗？请截图保存',
+ fam:'家庭公寓楼',bath:'间浴室',balc:'带阳台',note:'请截图，或将房源分享给经纪人',
  upd:'最后更新',ajman:'阿治曼',none:'目前此选项没有公寓',
  share:'分享',terms:'月租（30天）'},
 uk:{dir:'ltr',back:'‹ Назад',welcome:'Ласкаво просимо до Abu Rami Real Estate',welcomesub:'Ми раді допомогти вам, оберіть тип квартири, який вам підходить',what:'Що ви шукаєте?',where:'Район',area:'Район',show:'Показати квартири',all:'Усі',allA:'Усі райони',
@@ -161,7 +159,7 @@ uk:{dir:'ltr',back:'‹ Назад',welcome:'Ласкаво просимо до 
  areas:{'Al Nuaimiya':'Аль-Нуаймія','Al Rawda':'Аль-Равда','Al Rashidiya':'Аль-Рашидія','Corniche':'Корніш','Al Mowaihat':'Аль-Мувайхат','Al Sinaeya':'Аль-Сіная'},
  avail:'Доступна зараз',soon:'Незабаром',from:'Доступна з',rent:'Оренда',month:'дирхам / місяць',incl:'Включаючи рахунки за електроенергію, воду та інтернет',
  dep:'Застава, що повертається',permit:'№ дозволу',illus:'Ілюстративні фото того ж будинку та типу',
- fam:'Сімейний будинок',bath:'ванна(и)',balc:'З балконом',note:'Сподобалася квартира? Зробіть скріншот',
+ fam:'Сімейний будинок',bath:'ванна(и)',balc:'З балконом',note:'Зробіть скріншот або поділіться оголошенням із брокером',
  upd:'Останнє оновлення',ajman:'Аджман',none:'Зараз немає квартир за цим вибором',
  share:'Поділитися',terms:'Щомісячна оренда (30 днів)'}};
 
@@ -187,21 +185,18 @@ function count(t,a){const m=U.filter(u=>(t==='all'||u.type===t)&&(a==='all'||are
  return{now:m.filter(u=>!u.date).length,soon:m.filter(u=>u.date).length}}
 function chip(label,val,cur,fn,c){const b=document.createElement('button');
  const s=document.createElement('span');s.textContent=label;b.append(s);
- if(c){ // outside (type/area): ONLY available-now count glows green; upcoming count stays muted grey, never red/glowing
-  if(c.now>0){const n=document.createElement('span');
-   n.className='cnt glow';n.textContent=c.now;n.title=T[L].avail;b.append(n);
-   b.classList.add('has')}
-  if(c.soon>0){const n=document.createElement('span');
-   n.className='cnt soon';n.textContent=(c.now>0?'+':'')+c.soon;n.title=T[L].soon;b.append(n)}
-  if(c.now===0&&c.soon===0){const n=document.createElement('span');
-   n.className='cnt zero';n.textContent='0';b.append(n);b.classList.add('zero')}}
+ if(c){ // outside (type/area): ONLY the available-now count shows (glowing green); upcoming count is hidden completely outside
+  const n=document.createElement('span');
+  n.className='cnt '+(c.now>0?'glow':'zero');n.textContent=c.now;n.title=T[L].avail;b.append(n);
+  if(c.now>0)b.classList.add('has');else b.classList.add('zero')}
  if(val===cur)b.classList.add('on');b.onclick=()=>fn(val);return b}
 function legend(inside,c){const d=document.createElement('div');d.className='legend';
- // outside: upcoming dot muted grey; inside the area/type list: upcoming count + dot in red
+ // outside: only "available now" in the legend, upcoming hidden completely;
+ // inside the area/type list: available count glowing green + upcoming count/dot in red
  d.innerHTML='<span><i class="dot now"></i>'+T[L].avail
   +(inside&&c?' <span class="cnt glow">'+c.now+'</span>':'')+'</span>'
-  +'<span><i class="dot '+(inside?'soonred':'soon')+'"></i>'+T[L].soon
-  +(inside&&c?' <span class="cnt soonred">'+(c.now>0?'+':'')+c.soon+'</span>':'')+'</span>';return d}
+  +(inside?'<span><i class="dot soonred"></i>'+T[L].soon
+   +(c?' <span class="cnt soonred">'+(c.now>0?'+':'')+c.soon+'</span>':'')+'</span>':'');return d}
 function setLang(l){L=l;document.documentElement.lang=l;document.documentElement.dir=T[l].dir;
  selT='all';selA='all';
  $('lang').classList.add('hidden');$('main').classList.remove('hidden');
