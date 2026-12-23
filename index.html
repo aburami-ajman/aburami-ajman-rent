@@ -222,6 +222,17 @@ header small{display:block;color:#5b6b7a;font-size:12px}
   if(expired()){kill(false);return}
   verified=true;
   document.documentElement.style.visibility='visible';
+  // Private visitor counter: increment only on a valid (verified,
+  // unexpired) open, once per browser session per link. Nothing is
+  // shown on this page; the total is read only in admin.html.
+  try{
+   var ck='aburami-counted-'+t;
+   if(!sessionStorage.getItem(ck)){
+    sessionStorage.setItem(ck,'1');
+    fetch('https://abacus.jasoncameron.dev/hit/aburami-ajman-rent-affda9044507/visits',{keepalive:true}).catch(function(){});
+   }
+  }catch(e){}
+
  }).catch(function(){kill(false)});
 })();
 </script>
