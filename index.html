@@ -149,7 +149,8 @@ const LM={
 'behind Ittihad Center - near Amina Hospital':{ru:'за Ittihad Center - рядом с больницей Amina',hi:'Ittihad Center के पीछे - Amina अस्पताल के पास',ur:'اتحاد سینٹر کے پیچھے - امینہ ہسپتال کے قریب',fr:'derrière Ittihad Center - près de l’hôpital Amina',es:'detrás de Ittihad Center - cerca del hospital Amina',zh:'在 Ittihad Center 后面 - 靠近 Amina 医院',uk:'за Ittihad Center - поруч із лікарнею Amina'},
 'near Kuwait Street':{ru:'рядом с улицей Кувейт',hi:'कुवैत स्ट्रीट के पास',ur:'کویت اسٹریٹ کے قریب',fr:'près de la rue du Koweït',es:'cerca de la calle Kuwait',zh:'靠近 Kuwait Street（科威特街）',uk:'поруч із вулицею Кувейт'},
 'near Ladies Park':{ru:'рядом с Ladies Park',hi:'Ladies Park के पास',ur:'لیڈیز پارک کے قریب',fr:'près du Ladies Park',es:'cerca del Ladies Park',zh:'靠近 Ladies Park（女士公园）',uk:'поруч із Ladies Park'},
-'near Al Mubarak Markets':{ru:'рядом с Al Mubarak Markets',hi:'Al Mubarak Markets के पास',ur:'المبارک مارکیٹس کے قریب',fr:'près de Al Mubarak Markets',es:'cerca de Al Mubarak Markets',zh:'靠近 Al Mubarak Markets',uk:'поруч із Al Mubarak Markets'}};
+'near Al Mubarak Markets':{ru:'рядом с Al Mubarak Markets',hi:'Al Mubarak Markets के पास',ur:'المبارک مارکیٹس کے قریب',fr:'près de Al Mubarak Markets',es:'cerca de Al Mubarak Markets',zh:'靠近 Al Mubarak Markets',uk:'поруч із Al Mubarak Markets'},
+'opposite Ajman Academy School':{ru:'напротив школы Ajman Academy',hi:'Ajman Academy स्कूल के सामने',ur:'عجمان اکیڈمی اسکول کے سامنے',fr:'en face de l’école Ajman Academy',es:'frente a la escuela Ajman Academy',zh:'在 Ajman Academy 学校对面',uk:'навпроти школи Ajman Academy'}};
 function areaDisp(u){const m=u.areaEn.match(/^(.*?)( \d+)?$/);return (T[L].areas[m[1]]||m[1])+(m[2]||'')}
 function lmDisp(u){if(L==='ar')return u.lmAr;const t=LM[u.lmEn];return (t&&t[L])||u.lmEn}
 const $=id=>document.getElementById(id);
