@@ -33,6 +33,8 @@ header small{display:block;color:#5b6b7a;font-size:12px}
 .frow button.on{background:#1e3a5f;color:#fff;font-weight:700}
 #list{padding-bottom:24px}
 #choose{max-width:540px;margin:0 auto;padding:22px 16px 28px;text-align:center}
+#choose .welcome{color:#1e3a5f;font-size:24px;font-weight:800;line-height:1.5;margin-bottom:6px}
+#choose .welcomesub{color:#5b6b7a;font-size:16px;line-height:1.7;margin-bottom:10px}
 #choose h2{color:#1e3a5f;font-size:25px;margin:28px 0 12px}
 #choose h2:first-child{margin-top:0}
 #choose .frow{display:grid;grid-template-columns:1fr 1fr;gap:10px;overflow:visible;padding:0}
@@ -58,7 +60,7 @@ header small{display:block;color:#5b6b7a;font-size:12px}
 
 <script>
 let L='ar',U=[],selT='all',selA='all',screen='lang';
-const T={ar:{dir:'rtl',back:'‹ رجوع',what:'شو طلبك؟',where:'المنطقة',area:'المنطقة',show:'عرض الشقق',all:'الكل',allA:'كل المناطق',
+const T={ar:{dir:'rtl',back:'‹ رجوع',welcome:'أهلًا وسهلًا بك في أبو رامي للعقارات',welcomesub:'يسعدنا خدمتك، اختر نوع الشقة المناسبة لك',what:'عن ماذا تبحث؟',where:'المنطقة',area:'المنطقة',show:'عرض الشقق',all:'الكل',allA:'كل المناطق',
  types:{studio:'استديو', '1bhk':'غرفة وصالة','2bhk':'غرفتين وصالة','3bhk':'3 غرف وصالة'},
  areas:['النعيمية','الروضة','الراشدية','الكورنيش','المويهات','الصناعية'],
  avail:'متاحة الآن',from:'تتوفر',rent:'الإيجار',month:'درهم / شهر',incl:'شامل فواتير الكهرباء والماء والإنترنت',
@@ -66,7 +68,7 @@ const T={ar:{dir:'rtl',back:'‹ رجوع',what:'شو طلبك؟',where:'الم�
  fam:'بناية عائلية',bath:'حمام',balc:'مع شرفة',note:'عجبتك شقة؟ خذ سكرين شوت إلها',
  upd:'آخر تحديث',ajman:'عجمان',none:'ما في شقق بهالاختيار حاليًا',
  terms:'الإيجار شهري 30 يوم'},
-en:{dir:'ltr',back:'‹ Back',what:'What do you need?',where:'Area',area:'Area',show:'Show apartments',all:'All',allA:'All areas',
+en:{dir:'ltr',back:'‹ Back',welcome:'Welcome to Abu Rami Real Estate',welcomesub:'We are happy to help you, choose the apartment type that suits you',what:'What are you looking for?',where:'Area',area:'Area',show:'Show apartments',all:'All',allA:'All areas',
  types:{studio:'Studio','1bhk':'1 Bedroom + Hall','2bhk':'2 Bedrooms + Hall','3bhk':'3 Bedrooms + Hall'},
  areas:['Al Nuaimiya','Al Rawda','Al Rashidiya','Corniche','Al Mowaihat','Al Sinaeya'],
  avail:'Available now',from:'Available from',rent:'Rent',month:'AED / month',incl:'Including electricity, water and internet bills',
@@ -88,9 +90,11 @@ function setLang(l){L=l;document.documentElement.lang=l;document.documentElement
 function showType(){screen='type';
  $('list').classList.add('hidden');$('back').textContent=T[L].back;
  const c=$('choose');c.classList.remove('hidden');c.innerHTML='';
+ const w=document.createElement('div');w.className='welcome';w.textContent=T[L].welcome;
+ const ws=document.createElement('p');ws.className='welcomesub';ws.textContent=T[L].welcomesub;
  const h=document.createElement('h2');h.textContent=T[L].what;
  const t=document.createElement('div');t.className='frow';
- c.append(h,t);
+ c.append(w,ws,h,t);
  const pick=v=>{selT=v;selA='all';history.pushState({s:'area'},'');showArea()};
  for(const k in T[L].types)t.append(chip(T[L].types[k],k,selT,pick,count(k,'all')))}
 function showArea(){screen='area';
