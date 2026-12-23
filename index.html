@@ -10,7 +10,7 @@ button{font:inherit;cursor:pointer}
 #lang{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center}
 #lang img.logo{width:min(300px,70vw);border-radius:18px;background:#fff}
 #lang h1{color:#1e3a5f;font-size:26px;line-height:1.4}
-.langbtns{display:flex;gap:14px}.langbtns button{background:#1e3a5f;color:#fff;border:0;border-radius:14px;padding:16px 42px;font-size:22px;font-weight:700}
+.langbtns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;max-width:560px}.langbtns button{background:#1e3a5f;color:#fff;border:0;border-radius:14px;padding:14px 30px;font-size:20px;font-weight:700}
 header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);padding:10px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #d7e0d7}
 header img{width:44px;height:44px;border-radius:10px;object-fit:contain;background:#fff}header b{color:#1e3a5f;font-size:16px}
 header small{display:block;color:#5b6b7a;font-size:12px}
@@ -52,7 +52,7 @@ header small{display:block;color:#5b6b7a;font-size:12px}
 <section id="lang">
  <img class="logo" src="logo.webp" alt="أبو رامي ABU RAMI REAL ESTATE">
  <h1>شقق مفروشة للإيجار في عجمان<br>Furnished Apartments for Rent in Ajman</h1>
- <div class="langbtns"><button onclick="setLang('ar')">عربي</button><button onclick="setLang('en')">English</button></div>
+ <div class="langbtns"><button onclick="setLang('ar')">عربي</button><button onclick="setLang('en')">English</button><button onclick="setLang('ru')">Русский</button><button onclick="setLang('hi')">हिन्दी</button><button onclick="setLang('ur')">اردو</button><button onclick="setLang('fr')">Français</button><button onclick="setLang('es')">Español</button></div>
 </section>
 
 <section id="main" class="hidden">
@@ -64,10 +64,10 @@ header small{display:block;color:#5b6b7a;font-size:12px}
 
 
 <script>
-let L='ar',U=[],selT='all',selA='all',screen='lang';
+let L='ar',U=[],selT='all',selA='all',screen='lang',UPD='';
 const T={ar:{dir:'rtl',back:'‹ رجوع',welcome:'أهلًا وسهلًا بك في أبو رامي للعقارات',welcomesub:'يسعدنا خدمتك، اختر نوع الشقة المناسبة لك',what:'عن ماذا تبحث؟',where:'المنطقة',area:'المنطقة',show:'عرض الشقق',all:'الكل',allA:'كل المناطق',
  types:{studio:'استديو', '1bhk':'غرفة وصالة','2bhk':'غرفتين وصالة','3bhk':'3 غرف وصالة'},
- areas:['النعيمية','الروضة','الراشدية','الكورنيش','المويهات','الصناعية'],
+ areas:{'Al Nuaimiya':'النعيمية','Al Rawda':'الروضة','Al Rashidiya':'الراشدية','Corniche':'الكورنيش','Al Mowaihat':'المويهات','Al Sinaeya':'الصناعية'},
  avail:'متاحة الآن',from:'تتوفر',rent:'الإيجار',month:'درهم / شهر',incl:'شامل فواتير الكهرباء والماء والإنترنت',
  dep:'التأمين المسترد',permit:'رقم التصريح',illus:'صور توضيحية لنفس البناية والنوع',
  fam:'بناية عائلية',bath:'حمام',balc:'مع شرفة',note:'عجبتك شقة؟ خذ سكرين شوت إلها',
@@ -75,15 +75,70 @@ const T={ar:{dir:'rtl',back:'‹ رجوع',welcome:'أهلًا وسهلًا بك
  terms:'الإيجار شهري 30 يوم'},
 en:{dir:'ltr',back:'‹ Back',welcome:'Welcome to Abu Rami Real Estate',welcomesub:'We are happy to help you, choose the apartment type that suits you',what:'What are you looking for?',where:'Area',area:'Area',show:'Show apartments',all:'All',allA:'All areas',
  types:{studio:'Studio','1bhk':'1 Bedroom + Hall','2bhk':'2 Bedrooms + Hall','3bhk':'3 Bedrooms + Hall'},
- areas:['Al Nuaimiya','Al Rawda','Al Rashidiya','Corniche','Al Mowaihat','Al Sinaeya'],
+ areas:{'Al Nuaimiya':'Al Nuaimiya','Al Rawda':'Al Rawda','Al Rashidiya':'Al Rashidiya','Corniche':'Corniche','Al Mowaihat':'Al Mowaihat','Al Sinaeya':'Al Sinaeya'},
  avail:'Available now',from:'Available from',rent:'Rent',month:'AED / month',incl:'Including electricity, water and internet bills',
  dep:'Refundable deposit',permit:'Permit No.',illus:'Illustrative photos of the same building and type',
  fam:'Family building',bath:'bathroom(s)',balc:'With balcony',note:'Like an apartment? Take a screenshot of it',
  upd:'Last updated',ajman:'Ajman',none:'No apartments for this choice right now',
- terms:'Monthly rent (30 days)'}};
+ terms:'Monthly rent (30 days)'},
+ru:{dir:'ltr',back:'‹ Назад',welcome:'Добро пожаловать в Abu Rami Real Estate',welcomesub:'Мы рады помочь вам, выберите подходящий тип квартиры',what:'Что вы ищете?',where:'Район',area:'Район',show:'Показать квартиры',all:'Все',allA:'Все районы',
+ types:{studio:'Студия','1bhk':'1 спальня + зал','2bhk':'2 спальни + зал','3bhk':'3 спальни + зал'},
+ areas:{'Al Nuaimiya':'Аль-Нуаймия','Al Rawda':'Аль-Равда','Al Rashidiya':'Аль-Рашидия','Corniche':'Корниш','Al Mowaihat':'Аль-Мувайхат','Al Sinaeya':'Аль-Синайя'},
+ avail:'Доступна сейчас',from:'Доступна с',rent:'Аренда',month:'дирхам / месяц',incl:'Включая счета за электричество, воду и интернет',
+ dep:'Возвращаемый залог',permit:'№ разрешения',illus:'Иллюстративные фото того же дома и типа',
+ fam:'Семейный дом',bath:'ванная(ых)',balc:'С балконом',note:'Понравилась квартира? Сделайте скриншот',
+ upd:'Последнее обновление',ajman:'Аджман',none:'Сейчас нет квартир по этому выбору',
+ terms:'Ежемесячная аренда (30 дней)'},
+hi:{dir:'ltr',back:'‹ वापस',welcome:'Abu Rami Real Estate में आपका स्वागत है',welcomesub:'हम आपकी मदद करके खुश हैं, अपने लिए उपयुक्त अपार्टमेंट का प्रकार चुनें',what:'आप क्या ढूंढ रहे हैं?',where:'क्षेत्र',area:'क्षेत्र',show:'अपार्टमेंट दिखाएँ',all:'सभी',allA:'सभी क्षेत्र',
+ types:{studio:'स्टूडियो','1bhk':'1 बेडरूम + हॉल','2bhk':'2 बेडरूम + हॉल','3bhk':'3 बेडरूम + हॉल'},
+ areas:{'Al Nuaimiya':'अल नुऐमिया','Al Rawda':'अल रौदा','Al Rashidiya':'अल राशिदिया','Corniche':'कॉर्निश','Al Mowaihat':'अल मोवैहात','Al Sinaeya':'अल सिनैया'},
+ avail:'अभी उपलब्ध',from:'उपलब्ध होगा',rent:'किराया',month:'दिरहम / महीना',incl:'बिजली, पानी और इंटरनेट के बिल शामिल',
+ dep:'वापसी योग्य जमा',permit:'परमिट नंबर',illus:'उसी इमारत और प्रकार की उदाहरणात्मक तस्वीरें',
+ fam:'पारिवारिक इमारत',bath:'बाथरूम',balc:'बालकनी के साथ',note:'अपार्टमेंट पसंद आया? उसका स्क्रीनशॉट लें',
+ upd:'अंतिम अपडेट',ajman:'अजमान',none:'इस विकल्प के लिए अभी कोई अपार्टमेंट नहीं है',
+ terms:'मासिक किराया (30 दिन)'},
+ur:{dir:'rtl',back:'‹ واپس',welcome:'ابو رامی رئیل اسٹیٹ میں خوش آمدید',welcomesub:'ہمیں آپ کی خدمت کر کے خوشی ہوگی، اپنے لیے موزوں اپارٹمنٹ کی قسم منتخب کریں',what:'آپ کیا تلاش کر رہے ہیں؟',where:'علاقہ',area:'علاقہ',show:'اپارٹمنٹس دکھائیں',all:'تمام',allA:'تمام علاقے',
+ types:{studio:'اسٹوڈیو','1bhk':'1 بیڈروم + ہال','2bhk':'2 بیڈروم + ہال','3bhk':'3 بیڈروم + ہال'},
+ areas:{'Al Nuaimiya':'النعیمیہ','Al Rawda':'الروضہ','Al Rashidiya':'الراشدیہ','Corniche':'کارنیش','Al Mowaihat':'المویہات','Al Sinaeya':'الصناعیہ'},
+ avail:'ابھی دستیاب',from:'دستیاب ہوگا',rent:'کرایہ',month:'درہم / مہینہ',incl:'بجلی، پانی اور انٹرنیٹ کے بل شامل',
+ dep:'قابل واپسی ضمانت',permit:'اجازت نمبر',illus:'اسی عمارت اور قسم کی مثالی تصاویر',
+ fam:'خاندانی عمارت',bath:'باتھ روم',balc:'بالکونی کے ساتھ',note:'اپارٹمنٹ پسند آیا؟ اس کا اسکرین شاٹ لیں',
+ upd:'آخری اپڈیٹ',ajman:'عجمان',none:'اس انتخاب کے لیے فی الحال کوئی اپارٹمنٹ نہیں',
+ terms:'ماہانہ کرایہ (30 دن)'},
+fr:{dir:'ltr',back:'‹ Retour',welcome:'Bienvenue chez Abu Rami Real Estate',welcomesub:"Nous sommes heureux de vous aider, choisissez le type d'appartement qui vous convient",what:'Que recherchez-vous ?',where:'Quartier',area:'Quartier',show:'Voir les appartements',all:'Tout',allA:'Tous les quartiers',
+ types:{studio:'Studio','1bhk':'1 chambre + salon','2bhk':'2 chambres + salon','3bhk':'3 chambres + salon'},
+ areas:{'Al Nuaimiya':'Al Nuaimiya','Al Rawda':'Al Rawda','Al Rashidiya':'Al Rashidiya','Corniche':'Corniche','Al Mowaihat':'Al Mowaihat','Al Sinaeya':'Al Sinaeya'},
+ avail:'Disponible maintenant',from:'Disponible à partir du',rent:'Loyer',month:'AED / mois',incl:"Factures d'électricité, d'eau et d'internet incluses",
+ dep:'Caution remboursable',permit:'N° de permis',illus:'Photos illustratives du même immeuble et du même type',
+ fam:'Immeuble familial',bath:'salle(s) de bain',balc:'Avec balcon',note:"Un appartement vous plaît ? Prenez-en une capture d'écran",
+ upd:'Dernière mise à jour',ajman:'Ajman',none:'Aucun appartement pour ce choix pour le moment',
+ terms:'Location mensuelle (30 jours)'},
+es:{dir:'ltr',back:'‹ Atrás',welcome:'Bienvenido a Abu Rami Real Estate',welcomesub:'Estamos encantados de ayudarle, elija el tipo de apartamento que le convenga',what:'¿Qué está buscando?',where:'Zona',area:'Zona',show:'Ver apartamentos',all:'Todo',allA:'Todas las zonas',
+ types:{studio:'Estudio','1bhk':'1 dormitorio + salón','2bhk':'2 dormitorios + salón','3bhk':'3 dormitorios + salón'},
+ areas:{'Al Nuaimiya':'Al Nuaimiya','Al Rawda':'Al Rawda','Al Rashidiya':'Al Rashidiya','Corniche':'Corniche','Al Mowaihat':'Al Mowaihat','Al Sinaeya':'Al Sinaeya'},
+ avail:'Disponible ahora',from:'Disponible desde',rent:'Alquiler',month:'AED / mes',incl:'Incluye facturas de electricidad, agua e internet',
+ dep:'Depósito reembolsable',permit:'N.º de permiso',illus:'Fotos ilustrativas del mismo edificio y tipo',
+ fam:'Edificio familiar',bath:'baño(s)',balc:'Con balcón',note:'¿Le gusta un apartamento? Haga una captura de pantalla',
+ upd:'Última actualización',ajman:'Ajman',none:'No hay apartamentos para esta opción por ahora',
+ terms:'Alquiler mensual (30 días)'}};
+
+const LM={
+'behind Al Saj Hotel - opposite Al Ain Markets and Nesto':{ru:'за отелем Al Saj - напротив Al Ain Markets и Nesto',hi:'Al Saj होटल के पीछे - Al Ain Markets और Nesto के सामने',ur:'الساج ہوٹل کے پیچھے - العین مارکیٹس اور نیسٹو کے سامنے',fr:'derrière l’hôtel Al Saj - en face de Al Ain Markets et Nesto',es:'detrás del hotel Al Saj - frente a Al Ain Markets y Nesto'},
+'behind Al Hamidiya Police Station':{ru:'за полицейским участком Аль-Хамидия',hi:'अल हमीदिया पुलिस स्टेशन के पीछे',ur:'الحمیدیہ پولیس اسٹیشن کے پیچھے',fr:'derrière le commissariat Al Hamidiya',es:'detrás de la comisaría Al Hamidiya'},
+'behind Al Rawda Bridge':{ru:'за мостом Аль-Равда',hi:'अल रौदा पुल के पीछे',ur:'الروضہ پل کے پیچھے',fr:'derrière le pont Al Rawda',es:'detrás del puente Al Rawda'},
+'opposite Al Hoot Center - near Kuwait Street':{ru:'напротив Al Hoot Center - рядом с улицей Кувейт',hi:'Al Hoot Center के सामने - कुवैत स्ट्रीट के पास',ur:'الحوت سینٹر کے سامنے - کویت اسٹریٹ کے قریب',fr:'en face du Al Hoot Center - près de la rue du Koweït',es:'frente al Al Hoot Center - cerca de la calle Kuwait'},
+'opposite Al Ain Palace Hotel':{ru:'напротив отеля Al Ain Palace',hi:'Al Ain Palace होटल के सामने',ur:'العین پیلس ہوٹل کے سامنے',fr:'en face de l’hôtel Al Ain Palace',es:'frente al hotel Al Ain Palace'},
+'near Al Sannara Roundabout':{ru:'рядом с кольцом Аль-Саннара',hi:'अल सन्नारा गोल चक्कर के पास',ur:'السنارہ چوک کے قریب',fr:'près du rond-point Al Sannara',es:'cerca de la rotonda Al Sannara'},
+'behind Emirates Markets - with balcony':{ru:'за Emirates Markets - с балконом',hi:'Emirates Markets के पीछे - बालकनी के साथ',ur:'الامارات مارکیٹس کے پیچھے - بالکونی کے ساتھ',fr:'derrière Emirates Markets - avec balcon',es:'detrás de Emirates Markets - con balcón'},
+'behind Ittihad Center - near Amina Hospital':{ru:'за Ittihad Center - рядом с больницей Amina',hi:'Ittihad Center के पीछे - Amina अस्पताल के पास',ur:'اتحاد سینٹر کے پیچھے - امینہ ہسپتال کے قریب',fr:'derrière Ittihad Center - près de l’hôpital Amina',es:'detrás de Ittihad Center - cerca del hospital Amina'},
+'near Kuwait Street':{ru:'рядом с улицей Кувейт',hi:'कुवैत स्ट्रीट के पास',ur:'کویت اسٹریٹ کے قریب',fr:'près de la rue du Koweït',es:'cerca de la calle Kuwait'},
+'near Ladies Park':{ru:'рядом с Ladies Park',hi:'Ladies Park के पास',ur:'لیڈیز پارک کے قریب',fr:'près du Ladies Park',es:'cerca del Ladies Park'},
+'near Al Mubarak Markets':{ru:'рядом с Al Mubarak Markets',hi:'Al Mubarak Markets के पास',ur:'المبارک مارکیٹس کے قریب',fr:'près de Al Mubarak Markets',es:'cerca de Al Mubarak Markets'}};
+function areaDisp(u){const m=u.areaEn.match(/^(.*?)( \d+)?$/);return (T[L].areas[m[1]]||m[1])+(m[2]||'')}
+function lmDisp(u){if(L==='ar')return u.lmAr;const t=LM[u.lmEn];return (t&&t[L])||u.lmEn}
 const $=id=>document.getElementById(id);
-fetch('units.json').then(r=>r.json()).then(d=>{U=d.units;$('upd').textContent=T[L].upd+': '+d.updated;});
-function areaKey(u){return (L==='ar'?u.areaAr:u.areaEn).replace(/\s*\d+$/,'')}
+fetch('units.json').then(r=>r.json()).then(d=>{U=d.units;UPD=d.updated;$('upd').textContent=T[L].upd+': '+UPD;});
+function areaKey(u){return u.areaEn.replace(/\s*\d+$/,'')}
 function count(t,a){return U.filter(u=>(t==='all'||u.type===t)&&(a==='all'||areaKey(u)===a)).length}
 function chip(label,val,cur,fn,c){const b=document.createElement('button');
  const s=document.createElement('span');s.textContent=label;b.append(s);
@@ -94,7 +149,7 @@ function chip(label,val,cur,fn,c){const b=document.createElement('button');
 function setLang(l){L=l;document.documentElement.lang=l;document.documentElement.dir=T[l].dir;
  selT='all';selA='all';
  $('lang').classList.add('hidden');$('main').classList.remove('hidden');
- $('back').textContent=T[l].back;
+ $('back').textContent=T[l].back;if(UPD)$('upd').textContent=T[l].upd+': '+UPD;
  history.pushState({s:'type'},'');showType()}
 function showType(){screen='type';
  $('list').classList.add('hidden');$('back').textContent=T[L].back;
@@ -116,10 +171,10 @@ function showArea(){screen='area';
  c.append(h,sub,a);
  const pick=v=>{selA=v;history.pushState({s:'list'},'');showList()};
  a.append(chip(T[L].allA+(selT==='all'?'':' - '+T[L].types[selT]),'all',selA,pick,count(selT,'all')));
- T[L].areas.forEach(ar=>a.append(chip(ar,ar,selA,pick,count(selT,ar))))}
+ Object.entries(T[L].areas).forEach(([k,v])=>a.append(chip(v,k,selA,pick,count(selT,k))))}
 function showList(){screen='list';$('choose').classList.add('hidden');$('list').classList.remove('hidden');
  $('back').textContent=T[L].back;
- const sel=[selT==='all'?T[L].all:T[L].types[selT],selA==='all'?T[L].allA:selA].join(' - ');
+ const sel=[selT==='all'?T[L].all:T[L].types[selT],selA==='all'?T[L].allA:(T[L].areas[selA]||selA)].join(' - ');
  $('note').textContent=sel+' | '+T[L].note;render()}
 function render(){const t=T[L],box=$('cards');box.innerHTML='';
  const list=U.filter(u=>(selT==='all'||u.type===selT)&&(selA==='all'||areaKey(u)===selA));
@@ -130,8 +185,8 @@ function render(){const t=T[L],box=$('cards');box.innerHTML='';
   d.innerHTML='<div class="gal">'+imgs+'</div><div class="dots">1 / '+u.n+'</div><div class="body">'
    +'<span class="badge">'+(u.date?t.from+' '+date:t.avail)+'</span> '
    +(u.illus?'<span class="illus">'+t.illus+'</span>':'')
-   +'<div><b>'+t.types[u.type]+' - '+t.ajman+' - '+(L==='ar'?u.areaAr:u.areaEn)+'</b></div>'
-   +'<div>'+(L==='ar'?u.lmAr:u.lmEn)+(u.family?' - '+t.fam:'')+' - '+u.bath+' '+t.bath+(u.balcony?' - '+t.balc:'')+'</div>'
+   +'<div><b>'+t.types[u.type]+' - '+t.ajman+' - '+areaDisp(u)+'</b></div>'
+   +'<div>'+lmDisp(u)+(u.family?' - '+t.fam:'')+' - '+u.bath+' '+t.bath+(u.balcony?' - '+t.balc:'')+'</div>'
    +'<div class="price">'+(u.price-1).toLocaleString('en')+' '+t.month+'</div>'
    +'<div>'+t.incl+'</div><div>'+t.dep+': '+u.deposit+'</div>'
    +'<div>'+t.terms+'</div><div>'+t.permit+' '+u.permit+' (09/11/2027)</div></div>';
