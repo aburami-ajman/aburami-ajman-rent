@@ -42,7 +42,7 @@ jobs:
           fi
           rm -f photos-update.zip
           # Sanity checks for this update
-          test ! -e photos/rawda2-1bhk
+          test ! -e photos/nuaimiya2-1bhk
 
       - name: Commit and push
         run: |
@@ -54,5 +54,5 @@ jobs:
             echo "No changes to commit"
             exit 0
           fi
-          git commit -m "Apply photos update: remove rawda2-1bhk (rented)"
+          git commit -m "Apply photos update: remove nuaimiya2-1bhk arabiya (rented)"
           git push
