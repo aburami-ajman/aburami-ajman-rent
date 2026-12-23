@@ -45,7 +45,7 @@ header small{display:block;color:#5b6b7a;font-size:12px}
 #choose .frow button{width:100%;min-height:58px;padding:10px 8px;font-size:17px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;line-height:1.35}
 .cnt{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 8px;border-radius:999px;font-size:16px;font-weight:800;line-height:1}
 .cnt.glow{background:#16a34a;color:#fff;box-shadow:0 0 10px rgba(34,197,94,.95),0 0 22px rgba(34,197,94,.65)}
-.cnt.zero{background:#e5e7eb;color:#9aa3ad;box-shadow:none;font-weight:600}
+.cnt.zero{background:#dbeafe;color:#1e3a5f;box-shadow:0 0 8px rgba(59,130,246,.55),0 0 16px rgba(59,130,246,.30);font-weight:800}
 .cnt.soonred{background:#dc2626;color:#fff;box-shadow:none;font-weight:800;border:1px solid #b91c1c}
 .legend{display:flex;gap:16px;justify-content:center;align-items:center;color:#5b6b7a;font-size:14px;margin:2px 0 14px;flex-wrap:wrap}
 .legend span{display:inline-flex;align-items:center;gap:6px}
@@ -53,7 +53,11 @@ header small{display:block;color:#5b6b7a;font-size:12px}
 .dot.now{background:#16a34a;box-shadow:0 0 8px rgba(34,197,94,.95)}
 .dot.soonred{background:#dc2626;box-shadow:none}
 .frow button.has{border-color:#22c55e;box-shadow:0 0 10px rgba(34,197,94,.35)}
-.frow button.zero{color:#9aa3ad}
+/* 0 available now: still clearly clickable (upcoming inside) - subtle blue glow, weaker than the green available glow */
+.frow button.zero{color:#1e3a5f;font-weight:700;border-color:#7aa7c7;background:#fff;box-shadow:0 0 10px rgba(59,130,246,.30),0 0 20px rgba(59,130,246,.16);cursor:pointer}
+#choose .frow button{transition:box-shadow .2s,transform .1s}
+#choose .frow button:active{transform:scale(.98)}
+#choose .frow button.zero:hover,#choose .frow button.zero:focus-visible{border-color:#3b82f6;box-shadow:0 0 14px rgba(59,130,246,.55),0 0 26px rgba(59,130,246,.28);outline:none}
 #choose .frow button:last-child:nth-child(odd){grid-column:1/-1}
 #show{background:#1e3a5f;color:#fff;border:0;border-radius:14px;padding:14px 44px;font-size:19px;font-weight:800;margin-top:20px}
 .hidden{display:none!important}
