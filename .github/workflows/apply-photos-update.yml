@@ -1,0 +1,59 @@
+name: Apply photos update
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "photos-update.zip"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apply-photos-update
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract update and apply deletions
+        run: |
+          set -euo pipefail
+          test -f photos-update.zip
+          unzip -o photos-update.zip
+          if [ -f delete.txt ]; then
+            while IFS= read -r path || [ -n "$path" ]; do
+              path="$(printf '%s' "$path" | tr -d '\r' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
+              [ -z "$path" ] && continue
+              case "$path" in
+                photos/*) ;;
+                *) echo "Refusing to delete outside photos/: $path"; exit 1 ;;
+              esac
+              case "$path" in
+                *..*) echo "Refusing path with ..: $path"; exit 1 ;;
+              esac
+              rm -rf -- "$path"
+              echo "Deleted $path"
+            done < delete.txt
+            rm -f delete.txt
+          fi
+          rm -f photos-update.zip
+          # Sanity checks for this update
+          test "$(find photos/mowaihat2-studio -name '*.webp' | wc -l)" -eq 8
+          test ! -e photos/nuaimiya1-2bhk
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A photos photos-update.zip delete.txt 2>/dev/null || git add -A photos
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          git commit -m "Apply photos update: add mowaihat2-studio, remove nuaimiya1-2bhk"
+          git push
