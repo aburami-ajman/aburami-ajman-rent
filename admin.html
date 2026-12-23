@@ -29,7 +29,7 @@ button{width:100%;padding:16px;border:0;border-radius:14px;background:#d4af37;co
 </main>
 <script>
 const SECRET='ed0e4909568aacf19869b93dc88d6c0e';
-const PW_HASH='4aeafb9b0430b3224540c57e92047da1e6ee0ba19738896ce895c603e8c6ffdd';
+const PW_HASH='a5bbc684863cf44b918b678206fb153d295f7e325842cb301234aad62f140ee6';
 const $=id=>document.getElementById(id);
 async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
  return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
