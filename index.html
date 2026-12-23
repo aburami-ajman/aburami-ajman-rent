@@ -54,6 +54,10 @@ header small{display:block;color:#5b6b7a;font-size:12px}
 .cnt.todaycnt{background:#d97706;color:#fff;box-shadow:0 0 10px rgba(245,158,11,.95),0 0 20px rgba(245,158,11,.55);border:1px solid #b45309}
 .cnt.tomorrowcnt{background:#7c3aed;color:#fff;box-shadow:0 0 10px rgba(124,58,237,.95),0 0 20px rgba(124,58,237,.55);border:1px solid #6d28d9}
 .cnt.soonred{background:#dc2626;color:#fff;box-shadow:none;font-weight:800;border:1px solid #b91c1c}
+/* Outside (type screen): no blue/red circles - plain counts only */
+.cnt.plain{background:transparent;box-shadow:none;border:0;min-width:auto;height:auto;padding:0}
+.cnt.plain.zero{background:transparent;color:#1e3a5f;box-shadow:none}
+.cnt.plain.soonred{background:transparent;color:#dc2626;box-shadow:none;border:0}
 .legend{display:flex;gap:16px;justify-content:center;align-items:center;color:#5b6b7a;font-size:14px;margin:2px 0 14px;flex-wrap:wrap}
 .legend.stacked{flex-direction:column;gap:6px}
 .legend .today{color:#b45309;font-weight:700}
@@ -233,37 +237,44 @@ function count(t,a){const m=U.filter(u=>(t==='all'||u.type===t)&&(a==='all'||are
   soon:m.filter(u=>state(u)==='later').length}}
 function chip(label,val,cur,fn,c,showSoon){const b=document.createElement('button');
  const s=document.createElement('span');s.textContent=label;b.append(s);
- if(c){ // now green + today orange + tomorrow purple (when present).
-  // Area screen (showSoon): also later in red. Later stays hidden outside.
+ if(c){ // Outside (type screen): only now (green) + later (red), where
+  // later = today + tomorrow + later combined. The today/tomorrow/later
+  // breakdown appears only after tapping, on the area screen (showSoon)
+  // and in the list.
   const n=document.createElement('span');
-  n.className='cnt '+(c.now>0?'glow':'zero');n.textContent=c.now;n.title=T[L].avail;b.append(n);
-  if(c.today>0){const o=document.createElement('span');
-   o.className='cnt todaycnt';o.textContent=c.today;o.title=T[L].todayAvail;b.append(o)}
-  if(c.tomorrow>0){const o=document.createElement('span');
-   o.className='cnt tomorrowcnt';o.textContent='+'+c.tomorrow;o.title=T[L].tomorrowAvail;b.append(o)}
-  if(showSoon&&c.soon>0){const r=document.createElement('span');
-   r.className='cnt soonred';r.textContent='+'+c.soon;r.title=T[L].later;b.append(r)}
+  n.className='cnt '+(c.now>0?'glow':'zero'+(showSoon?'':' plain'));n.textContent=c.now;n.title=T[L].avail;b.append(n);
+  if(showSoon){
+   if(c.today>0){const o=document.createElement('span');
+    o.className='cnt todaycnt';o.textContent=c.today;o.title=T[L].todayAvail;b.append(o)}
+   if(c.tomorrow>0){const o=document.createElement('span');
+    o.className='cnt tomorrowcnt';o.textContent='+'+c.tomorrow;o.title=T[L].tomorrowAvail;b.append(o)}
+   if(c.soon>0){const r=document.createElement('span');
+    r.className='cnt soonred';r.textContent='+'+c.soon;r.title=T[L].later;b.append(r)}}
+  else{const laterAll=c.today+c.tomorrow+c.soon;
+   if(laterAll>0){const r=document.createElement('span');
+    r.className='cnt soonred plain';r.textContent='+'+laterAll;r.title=T[L].later;b.append(r)}}
   if(c.now>0)b.classList.add('has');
-  else if(c.today>0)b.classList.add('hastoday');
-  else if(c.tomorrow>0)b.classList.add('hastomorrow');
-  else b.classList.add('zero')}
+  else if(showSoon&&c.today>0)b.classList.add('hastoday');
+  else if(showSoon&&c.tomorrow>0)b.classList.add('hastomorrow');
+  else if(showSoon)b.classList.add('zero')}
  if(val===cur)b.classList.add('on');b.onclick=()=>fn(val);return b}
 function legend(inside,c,areaScreen){const d=document.createElement('div');
  d.className='legend'+(areaScreen?' stacked':'');
- const row=(cls,dot,label,n,plus,showCount=true)=>'<span class="'+cls+'"><i class="dot '+dot+'"></i>'+label
+ const outside=!areaScreen&&!inside;
+ const row=(cls,dot,label,n,plus,showCount=true)=>'<span class="'+cls+'">'+(outside?'':'<i class="dot '+dot+'"></i>')+label
   +(c&&showCount?' <span class="cnt '+(dot==='now'?'glow':dot==='today'?'todaycnt':dot==='tomorrow'?'tomorrowcnt':'soonred')+'">'
     +(plus&&n>0?'+':'')+n+'</span>':'')+'</span>';
  // states: now green, today orange, tomorrow purple, later red.
- // type screen: now + today + tomorrow-when-present (later from area screen on)
+ // Outside (type screen): only now + later (today/tomorrow folded into
+ // later). Today/tomorrow breakdown from the area screen onward.
  const hasTom=c&&c.tomorrow>0;
  if(areaScreen||inside){d.innerHTML=row('','now',T[L].avail,c?c.now:0)
    +row('today','today',T[L].todayAvail,c?c.today:0)
    +(hasTom?row('tomorrow','tomorrow',T[L].tomorrowAvail,c.tomorrow,true):'')
    +row('later','soonred',T[L].later,c?c.soon:0,true);return d}
- // type screen legend: labels only (counts are on the type buttons)
+ // type screen legend: now + later labels only (counts are on the buttons)
  d.innerHTML=row('','now',T[L].avail,0,false,false)
-  +row('today','today',T[L].todayAvail,0,false,false)
-  +(hasTom?row('tomorrow','tomorrow',T[L].tomorrowAvail,0,false,false):'');return d}
+  +row('later','soonred',T[L].later,0,false,false);return d}
 function applyLang(l){if(!T[l])l='ar';L=l;
  document.documentElement.lang=l;document.documentElement.dir=T[l].dir;
  selT='all';selA='all';
