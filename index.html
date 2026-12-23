@@ -38,7 +38,12 @@ header small{display:block;color:#5b6b7a;font-size:12px}
 #choose h2{color:#1e3a5f;font-size:25px;margin:28px 0 12px}
 #choose h2:first-child{margin-top:0}
 #choose .frow{display:grid;grid-template-columns:1fr 1fr;gap:10px;overflow:visible;padding:0}
-#choose .frow button{width:100%;min-height:58px;padding:10px 8px;font-size:17px;border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.35}
+#choose .frow button{width:100%;min-height:58px;padding:10px 8px;font-size:17px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;line-height:1.35}
+.cnt{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 8px;border-radius:999px;font-size:16px;font-weight:800;line-height:1}
+.cnt.glow{background:#16a34a;color:#fff;box-shadow:0 0 10px rgba(34,197,94,.95),0 0 22px rgba(34,197,94,.65)}
+.cnt.zero{background:#e5e7eb;color:#9aa3ad;box-shadow:none;font-weight:600}
+.frow button.has{border-color:#22c55e;box-shadow:0 0 10px rgba(34,197,94,.35)}
+.frow button.zero{color:#9aa3ad}
 #choose .frow button:last-child:nth-child(odd){grid-column:1/-1}
 #show{background:#1e3a5f;color:#fff;border:0;border-radius:14px;padding:14px 44px;font-size:19px;font-weight:800;margin-top:20px}
 .hidden{display:none!important}
@@ -80,8 +85,12 @@ const $=id=>document.getElementById(id);
 fetch('units.json').then(r=>r.json()).then(d=>{U=d.units;$('upd').textContent=T[L].upd+': '+d.updated;});
 function areaKey(u){return (L==='ar'?u.areaAr:u.areaEn).replace(/\s*\d+$/,'')}
 function count(t,a){return U.filter(u=>(t==='all'||u.type===t)&&(a==='all'||areaKey(u)===a)).length}
-function chip(label,val,cur,fn,c){const b=document.createElement('button');b.textContent=label+(c?' ('+c+')':'');
- if(val===cur)b.className='on';b.onclick=()=>fn(val);return b}
+function chip(label,val,cur,fn,c){const b=document.createElement('button');
+ const s=document.createElement('span');s.textContent=label;b.append(s);
+ if(c!==undefined&&c!==null){const n=document.createElement('span');
+  n.className='cnt '+(c>0?'glow':'zero');n.textContent=c;b.append(n);
+  b.classList.add(c>0?'has':'zero')}
+ if(val===cur)b.classList.add('on');b.onclick=()=>fn(val);return b}
 function setLang(l){L=l;document.documentElement.lang=l;document.documentElement.dir=T[l].dir;
  selT='all';selA='all';
  $('lang').classList.add('hidden');$('main').classList.remove('hidden');
