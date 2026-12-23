@@ -16,7 +16,8 @@
    "type": "1bhk",
    "price": 4500,
    "deposit": 700,
-   "date": null
+   "date": null,
+   "avail": "now"
   },
   {
    "areaAr": "الروضة 1",
@@ -33,7 +34,8 @@
    "type": "1bhk",
    "price": 4000,
    "deposit": 500,
-   "date": null
+   "date": null,
+   "avail": "now"
   },
   {
    "areaAr": "الروضة 2",
@@ -50,7 +52,8 @@
    "type": "1bhk",
    "price": 4000,
    "deposit": 500,
-   "date": null
+   "date": null,
+   "avail": "now"
   },
   {
    "areaAr": "النعيمية 2",
@@ -67,7 +70,8 @@
    "type": "1bhk",
    "price": 3800,
    "deposit": 500,
-   "date": null
+   "date": null,
+   "avail": "now"
   },
   {
    "areaAr": "النعيمية 2",
@@ -84,7 +88,8 @@
    "type": "2bhk",
    "price": 5000,
    "deposit": 700,
-   "date": null
+   "date": null,
+   "avail": "today"
   },
   {
    "areaAr": "النعيمية 2",
@@ -101,7 +106,8 @@
    "type": "2bhk",
    "price": 4800,
    "deposit": 700,
-   "date": null
+   "date": null,
+   "avail": "today"
   },
   {
    "areaAr": "النعيمية 2",
@@ -118,7 +124,8 @@
    "type": "studio",
    "price": 3000,
    "deposit": 500,
-   "date": null
+   "date": null,
+   "avail": "today"
   },
   {
    "areaAr": "الصناعية",
@@ -135,7 +142,8 @@
    "type": "studio",
    "price": 2600,
    "deposit": 500,
-   "date": null
+   "date": null,
+   "avail": "today"
   },
   {
    "areaAr": "الصناعية",
@@ -152,7 +160,8 @@
    "type": "studio",
    "price": 2600,
    "deposit": 500,
-   "date": null
+   "date": null,
+   "avail": "now"
   },
   {
    "areaAr": "الصناعية",
@@ -169,7 +178,8 @@
    "type": "studio",
    "price": 2600,
    "deposit": 500,
-   "date": null
+   "date": null,
+   "avail": "today"
   },
   {
    "areaAr": "الراشدية 3",
@@ -186,7 +196,8 @@
    "type": "1bhk",
    "price": 4000,
    "deposit": 500,
-   "date": "2026-12-24"
+   "date": "2026-12-24",
+   "avail": "later"
   },
   {
    "areaAr": "الراشدية 3",
@@ -203,7 +214,8 @@
    "type": "1bhk",
    "price": 4000,
    "deposit": 500,
-   "date": "2026-12-24"
+   "date": "2026-12-24",
+   "avail": "later"
   },
   {
    "areaAr": "الراشدية 3",
@@ -220,7 +232,8 @@
    "type": "1bhk",
    "price": 4000,
    "deposit": 500,
-   "date": "2026-12-25"
+   "date": "2026-12-25",
+   "avail": "later"
   },
   {
    "areaAr": "المويهات 2",
@@ -237,7 +250,8 @@
    "type": "studio",
    "price": 3000,
    "deposit": 500,
-   "date": "2026-12-25"
+   "date": "2026-12-25",
+   "avail": "later"
   },
   {
    "areaAr": "النعيمية 2",
@@ -254,7 +268,8 @@
    "type": "1bhk",
    "price": 4500,
    "deposit": 700,
-   "date": "2026-12-26"
+   "date": "2026-12-26",
+   "avail": "later"
   },
   {
    "areaAr": "الراشدية 3",
@@ -271,7 +286,8 @@
    "type": "1bhk",
    "price": 4000,
    "deposit": 500,
-   "date": "2026-12-28"
+   "date": "2026-12-28",
+   "avail": "later"
   },
   {
    "areaAr": "الراشدية 3",
@@ -288,7 +304,8 @@
    "type": "1bhk",
    "price": 4000,
    "deposit": 500,
-   "date": "2026-12-29"
+   "date": "2026-12-29",
+   "avail": "later"
   },
   {
    "areaAr": "الراشدية 3",
@@ -305,7 +322,8 @@
    "type": "1bhk",
    "price": 4000,
    "deposit": 500,
-   "date": "2026-12-29"
+   "date": "2026-12-29",
+   "avail": "later"
   },
   {
    "areaAr": "المويهات 3",
@@ -322,7 +340,8 @@
    "type": "1bhk",
    "price": 3900,
    "deposit": 500,
-   "date": "2026-12-30"
+   "date": "2026-12-30",
+   "avail": "later"
   }
  ]
 }
