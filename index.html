@@ -83,6 +83,18 @@ header small{display:block;color:#5b6b7a;font-size:12px}
 .vnav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;background:rgba(255,255,255,.85);color:#000;border:0;border-radius:50%;width:52px;height:52px;font-size:32px;font-weight:800;line-height:1}
 #vprev{left:10px}#vnext{right:10px}
 
+
+.opening{margin:4px 0 22px;border-radius:22px;overflow:hidden;background:#102a43;color:#fff;text-align:start;box-shadow:0 12px 32px rgba(16,42,67,.28);border:2px solid #d4af37}
+.opening-img{position:relative;line-height:0}
+.opening-img img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 38%}
+.opening-img:after{content:'';position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(transparent,rgba(8,25,42,.88))}
+.opening-kicker{position:absolute;z-index:1;inset-inline-start:14px;bottom:14px;background:#c62828;color:#fff;border-radius:999px;padding:7px 16px;font-size:17px;font-weight:900;line-height:1.3;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.opening-body{padding:16px 18px 18px;background:linear-gradient(145deg,#102a43,#1e3a5f 62%,#14532d)}
+.opening-body h3{font-size:30px;line-height:1.25;color:#f5d67b}
+.opening-loc{font-size:19px;font-weight:800;margin:2px 0 12px}
+.opening-row{display:flex;justify-content:space-between;align-items:center;gap:12px;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:10px 13px;margin-top:8px;font-size:16px;line-height:1.45}
+.opening-price{color:#7ee2a0;font-size:21px;font-weight:900;white-space:nowrap}
+.opening-date{margin-top:13px;text-align:center;background:#d4af37;color:#102a43;border-radius:999px;padding:9px 14px;font-size:17px;font-weight:900}
 </style></head><body>
 <!-- Insert immediately after <body> in index.html. v2: hard lock.
      Bug fixed: v1 only replaced body once every 30s, so back/scroll/
@@ -278,7 +290,7 @@ header small{display:block;color:#5b6b7a;font-size:12px}
 let L='ar',U=[],selT='all',selA='all',screen='lang',UPD='';
 const T={ar:{dir:'rtl',back:'‹ رجوع',welcome:'أهلًا وسهلًا بك في أبو رامي للعقارات',welcomesub:'يسعدنا خدمتك، اختر نوع الشقة المناسبة لك',what:'عن ماذا تبحث؟',where:'المنطقة',area:'المنطقة',show:'عرض الشقق',all:'الكل',allA:'كل المناطق',
  types:{studio:'استديو', '1bhk':'غرفة وصالة','2bhk':'غرفتين وصالة','3bhk':'3 غرف وصالة'},
- areas:{'Al Nuaimiya':'النعيمية','Al Rawda':'الروضة','Al Rashidiya':'الراشدية','Corniche':'الكورنيش','Al Mowaihat':'المويهات','Al Sinaeya':'الصناعية'},
+ areas:{'Al Nuaimiya':'النعيمية','Al Rawda':'الروضة','Al Rashidiya':'الراشدية','Corniche':'الكورنيش','Al Mowaihat':'المويهات','Al Sinaeya':'الصناعية','Al Alia':'العالية'},
  avail:'متاحة الآن',todayAvail:'متاحة اليوم',tomorrowAvail:'متاحة غدًا',soon:'قادمة',later:'متاحة لاحقًا',from:'تتوفر',rent:'الإيجار',month:'درهم / شهر',incl:'شامل فواتير الكهرباء والماء والإنترنت',
  dep:'التأمين المسترد',permit:'رقم التصريح',illus:'صور توضيحية لنفس البناية والنوع',
  fam:'بناية عائلية',bath:'حمام',balc:'مع شرفة',note:'خذ لقطة شاشة أو اعمل مشاركة للإعلان للوسيط',
@@ -286,7 +298,7 @@ const T={ar:{dir:'rtl',back:'‹ رجوع',welcome:'أهلًا وسهلًا بك
  share:'مشاركة',terms:'الإيجار شهري 30 يوم'},
 en:{dir:'ltr',back:'‹ Back',welcome:'Welcome to Abu Rami Real Estate',welcomesub:'We are happy to help you, choose the apartment type that suits you',what:'What are you looking for?',where:'Area',area:'Area',show:'Show apartments',all:'All',allA:'All areas',
  types:{studio:'Studio','1bhk':'1 Bedroom + Hall','2bhk':'2 Bedrooms + Hall','3bhk':'3 Bedrooms + Hall'},
- areas:{'Al Nuaimiya':'Al Nuaimiya','Al Rawda':'Al Rawda','Al Rashidiya':'Al Rashidiya','Corniche':'Corniche','Al Mowaihat':'Al Mowaihat','Al Sinaeya':'Al Sinaeya'},
+ areas:{'Al Nuaimiya':'Al Nuaimiya','Al Rawda':'Al Rawda','Al Rashidiya':'Al Rashidiya','Corniche':'Corniche','Al Mowaihat':'Al Mowaihat','Al Sinaeya':'Al Sinaeya','Al Alia':'Al Alia'},
  avail:'Available now',todayAvail:'Available today',tomorrowAvail:'Available tomorrow',soon:'Upcoming',later:'Available later',from:'Available from',rent:'Rent',month:'AED / month',incl:'Including electricity, water and internet bills',
  dep:'Refundable deposit',permit:'Permit No.',illus:'Illustrative photos of the same building and type',
  fam:'Family building',bath:'bathroom(s)',balc:'With balcony',note:'Take a screenshot or share the listing with the broker',
@@ -294,7 +306,7 @@ en:{dir:'ltr',back:'‹ Back',welcome:'Welcome to Abu Rami Real Estate',welcomes
  share:'Share',terms:'Monthly rent (30 days)'},
 ru:{dir:'ltr',back:'‹ Назад',welcome:'Добро пожаловать в Abu Rami Real Estate',welcomesub:'Мы рады помочь вам, выберите подходящий тип квартиры',what:'Что вы ищете?',where:'Район',area:'Район',show:'Показать квартиры',all:'Все',allA:'Все районы',
  types:{studio:'Студия','1bhk':'1 спальня + зал','2bhk':'2 спальни + зал','3bhk':'3 спальни + зал'},
- areas:{'Al Nuaimiya':'Аль-Нуаймия','Al Rawda':'Аль-Равда','Al Rashidiya':'Аль-Рашидия','Corniche':'Корниш','Al Mowaihat':'Аль-Мувайхат','Al Sinaeya':'Аль-Синайя'},
+ areas:{'Al Nuaimiya':'Аль-Нуаймия','Al Rawda':'Аль-Равда','Al Rashidiya':'Аль-Рашидия','Corniche':'Корниш','Al Mowaihat':'Аль-Мувайхат','Al Sinaeya':'Аль-Синайя','Al Alia':'Аль-Алия'},
  avail:'Доступна сейчас',todayAvail:'Доступна сегодня',tomorrowAvail:'Доступна завтра',soon:'Скоро',later:'Доступна позже',from:'Доступна с',rent:'Аренда',month:'дирхам / месяц',incl:'Включая счета за электричество, воду и интернет',
  dep:'Возвращаемый залог',permit:'№ разрешения',illus:'Иллюстративные фото того же дома и типа',
  fam:'Семейный дом',bath:'ванная(ых)',balc:'С балконом',note:'Сделайте скриншот или поделитесь объявлением с брокером',
@@ -302,7 +314,7 @@ ru:{dir:'ltr',back:'‹ Назад',welcome:'Добро пожаловать в 
  share:'Поделиться',terms:'Ежемесячная аренда (30 дней)'},
 hi:{dir:'ltr',back:'‹ वापस',welcome:'Abu Rami Real Estate में आपका स्वागत है',welcomesub:'हम आपकी मदद करके खुश हैं, अपने लिए उपयुक्त अपार्टमेंट का प्रकार चुनें',what:'आप क्या ढूंढ रहे हैं?',where:'क्षेत्र',area:'क्षेत्र',show:'अपार्टमेंट दिखाएँ',all:'सभी',allA:'सभी क्षेत्र',
  types:{studio:'स्टूडियो','1bhk':'1 बेडरूम + हॉल','2bhk':'2 बेडरूम + हॉल','3bhk':'3 बेडरूम + हॉल'},
- areas:{'Al Nuaimiya':'अल नुऐमिया','Al Rawda':'अल रौदा','Al Rashidiya':'अल राशिदिया','Corniche':'कॉर्निश','Al Mowaihat':'अल मोवैहात','Al Sinaeya':'अल सिनैया'},
+ areas:{'Al Nuaimiya':'अल नुऐमिया','Al Rawda':'अल रौदा','Al Rashidiya':'अल राशिदिया','Corniche':'कॉर्निश','Al Mowaihat':'अल मोवैहात','Al Sinaeya':'अल सिनैया','Al Alia':'अल आलिया'},
  avail:'अभी उपलब्ध',todayAvail:'आज उपलब्ध',tomorrowAvail:'कल उपलब्ध',soon:'आने वाले',later:'बाद में उपलब्ध',from:'उपलब्ध होगा',rent:'किराया',month:'दिरहम / महीना',incl:'बिजली, पानी और इंटरनेट के बिल शामिल',
  dep:'वापसी योग्य जमा',permit:'परमिट नंबर',illus:'उसी इमारत और प्रकार की उदाहरणात्मक तस्वीरें',
  fam:'पारिवारिक इमारत',bath:'बाथरूम',balc:'बालकनी के साथ',note:'स्क्रीनशॉट लें या विज्ञापन ब्रोकर के साथ साझा करें',
@@ -310,7 +322,7 @@ hi:{dir:'ltr',back:'‹ वापस',welcome:'Abu Rami Real Estate में �
  share:'साझा करें',terms:'मासिक किराया (30 दिन)'},
 ur:{dir:'rtl',back:'‹ واپس',welcome:'ابو رامی رئیل اسٹیٹ میں خوش آمدید',welcomesub:'ہمیں آپ کی خدمت کر کے خوشی ہوگی، اپنے لیے موزوں اپارٹمنٹ کی قسم منتخب کریں',what:'آپ کیا تلاش کر رہے ہیں؟',where:'علاقہ',area:'علاقہ',show:'اپارٹمنٹس دکھائیں',all:'تمام',allA:'تمام علاقے',
  types:{studio:'اسٹوڈیو','1bhk':'1 بیڈروم + ہال','2bhk':'2 بیڈروم + ہال','3bhk':'3 بیڈروم + ہال'},
- areas:{'Al Nuaimiya':'النعیمیہ','Al Rawda':'الروضہ','Al Rashidiya':'الراشدیہ','Corniche':'کارنیش','Al Mowaihat':'المویہات','Al Sinaeya':'الصناعیہ'},
+ areas:{'Al Nuaimiya':'النعیمیہ','Al Rawda':'الروضہ','Al Rashidiya':'الراشدیہ','Corniche':'کارنیش','Al Mowaihat':'المویہات','Al Sinaeya':'الصناعیہ','Al Alia':'العالیہ'},
  avail:'ابھی دستیاب',todayAvail:'آج دستیاب',tomorrowAvail:'کل دستیاب',soon:'آنے والے',later:'بعد میں دستیاب',from:'دستیاب ہوگا',rent:'کرایہ',month:'درہم / مہینہ',incl:'بجلی، پانی اور انٹرنیٹ کے بل شامل',
  dep:'قابل واپسی ضمانت',permit:'اجازت نمبر',illus:'اسی عمارت اور قسم کی مثالی تصاویر',
  fam:'خاندانی عمارت',bath:'باتھ روم',balc:'بالکونی کے ساتھ',note:'اسکرین شاٹ لیں یا اشتہار بروکر کے ساتھ شیئر کریں',
@@ -318,7 +330,7 @@ ur:{dir:'rtl',back:'‹ واپس',welcome:'ابو رامی رئیل اسٹیٹ �
  share:'شیئر کریں',terms:'ماہانہ کرایہ (30 دن)'},
 fr:{dir:'ltr',back:'‹ Retour',welcome:'Bienvenue chez Abu Rami Real Estate',welcomesub:"Nous sommes heureux de vous aider, choisissez le type d'appartement qui vous convient",what:'Que recherchez-vous ?',where:'Quartier',area:'Quartier',show:'Voir les appartements',all:'Tout',allA:'Tous les quartiers',
  types:{studio:'Studio','1bhk':'1 chambre + salon','2bhk':'2 chambres + salon','3bhk':'3 chambres + salon'},
- areas:{'Al Nuaimiya':'Al Nuaimiya','Al Rawda':'Al Rawda','Al Rashidiya':'Al Rashidiya','Corniche':'Corniche','Al Mowaihat':'Al Mowaihat','Al Sinaeya':'Al Sinaeya'},
+ areas:{'Al Nuaimiya':'Al Nuaimiya','Al Rawda':'Al Rawda','Al Rashidiya':'Al Rashidiya','Corniche':'Corniche','Al Mowaihat':'Al Mowaihat','Al Sinaeya':'Al Sinaeya','Al Alia':'Al Alia'},
  avail:'Disponible maintenant',todayAvail:'Disponible aujourd\'hui',tomorrowAvail:'Disponible demain',soon:'Bientôt',later:'Disponible plus tard',from:'Disponible à partir du',rent:'Loyer',month:'AED / mois',incl:"Factures d'électricité, d'eau et d'internet incluses",
  dep:'Caution remboursable',permit:'N° de permis',illus:'Photos illustratives du même immeuble et du même type',
  fam:'Immeuble familial',bath:'salle(s) de bain',balc:'Avec balcon',note:"Prenez une capture d'écran ou partagez l'annonce avec le courtier",
@@ -326,7 +338,7 @@ fr:{dir:'ltr',back:'‹ Retour',welcome:'Bienvenue chez Abu Rami Real Estate',we
  share:'Partager',terms:'Location mensuelle (30 jours)'},
 es:{dir:'ltr',back:'‹ Atrás',welcome:'Bienvenido a Abu Rami Real Estate',welcomesub:'Estamos encantados de ayudarle, elija el tipo de apartamento que le convenga',what:'¿Qué está buscando?',where:'Zona',area:'Zona',show:'Ver apartamentos',all:'Todo',allA:'Todas las zonas',
  types:{studio:'Estudio','1bhk':'1 dormitorio + salón','2bhk':'2 dormitorios + salón','3bhk':'3 dormitorios + salón'},
- areas:{'Al Nuaimiya':'Al Nuaimiya','Al Rawda':'Al Rawda','Al Rashidiya':'Al Rashidiya','Corniche':'Corniche','Al Mowaihat':'Al Mowaihat','Al Sinaeya':'Al Sinaeya'},
+ areas:{'Al Nuaimiya':'Al Nuaimiya','Al Rawda':'Al Rawda','Al Rashidiya':'Al Rashidiya','Corniche':'Corniche','Al Mowaihat':'Al Mowaihat','Al Sinaeya':'Al Sinaeya','Al Alia':'Al Alia'},
  avail:'Disponible ahora',todayAvail:'Disponible hoy',tomorrowAvail:'Disponible mañana',soon:'Próximamente',later:'Disponible más tarde',from:'Disponible desde',rent:'Alquiler',month:'AED / mes',incl:'Incluye facturas de electricidad, agua e internet',
  dep:'Depósito reembolsable',permit:'N.º de permiso',illus:'Fotos ilustrativas del mismo edificio y tipo',
  fam:'Edificio familiar',bath:'baño(s)',balc:'Con balcón',note:'Haga una captura de pantalla o comparta el anuncio con el corredor',
@@ -334,7 +346,7 @@ es:{dir:'ltr',back:'‹ Atrás',welcome:'Bienvenido a Abu Rami Real Estate',welc
  share:'Compartir',terms:'Alquiler mensual (30 días)'},
 zh:{dir:'ltr',back:'‹ 返回',welcome:'欢迎来到 Abu Rami Real Estate',welcomesub:'我们很高兴为您服务，请选择适合您的公寓类型',what:'您在寻找什么？',where:'区域',area:'区域',show:'查看公寓',all:'全部',allA:'所有区域',
  types:{studio:'单间公寓','1bhk':'1间卧室 + 客厅','2bhk':'2间卧室 + 客厅','3bhk':'3间卧室 + 客厅'},
- areas:{'Al Nuaimiya':'阿尔努艾米亚','Al Rawda':'阿尔劳达','Al Rashidiya':'阿尔拉希迪亚','Corniche':'海滨大道','Al Mowaihat':'阿尔穆瓦伊哈特','Al Sinaeya':'阿尔西纳亚'},
+ areas:{'Al Nuaimiya':'阿尔努艾米亚','Al Rawda':'阿尔劳达','Al Rashidiya':'阿尔拉希迪亚','Corniche':'海滨大道','Al Mowaihat':'阿尔穆瓦伊哈特','Al Sinaeya':'阿尔西纳亚','Al Alia':'阿尔阿里亚'},
  avail:'现在可入住',todayAvail:'今天可入住',tomorrowAvail:'明天可入住',soon:'即将推出',later:'稍后可入住',from:'可入住日期',rent:'租金',month:'迪拉姆 / 月',incl:'包含电费、水费和网络费',
  dep:'可退押金',permit:'许可证编号',illus:'同一栋楼和同一户型的示意图照片',
  fam:'家庭公寓楼',bath:'间浴室',balc:'带阳台',note:'请截图，或将房源分享给经纪人',
@@ -342,12 +354,40 @@ zh:{dir:'ltr',back:'‹ 返回',welcome:'欢迎来到 Abu Rami Real Estate',welc
  share:'分享',terms:'月租（30天）'},
 uk:{dir:'ltr',back:'‹ Назад',welcome:'Ласкаво просимо до Abu Rami Real Estate',welcomesub:'Ми раді допомогти вам, оберіть тип квартири, який вам підходить',what:'Що ви шукаєте?',where:'Район',area:'Район',show:'Показати квартири',all:'Усі',allA:'Усі райони',
  types:{studio:'Студія','1bhk':'1 спальня + вітальня','2bhk':'2 спальні + вітальня','3bhk':'3 спальні + вітальня'},
- areas:{'Al Nuaimiya':'Аль-Нуаймія','Al Rawda':'Аль-Равда','Al Rashidiya':'Аль-Рашидія','Corniche':'Корніш','Al Mowaihat':'Аль-Мувайхат','Al Sinaeya':'Аль-Сіная'},
+ areas:{'Al Nuaimiya':'Аль-Нуаймія','Al Rawda':'Аль-Равда','Al Rashidiya':'Аль-Рашидія','Corniche':'Корніш','Al Mowaihat':'Аль-Мувайхат','Al Sinaeya':'Аль-Сіная','Al Alia':'Аль-Алія'},
  avail:'Доступна зараз',todayAvail:'Доступна сьогодні',tomorrowAvail:'Доступна завтра',soon:'Незабаром',later:'Доступна пізніше',from:'Доступна з',rent:'Оренда',month:'дирхам / місяць',incl:'Включаючи рахунки за електроенергію, воду та інтернет',
  dep:'Застава, що повертається',permit:'№ дозволу',illus:'Ілюстративні фото того ж будинку та типу',
  fam:'Сімейний будинок',bath:'ванна(и)',balc:'З балконом',note:'Зробіть скріншот або поділіться оголошенням із брокером',
  upd:'Останнє оновлення',ajman:'Аджман',none:'Зараз немає квартир за цим вибором',
  share:'Поділитися',terms:'Щомісячна оренда (30 днів)'}};
+
+const OPENING={
+ar:{k:'🔥 ترقبوا الافتتاح 🔥',name:'بناية فاطمة',loc:'عجمان - العالية - بناية جديدة',one:'غرفة وصالة - حمامين',two:'غرفتين وصالة - حمامين',month:'درهم / شهر',date:'يبدأ الاستلام 27/12/2026'},
+en:{k:'🔥 Stay tuned for the opening 🔥',name:'Fatima Building',loc:'Ajman - Al Alia - Brand-new building',one:'1 Bedroom + Hall - 2 Bathrooms',two:'2 Bedrooms + Hall - 2 Bathrooms',month:'AED / month',date:'Handover starts 27/12/2026'},
+ru:{k:'🔥 Скоро открытие 🔥',name:'Здание Фатима',loc:'Аджман - Аль-Алия - Новое здание',one:'1 спальня + зал - 2 ванные',two:'2 спальни + зал - 2 ванные',month:'дирхам / месяц',date:'Заселение с 27/12/2026'},
+hi:{k:'🔥 जल्द ही उद्घाटन 🔥',name:'फातिमा बिल्डिंग',loc:'अजमान - अल आलिया - नई इमारत',one:'1 बेडरूम + हॉल - 2 बाथरूम',two:'2 बेडरूम + हॉल - 2 बाथरूम',month:'दिरहम / महीना',date:'हैंडओवर 27/12/2026 से शुरू'},
+ur:{k:'🔥 افتتاح جلد آ رہا ہے 🔥',name:'فاطمہ بلڈنگ',loc:'عجمان - العالیہ - نئی عمارت',one:'1 بیڈروم + ہال - 2 باتھ روم',two:'2 بیڈروم + ہال - 2 باتھ روم',month:'درہم / مہینہ',date:'حوالگی 27/12/2026 سے شروع'},
+fr:{k:'🔥 Ouverture prochaine 🔥',name:'Immeuble Fatima',loc:'Ajman - Al Alia - Immeuble neuf',one:'1 chambre + salon - 2 salles de bain',two:'2 chambres + salon - 2 salles de bain',month:'AED / mois',date:'Remise des clés dès le 27/12/2026'},
+es:{k:'🔥 Próxima apertura 🔥',name:'Edificio Fatima',loc:'Ajman - Al Alia - Edificio nuevo',one:'1 dormitorio + salón - 2 baños',two:'2 dormitorios + salón - 2 baños',month:'AED / mes',date:'Entrega desde el 27/12/2026'},
+zh:{k:'🔥 即将开业 🔥',name:'Fatima 大楼',loc:'阿治曼 - Al Alia - 全新大楼',one:'1间卧室 + 客厅 - 2间浴室',two:'2间卧室 + 客厅 - 2间浴室',month:'迪拉姆 / 月',date:'2026年12月27日起交付'},
+uk:{k:'🔥 Скоро відкриття 🔥',name:'Будинок Фатіма',loc:'Аджман - Аль-Алія - Новий будинок',one:'1 спальня + вітальня - 2 ванні',two:'2 спальні + вітальня - 2 ванні',month:'дирхам / місяць',date:'Заселення з 27/12/2026'}};
+function openingBanner(){const o=OPENING[L]||OPENING.ar;
+ const d=document.createElement('div');d.className='opening';
+ const row=(label,price)=>{const r=document.createElement('div');r.className='opening-row';
+  const a=document.createElement('span');a.textContent=label;
+  const b=document.createElement('span');b.className='opening-price';
+  b.textContent=price+' '+o.month;r.append(a,b);return r};
+ const imgWrap=document.createElement('div');imgWrap.className='opening-img';
+ const img=document.createElement('img');img.src='fatima-banner.webp';
+ img.alt=o.name+' - '+o.loc;img.loading='eager';img.decoding='async';
+ const k=document.createElement('div');k.className='opening-kicker';k.textContent=o.k;
+ imgWrap.append(img,k);
+ const body=document.createElement('div');body.className='opening-body';
+ const h=document.createElement('h3');h.textContent=o.name;
+ const loc=document.createElement('div');loc.className='opening-loc';loc.textContent=o.loc;
+ const date=document.createElement('div');date.className='opening-date';date.textContent=o.date;
+ body.append(h,loc,row(o.one,'4,200'),row(o.two,'5,200'),date);
+ d.append(imgWrap,body);return d}
 
 const LM={
 'behind Al Saj Hotel - opposite Al Ain Markets and Nesto':{ru:'за отелем Al Saj - напротив Al Ain Markets и Nesto',hi:'Al Saj होटल के पीछे - Al Ain Markets और Nesto के सामने',ur:'الساج ہوٹل کے پیچھے - العین مارکیٹس اور نیسٹو کے سامنے',fr:'derrière l’hôtel Al Saj - en face de Al Ain Markets et Nesto',es:'detrás del hotel Al Saj - frente a Al Ain Markets y Nesto',zh:'在 Al Saj 酒店后面 - Al Ain Markets 和 Nesto 对面',uk:'за готелем Al Saj - навпроти Al Ain Markets і Nesto'},
@@ -476,7 +516,7 @@ function showArea(){screen='area';
  const sub=document.createElement('p');sub.className='sub';
  sub.textContent=selT==='all'?T[L].all:T[L].types[selT];
  const a=document.createElement('div');a.className='frow';
- c.append(h,sub,a);
+ c.append(h,sub,openingBanner(),a);
  const pick=v=>{selA=v;history.pushState({s:'list'},'',location.pathname);showList()};
  a.append(chip(T[L].allA+(selT==='all'?'':' - '+T[L].types[selT]),'all',selA,pick,count(selT,'all'),true));
  Object.entries(T[L].areas).forEach(([k,v])=>a.append(chip(v,k,selA,pick,count(selT,k),true)))}
