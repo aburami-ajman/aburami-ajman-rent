@@ -85,25 +85,32 @@ header small{display:block;color:#5b6b7a;font-size:12px}
 
 
 
-/* Fatima opening hero: black/gold, area buttons over the building photo */
-.area-hero{position:relative;isolation:isolate;overflow:hidden;border-radius:26px;padding:20px 16px 18px;margin:2px -4px 8px;color:#fff;text-align:center;background:#070707;border:1px solid rgba(212,175,55,.75);box-shadow:0 18px 42px rgba(0,0,0,.38),inset 0 0 0 1px rgba(255,230,160,.18)}
-.area-hero:before{content:'';position:absolute;inset:0;z-index:-2;background:url('fatima-building.webp') center 24%/cover no-repeat;transform:scale(1.02)}
-.area-hero:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.18) 0%,rgba(0,0,0,.42) 30%,rgba(0,0,0,.88) 58%,#050505 100%)}
-.area-hero h2{color:#fff!important;text-shadow:0 2px 12px #000;margin:2px 0 4px!important}
-.area-hero .sub{color:#ffe9a8!important;text-shadow:0 2px 10px #000;margin:0 0 14px!important;font-weight:700}
+/* Fatima opening hero: black/gold, type buttons over the building photo */
+.type-hero{position:relative;isolation:isolate;overflow:hidden;border-radius:26px;padding:20px 16px 18px;margin:2px -4px 8px;color:#fff;text-align:center;background:#070707;border:1px solid rgba(212,175,55,.75);box-shadow:0 18px 42px rgba(0,0,0,.38),inset 0 0 0 1px rgba(255,230,160,.18)}
+.type-hero:before{content:'';position:absolute;inset:0;z-index:-2;background:url('fatima-building.webp') center 24%/cover no-repeat;transform:scale(1.02)}
+.type-hero:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.05) 0%,rgba(0,0,0,.22) 34%,rgba(0,0,0,.62) 68%,rgba(5,5,5,.92) 100%)}
+.type-hero h2{color:#fff!important;text-shadow:0 2px 12px #000;margin:2px 0 4px!important}
+.type-hero .sub{color:#ffe9a8!important;text-shadow:0 2px 10px #000;margin:0 0 14px!important;font-weight:700}
 .opening{position:relative;margin:0 auto 16px;max-width:500px}
 .opening-kicker{display:inline-block;background:linear-gradient(100deg,#8a6414,#f6d365 38%,#fff0b3 52%,#d4af37 68%,#8a6414);color:#1a1200;border-radius:999px;padding:8px 20px;font-size:18px;font-weight:950;line-height:1.3;box-shadow:0 6px 20px rgba(0,0,0,.5),0 0 22px rgba(212,175,55,.45);transform:rotate(-1deg)}
 .opening-name{margin-top:14px;font-size:clamp(38px,11vw,56px);line-height:1.15;font-weight:950;color:#f6d365;text-shadow:0 3px 0 #6d4c00,0 8px 24px rgba(0,0,0,.85)}
 .opening-loc{font-size:20px;font-weight:900;color:#fff;text-shadow:0 2px 12px #000;margin:4px 0 14px}
-.opening-prices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.opening-row{background:rgba(0,0,0,.72);border:1px solid rgba(246,211,101,.85);border-radius:18px;padding:11px 8px;font-size:15px;line-height:1.45;backdrop-filter:blur(5px);box-shadow:inset 0 0 18px rgba(212,175,55,.14)}
-.opening-price{display:block;color:#f6d365;font-size:30px;font-weight:950;line-height:1.15;direction:ltr}
+.opening-prices{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid rgba(246,211,101,.55);border-bottom:1px solid rgba(246,211,101,.55);padding:12px 0 10px;background:transparent}
+.opening-row{background:transparent;border:0;outline:0;border-radius:0;box-shadow:none;padding:2px 10px;font-size:15px;font-weight:800;line-height:1.45;text-shadow:0 2px 10px rgba(0,0,0,.95)}
+.opening-row+.opening-row{border-inline-start:1px solid rgba(246,211,101,.45)}
+.opening-price{display:block;color:#f6d365;font-size:34px;font-weight:950;line-height:1.15;direction:ltr;text-shadow:0 2px 0 #6d4c00,0 6px 18px rgba(0,0,0,.8)}
 .opening-month{color:#ffe9a8;font-size:14px;font-weight:800}
-.opening-date{margin:12px auto 0;background:linear-gradient(100deg,#8a6414,#f6d365,#d4af37);color:#1a1200;border-radius:999px;padding:10px 16px;font-size:17px;font-weight:950;box-shadow:0 6px 18px rgba(0,0,0,.45)}
-.area-hero .frow{position:relative}
-.area-hero .frow button{background:rgba(5,5,5,.78)!important;color:#fff!important;border:1px solid rgba(246,211,101,.8)!important;backdrop-filter:blur(6px);box-shadow:0 6px 18px rgba(0,0,0,.45)!important}
-.area-hero .frow button:active{transform:scale(.98)}
-@media(max-width:380px){.opening-prices{gap:7px}.opening-row{font-size:14px}.opening-price{font-size:26px}}
+.opening-date{margin:14px auto 0;background:linear-gradient(100deg,#8a6414,#f6d365 38%,#fff0b3 52%,#d4af37 68%,#8a6414);color:#1a1200;border:1px solid rgba(255,240,179,.8);border-radius:999px;padding:11px 18px;font-size:17px;font-weight:950;box-shadow:0 8px 22px rgba(0,0,0,.5),0 0 20px rgba(212,175,55,.35)}
+.type-hero .frow{position:relative;margin-top:16px}
+.type-hero .frow button{background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(0,0,0,.34) 55%,rgba(212,175,55,.14))!important;color:#fff!important;border:1.5px solid rgba(246,211,101,.9)!important;border-radius:20px!important;backdrop-filter:blur(10px) saturate(1.35);-webkit-backdrop-filter:blur(10px) saturate(1.35);box-shadow:0 10px 26px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 20px rgba(212,175,55,.12)!important;text-shadow:0 2px 10px rgba(0,0,0,.9);transition:transform .12s,background .2s,box-shadow .2s}
+.type-hero .frow button:hover{background:linear-gradient(160deg,rgba(255,255,255,.24),rgba(0,0,0,.26) 55%,rgba(212,175,55,.22))!important;box-shadow:0 12px 30px rgba(0,0,0,.5),0 0 18px rgba(212,175,55,.3),inset 0 1px 0 rgba(255,255,255,.45)!important}
+.type-hero .frow button:active{transform:scale(.98)}
+.type-hero .cnt.plain.zero{color:#dbeafe}
+.type-hero .cnt.plain.soonred{color:#ff7b7b}
+.area-hero{margin-top:6px}
+.area-hero .frow{margin-top:4px}
+.type-hero .frow button.alia-new{background:linear-gradient(160deg,rgba(246,211,101,.34),rgba(0,0,0,.30) 55%,rgba(212,175,55,.30))!important;border-color:#ffe9a8!important;box-shadow:0 10px 26px rgba(0,0,0,.42),0 0 20px rgba(212,175,55,.55),inset 0 1px 0 rgba(255,255,255,.5)!important;font-weight:900}
+@media(max-width:380px){.opening-row{font-size:14px;padding:2px 6px}.opening-price{font-size:26px}}
 
 </style></head><body>
 <!-- Insert immediately after <body> in index.html. v2: hard lock.
@@ -513,7 +520,8 @@ function showType(){screen='type';
  const ws=document.createElement('p');ws.className='welcomesub';ws.textContent=T[L].welcomesub;
  const h=document.createElement('h2');h.textContent=T[L].what;
  const t=document.createElement('div');t.className='frow';
- c.append(w,ws,h,t);
+ const hero=document.createElement('section');hero.className='type-hero';
+ hero.append(h,openingBanner(),t);c.append(w,ws,hero);
  const pick=v=>{selT=v;selA='all';history.pushState({s:'area'},'',location.pathname);showArea()};
  for(const k in T[L].types)t.append(chip(T[L].types[k],k,selT,pick,count(k,'all')))}
 function showArea(){screen='area';
@@ -523,11 +531,12 @@ function showArea(){screen='area';
  const sub=document.createElement('p');sub.className='sub';
  sub.textContent=selT==='all'?T[L].all:T[L].types[selT];
  const a=document.createElement('div');a.className='frow';
- const hero=document.createElement('section');hero.className='area-hero';
- hero.append(h,sub,openingBanner(),a);c.append(hero);
+ const hero=document.createElement('section');hero.className='type-hero area-hero';
+ hero.append(h,sub,a);c.append(hero);
  const pick=v=>{selA=v;history.pushState({s:'list'},'',location.pathname);showList()};
  a.append(chip(T[L].allA+(selT==='all'?'':' - '+T[L].types[selT]),'all',selA,pick,count(selT,'all'),true));
- Object.entries(T[L].areas).forEach(([k,v])=>a.append(chip(v,k,selA,pick,count(selT,k),true)))}
+ Object.entries(T[L].areas).forEach(([k,v])=>{const b=chip(v,k,selA,pick,count(selT,k),true);
+  if(k==='Al Alia')b.classList.add('alia-new');a.append(b)})}
 function showList(){screen='list';$('choose').classList.add('hidden');$('list').classList.remove('hidden');
  $('back').textContent=T[L].back;
  const sel=[selT==='all'?T[L].all:T[L].types[selT],selA==='all'?T[L].allA:(T[L].areas[selA]||selA)].join(' - ');
