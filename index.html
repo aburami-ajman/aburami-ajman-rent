@@ -84,17 +84,27 @@ header small{display:block;color:#5b6b7a;font-size:12px}
 #vprev{left:10px}#vnext{right:10px}
 
 
-.opening{margin:4px 0 22px;border-radius:22px;overflow:hidden;background:#102a43;color:#fff;text-align:start;box-shadow:0 12px 32px rgba(16,42,67,.28);border:2px solid #d4af37}
-.opening-img{position:relative;line-height:0}
-.opening-img img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 38%}
-.opening-img:after{content:'';position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(transparent,rgba(8,25,42,.88))}
-.opening-kicker{position:absolute;z-index:1;inset-inline-start:14px;bottom:14px;background:#c62828;color:#fff;border-radius:999px;padding:7px 16px;font-size:17px;font-weight:900;line-height:1.3;box-shadow:0 4px 14px rgba(0,0,0,.35)}
-.opening-body{padding:16px 18px 18px;background:linear-gradient(145deg,#102a43,#1e3a5f 62%,#14532d)}
-.opening-body h3{font-size:30px;line-height:1.25;color:#f5d67b}
-.opening-loc{font-size:19px;font-weight:800;margin:2px 0 12px}
-.opening-row{display:flex;justify-content:space-between;align-items:center;gap:12px;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:10px 13px;margin-top:8px;font-size:16px;line-height:1.45}
-.opening-price{color:#7ee2a0;font-size:21px;font-weight:900;white-space:nowrap}
-.opening-date{margin-top:13px;text-align:center;background:#d4af37;color:#102a43;border-radius:999px;padding:9px 14px;font-size:17px;font-weight:900}
+
+/* Fatima opening hero: black/gold, area buttons over the building photo */
+.area-hero{position:relative;isolation:isolate;overflow:hidden;border-radius:26px;padding:20px 16px 18px;margin:2px -4px 8px;color:#fff;text-align:center;background:#070707;border:1px solid rgba(212,175,55,.75);box-shadow:0 18px 42px rgba(0,0,0,.38),inset 0 0 0 1px rgba(255,230,160,.18)}
+.area-hero:before{content:'';position:absolute;inset:0;z-index:-2;background:url('fatima-building.webp') center 24%/cover no-repeat;transform:scale(1.02)}
+.area-hero:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.18) 0%,rgba(0,0,0,.42) 30%,rgba(0,0,0,.88) 58%,#050505 100%)}
+.area-hero h2{color:#fff!important;text-shadow:0 2px 12px #000;margin:2px 0 4px!important}
+.area-hero .sub{color:#ffe9a8!important;text-shadow:0 2px 10px #000;margin:0 0 14px!important;font-weight:700}
+.opening{position:relative;margin:0 auto 16px;max-width:500px}
+.opening-kicker{display:inline-block;background:linear-gradient(100deg,#8a6414,#f6d365 38%,#fff0b3 52%,#d4af37 68%,#8a6414);color:#1a1200;border-radius:999px;padding:8px 20px;font-size:18px;font-weight:950;line-height:1.3;box-shadow:0 6px 20px rgba(0,0,0,.5),0 0 22px rgba(212,175,55,.45);transform:rotate(-1deg)}
+.opening-name{margin-top:14px;font-size:clamp(38px,11vw,56px);line-height:1.15;font-weight:950;color:#f6d365;text-shadow:0 3px 0 #6d4c00,0 8px 24px rgba(0,0,0,.85)}
+.opening-loc{font-size:20px;font-weight:900;color:#fff;text-shadow:0 2px 12px #000;margin:4px 0 14px}
+.opening-prices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opening-row{background:rgba(0,0,0,.72);border:1px solid rgba(246,211,101,.85);border-radius:18px;padding:11px 8px;font-size:15px;line-height:1.45;backdrop-filter:blur(5px);box-shadow:inset 0 0 18px rgba(212,175,55,.14)}
+.opening-price{display:block;color:#f6d365;font-size:30px;font-weight:950;line-height:1.15;direction:ltr}
+.opening-month{color:#ffe9a8;font-size:14px;font-weight:800}
+.opening-date{margin:12px auto 0;background:linear-gradient(100deg,#8a6414,#f6d365,#d4af37);color:#1a1200;border-radius:999px;padding:10px 16px;font-size:17px;font-weight:950;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.area-hero .frow{position:relative}
+.area-hero .frow button{background:rgba(5,5,5,.78)!important;color:#fff!important;border:1px solid rgba(246,211,101,.8)!important;backdrop-filter:blur(6px);box-shadow:0 6px 18px rgba(0,0,0,.45)!important}
+.area-hero .frow button:active{transform:scale(.98)}
+@media(max-width:380px){.opening-prices{gap:7px}.opening-row{font-size:14px}.opening-price{font-size:26px}}
+
 </style></head><body>
 <!-- Insert immediately after <body> in index.html. v2: hard lock.
      Bug fixed: v1 only replaced body once every 30s, so back/scroll/
@@ -373,21 +383,18 @@ zh:{k:'🔥 即将开业 🔥',name:'Fatima 大楼',loc:'阿治曼 - Al Alia - �
 uk:{k:'🔥 Скоро відкриття 🔥',name:'Будинок Фатіма',loc:'Аджман - Аль-Алія - Новий будинок',one:'1 спальня + вітальня - 2 ванні',two:'2 спальні + вітальня - 2 ванні',month:'дирхам / місяць',date:'Заселення з 27/12/2026'}};
 function openingBanner(){const o=OPENING[L]||OPENING.ar;
  const d=document.createElement('div');d.className='opening';
- const row=(label,price)=>{const r=document.createElement('div');r.className='opening-row';
-  const a=document.createElement('span');a.textContent=label;
-  const b=document.createElement('span');b.className='opening-price';
-  b.textContent=price+' '+o.month;r.append(a,b);return r};
- const imgWrap=document.createElement('div');imgWrap.className='opening-img';
- const img=document.createElement('img');img.src='fatima-banner.webp';
- img.alt=o.name+' - '+o.loc;img.loading='eager';img.decoding='async';
  const k=document.createElement('div');k.className='opening-kicker';k.textContent=o.k;
- imgWrap.append(img,k);
- const body=document.createElement('div');body.className='opening-body';
- const h=document.createElement('h3');h.textContent=o.name;
+ const name=document.createElement('div');name.className='opening-name';name.textContent=o.name;
  const loc=document.createElement('div');loc.className='opening-loc';loc.textContent=o.loc;
+ const prices=document.createElement('div');prices.className='opening-prices';
+ const row=(label,price)=>{const r=document.createElement('div');r.className='opening-row';
+  const a=document.createElement('div');a.textContent=label;
+  const b=document.createElement('span');b.className='opening-price';b.textContent=price;
+  const m=document.createElement('div');m.className='opening-month';m.textContent=o.month;
+  r.append(a,b,m);return r};
+ prices.append(row(o.one,'4,200'),row(o.two,'5,200'));
  const date=document.createElement('div');date.className='opening-date';date.textContent=o.date;
- body.append(h,loc,row(o.one,'4,200'),row(o.two,'5,200'),date);
- d.append(imgWrap,body);return d}
+ d.append(k,name,loc,prices,date);return d}
 
 const LM={
 'behind Al Saj Hotel - opposite Al Ain Markets and Nesto':{ru:'за отелем Al Saj - напротив Al Ain Markets и Nesto',hi:'Al Saj होटल के पीछे - Al Ain Markets और Nesto के सामने',ur:'الساج ہوٹل کے پیچھے - العین مارکیٹس اور نیسٹو کے سامنے',fr:'derrière l’hôtel Al Saj - en face de Al Ain Markets et Nesto',es:'detrás del hotel Al Saj - frente a Al Ain Markets y Nesto',zh:'在 Al Saj 酒店后面 - Al Ain Markets 和 Nesto 对面',uk:'за готелем Al Saj - навпроти Al Ain Markets і Nesto'},
@@ -516,7 +523,8 @@ function showArea(){screen='area';
  const sub=document.createElement('p');sub.className='sub';
  sub.textContent=selT==='all'?T[L].all:T[L].types[selT];
  const a=document.createElement('div');a.className='frow';
- c.append(h,sub,openingBanner(),a);
+ const hero=document.createElement('section');hero.className='area-hero';
+ hero.append(h,sub,openingBanner(),a);c.append(hero);
  const pick=v=>{selA=v;history.pushState({s:'list'},'',location.pathname);showList()};
  a.append(chip(T[L].allA+(selT==='all'?'':' - '+T[L].types[selT]),'all',selA,pick,count(selT,'all'),true));
  Object.entries(T[L].areas).forEach(([k,v])=>a.append(chip(v,k,selA,pick,count(selT,k),true)))}
