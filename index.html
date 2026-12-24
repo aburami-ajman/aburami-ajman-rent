@@ -107,9 +107,7 @@ header small{display:block;color:#5b6b7a;font-size:12px}
 .type-hero .frow button:active{transform:scale(.98)}
 .type-hero .cnt.plain.zero{color:#dbeafe}
 .type-hero .cnt.plain.soonred{color:#ff7b7b}
-.area-hero{margin-top:6px}
-.area-hero .frow{margin-top:4px}
-.type-hero .frow button.alia-new{background:linear-gradient(160deg,rgba(246,211,101,.34),rgba(0,0,0,.30) 55%,rgba(212,175,55,.30))!important;border-color:#ffe9a8!important;box-shadow:0 10px 26px rgba(0,0,0,.42),0 0 20px rgba(212,175,55,.55),inset 0 1px 0 rgba(255,255,255,.5)!important;font-weight:900}
+#choose .frow button.alia-new{background:#fffdf3;color:#1c2b3a;border:2px solid #d4af37;box-shadow:0 0 12px rgba(212,175,55,.45);font-weight:900}
 @media(max-width:380px){.opening-row{font-size:14px;padding:2px 6px}.opening-price{font-size:26px}}
 
 </style></head><body>
@@ -531,8 +529,7 @@ function showArea(){screen='area';
  const sub=document.createElement('p');sub.className='sub';
  sub.textContent=selT==='all'?T[L].all:T[L].types[selT];
  const a=document.createElement('div');a.className='frow';
- const hero=document.createElement('section');hero.className='type-hero area-hero';
- hero.append(h,sub,a);c.append(hero);
+ c.append(h,sub,a);
  const pick=v=>{selA=v;history.pushState({s:'list'},'',location.pathname);showList()};
  a.append(chip(T[L].allA+(selT==='all'?'':' - '+T[L].types[selT]),'all',selA,pick,count(selT,'all'),true));
  Object.entries(T[L].areas).forEach(([k,v])=>{const b=chip(v,k,selA,pick,count(selT,k),true);
