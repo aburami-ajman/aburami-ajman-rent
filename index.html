@@ -87,6 +87,8 @@ header small{display:block;color:#5b6b7a;font-size:12px}
 
 /* Fatima opening card: separate below navigation, photo inside card only */
 .opening{position:relative;isolation:isolate;overflow:hidden;margin:26px auto 4px;max-width:520px;text-align:center;color:#fff;background:#0a0a0a;border:1px solid rgba(212,175,55,.8);border-radius:26px;box-shadow:0 18px 42px rgba(30,58,95,.28),inset 0 0 0 1px rgba(255,230,160,.16)}
+.opening-first{position:absolute;z-index:3;top:14px;left:50%;transform:translateX(-50%);white-space:nowrap;background:rgba(0,0,0,.72);color:#ffe27a;border:2px solid #f6d365;border-radius:999px;padding:8px 22px;font-size:clamp(20px,6vw,28px);font-weight:950;line-height:1.25;animation:firstTenantBlink 1s ease-in-out infinite alternate}
+@keyframes firstTenantBlink{from{opacity:.35;text-shadow:none;box-shadow:0 0 2px rgba(246,211,101,.25)}to{opacity:1;text-shadow:0 0 14px rgba(255,226,122,.95);box-shadow:0 0 24px rgba(246,211,101,.95)}}
 .opening-photo{height:190px;background:url('fatima-building.webp') center 28%/cover no-repeat;position:relative}
 .opening-photo:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(10,10,10,.88) 100%)}
 .opening-body{position:relative;padding:0 18px 20px;margin-top:-26px}
@@ -369,19 +371,20 @@ uk:{dir:'ltr',back:'‹ Назад',welcome:'Ласкаво просимо до 
  share:'Поділитися',terms:'Щомісячна оренда (30 днів)'}};
 
 const OPENING={
-ar:{k:'🔥 ترقبوا الافتتاح 🔥',name:'بناية فاطمة',loc:'عجمان - العالية - بناية جديدة',one:'غرفة وصالة - حمامين',two:'غرفتين وصالة - حمامين',month:'درهم / شهر',date:'يبدأ الاستلام 27/12/2026'},
-en:{k:'🔥 Stay tuned for the opening 🔥',name:'Fatima Building',loc:'Ajman - Al Alia - Brand-new building',one:'1 Bedroom + Hall - 2 Bathrooms',two:'2 Bedrooms + Hall - 2 Bathrooms',month:'AED / month',date:'Handover starts 27/12/2026'},
-ru:{k:'🔥 Скоро открытие 🔥',name:'Здание Фатима',loc:'Аджман - Аль-Алия - Новое здание',one:'1 спальня + зал - 2 ванные',two:'2 спальни + зал - 2 ванные',month:'дирхам / месяц',date:'Заселение с 27/12/2026'},
-hi:{k:'🔥 जल्द ही उद्घाटन 🔥',name:'फातिमा बिल्डिंग',loc:'अजमान - अल आलिया - नई इमारत',one:'1 बेडरूम + हॉल - 2 बाथरूम',two:'2 बेडरूम + हॉल - 2 बाथरूम',month:'दिरहम / महीना',date:'हैंडओवर 27/12/2026 से शुरू'},
-ur:{k:'🔥 افتتاح جلد آ رہا ہے 🔥',name:'فاطمہ بلڈنگ',loc:'عجمان - العالیہ - نئی عمارت',one:'1 بیڈروم + ہال - 2 باتھ روم',two:'2 بیڈروم + ہال - 2 باتھ روم',month:'درہم / مہینہ',date:'حوالگی 27/12/2026 سے شروع'},
-fr:{k:'🔥 Ouverture prochaine 🔥',name:'Immeuble Fatima',loc:'Ajman - Al Alia - Immeuble neuf',one:'1 chambre + salon - 2 salles de bain',two:'2 chambres + salon - 2 salles de bain',month:'AED / mois',date:'Remise des clés dès le 27/12/2026'},
-es:{k:'🔥 Próxima apertura 🔥',name:'Edificio Fatima',loc:'Ajman - Al Alia - Edificio nuevo',one:'1 dormitorio + salón - 2 baños',two:'2 dormitorios + salón - 2 baños',month:'AED / mes',date:'Entrega desde el 27/12/2026'},
-zh:{k:'🔥 即将开业 🔥',name:'Fatima 大楼',loc:'阿治曼 - Al Alia - 全新大楼',one:'1间卧室 + 客厅 - 2间浴室',two:'2间卧室 + 客厅 - 2间浴室',month:'迪拉姆 / 月',date:'2026年12月27日起交付'},
-uk:{k:'🔥 Скоро відкриття 🔥',name:'Будинок Фатіма',loc:'Аджман - Аль-Алія - Новий будинок',one:'1 спальня + вітальня - 2 ванні',two:'2 спальні + вітальня - 2 ванні',month:'дирхам / місяць',date:'Заселення з 27/12/2026'}};
+ar:{first:'أول ساكن',k:'🔥 ترقبوا الافتتاح 🔥',name:'بناية فاطمة',loc:'عجمان - العالية - بناية جديدة',one:'غرفة وصالة - حمامين',two:'غرفتين وصالة - حمامين',month:'درهم / شهر',date:'يبدأ الاستلام 27/12/2026'},
+en:{first:'First tenant',k:'🔥 Stay tuned for the opening 🔥',name:'Fatima Building',loc:'Ajman - Al Alia - Brand-new building',one:'1 Bedroom + Hall - 2 Bathrooms',two:'2 Bedrooms + Hall - 2 Bathrooms',month:'AED / month',date:'Handover starts 27/12/2026'},
+ru:{first:'Первый жилец',k:'🔥 Скоро открытие 🔥',name:'Здание Фатима',loc:'Аджман - Аль-Алия - Новое здание',one:'1 спальня + зал - 2 ванные',two:'2 спальни + зал - 2 ванные',month:'дирхам / месяц',date:'Заселение с 27/12/2026'},
+hi:{first:'पहला किरायेदार',k:'🔥 जल्द ही उद्घाटन 🔥',name:'फातिमा बिल्डिंग',loc:'अजमान - अल आलिया - नई इमारत',one:'1 बेडरूम + हॉल - 2 बाथरूम',two:'2 बेडरूम + हॉल - 2 बाथरूम',month:'दिरहम / महीना',date:'हैंडओवर 27/12/2026 से शुरू'},
+ur:{first:'پہلا کرایہ دار',k:'🔥 افتتاح جلد آ رہا ہے 🔥',name:'فاطمہ بلڈنگ',loc:'عجمان - العالیہ - نئی عمارت',one:'1 بیڈروم + ہال - 2 باتھ روم',two:'2 بیڈروم + ہال - 2 باتھ روم',month:'درہم / مہینہ',date:'حوالگی 27/12/2026 سے شروع'},
+fr:{first:'Premier occupant',k:'🔥 Ouverture prochaine 🔥',name:'Immeuble Fatima',loc:'Ajman - Al Alia - Immeuble neuf',one:'1 chambre + salon - 2 salles de bain',two:'2 chambres + salon - 2 salles de bain',month:'AED / mois',date:'Remise des clés dès le 27/12/2026'},
+es:{first:'Primer inquilino',k:'🔥 Próxima apertura 🔥',name:'Edificio Fatima',loc:'Ajman - Al Alia - Edificio nuevo',one:'1 dormitorio + salón - 2 baños',two:'2 dormitorios + salón - 2 baños',month:'AED / mes',date:'Entrega desde el 27/12/2026'},
+zh:{first:'首位住户',k:'🔥 即将开业 🔥',name:'Fatima 大楼',loc:'阿治曼 - Al Alia - 全新大楼',one:'1间卧室 + 客厅 - 2间浴室',two:'2间卧室 + 客厅 - 2间浴室',month:'迪拉姆 / 月',date:'2026年12月27日起交付'},
+uk:{first:'Перший мешканець',k:'🔥 Скоро відкриття 🔥',name:'Будинок Фатіма',loc:'Аджман - Аль-Алія - Новий будинок',one:'1 спальня + вітальня - 2 ванні',two:'2 спальні + вітальня - 2 ванні',month:'дирхам / місяць',date:'Заселення з 27/12/2026'}};
 function openingBanner(){const o=OPENING[L]||OPENING.ar;
  const d=document.createElement('div');d.className='opening';
  const ph=document.createElement('div');ph.className='opening-photo';ph.setAttribute('aria-hidden','true');
  const bd=document.createElement('div');bd.className='opening-body';
+ const first=document.createElement('div');first.className='opening-first';first.textContent=o.first||'';
  const k=document.createElement('div');k.className='opening-kicker';k.textContent=o.k;
  const name=document.createElement('div');name.className='opening-name';name.textContent=o.name;
  const loc=document.createElement('div');loc.className='opening-loc';loc.textContent=o.loc;
@@ -393,7 +396,7 @@ function openingBanner(){const o=OPENING[L]||OPENING.ar;
   r.append(a,b,m);return r};
  prices.append(row(o.one,'4,200'),row(o.two,'5,200'));
  const date=document.createElement('div');date.className='opening-date';date.textContent=o.date;
- bd.append(k,name,loc,prices,date);d.append(ph,bd);return d}
+ bd.append(k,name,loc,prices,date);d.append(first,ph,bd);return d}
 
 const LM={
 'behind Al Saj Hotel - opposite Al Ain Markets and Nesto':{ru:'за отелем Al Saj - напротив Al Ain Markets и Nesto',hi:'Al Saj होटल के पीछे - Al Ain Markets और Nesto के सामने',ur:'الساج ہوٹل کے پیچھے - العین مارکیٹس اور نیسٹو کے سامنے',fr:'derrière l’hôtel Al Saj - en face de Al Ain Markets et Nesto',es:'detrás del hotel Al Saj - frente a Al Ain Markets y Nesto',zh:'在 Al Saj 酒店后面 - Al Ain Markets 和 Nesto 对面',uk:'за готелем Al Saj - навпроти Al Ain Markets і Nesto'},
@@ -405,6 +408,7 @@ const LM={
 'behind Emirates Markets - with balcony':{ru:'за Emirates Markets - с балконом',hi:'Emirates Markets के पीछे - बालकनी के साथ',ur:'الامارات مارکیٹس کے پیچھے - بالکونی کے ساتھ',fr:'derrière Emirates Markets - avec balcon',es:'detrás de Emirates Markets - con balcón',zh:'在 Emirates Markets 后面 - 带阳台',uk:'за Emirates Markets - з балконом'},
 'behind Ittihad Center - near Amina Hospital':{ru:'за Ittihad Center - рядом с больницей Amina',hi:'Ittihad Center के पीछे - Amina अस्पताल के पास',ur:'اتحاد سینٹر کے پیچھے - امینہ ہسپتال کے قریب',fr:'derrière Ittihad Center - près de l’hôpital Amina',es:'detrás de Ittihad Center - cerca del hospital Amina',zh:'在 Ittihad Center 后面 - 靠近 Amina 医院',uk:'за Ittihad Center - поруч із лікарнею Amina'},
 'near Kuwait Street':{ru:'рядом с улицей Кувейт',hi:'कुवैत स्ट्रीट के पास',ur:'کویت اسٹریٹ کے قریب',fr:'près de la rue du Koweït',es:'cerca de la calle Kuwait',zh:'靠近 Kuwait Street（科威特街）',uk:'поруч із вулицею Кувейт'},
+'behind Ladies Park':{ru:'за Ladies Park',hi:'Ladies Park के पीछे',ur:'لیڈیز پارک کے پیچھے',fr:'derrière le Ladies Park',es:'detrás del Ladies Park',zh:'在 Ladies Park 后面',uk:'за Ladies Park'},
 'near Ladies Park':{ru:'рядом с Ladies Park',hi:'Ladies Park के पास',ur:'لیڈیز پارک کے قریب',fr:'près du Ladies Park',es:'cerca del Ladies Park',zh:'靠近 Ladies Park（女士公园）',uk:'поруч із Ladies Park'},
 'near Al Mubarak Markets':{ru:'рядом с Al Mubarak Markets',hi:'Al Mubarak Markets के पास',ur:'المبارک مارکیٹس کے قریب',fr:'près de Al Mubarak Markets',es:'cerca de Al Mubarak Markets',zh:'靠近 Al Mubarak Markets',uk:'поруч із Al Mubarak Markets'},
 'behind Tiger Downtown - on Sheikh Mohammed bin Zayed Road':{ru:'за Tiger Downtown - на Sheikh Mohammed bin Zayed Road',hi:'Tiger Downtown के पीछे - Sheikh Mohammed bin Zayed Road पर',ur:'Tiger Downtown کے پیچھے - Sheikh Mohammed bin Zayed Road پر',fr:'derrière Tiger Downtown - sur Sheikh Mohammed bin Zayed Road',es:'detrás de Tiger Downtown - en Sheikh Mohammed bin Zayed Road',zh:'在 Tiger Downtown 后面 - Sheikh Mohammed bin Zayed Road',uk:'за Tiger Downtown - на Sheikh Mohammed bin Zayed Road'},
