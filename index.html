@@ -34,6 +34,9 @@ header small{display:block;color:#5b6b7a;font-size:12px}
 .tomorrow .badge{background:#7c3aed;color:#fff;box-shadow:0 0 10px rgba(124,58,237,.95),0 0 20px rgba(124,58,237,.55)}
 .date-purple{color:#7c3aed;font-weight:800;white-space:nowrap}
 .soon .badge{background:#dc2626;color:#fff}
+.badge.gold-book,.legend .gold-book{background:linear-gradient(100deg,#8a6414,#f6d365 38%,#fff0b3 52%,#d4af37 68%,#8a6414);color:#1a1200;border:1px solid rgba(138,100,20,.65);border-radius:999px;padding:3px 16px;font-weight:950;box-shadow:0 4px 14px rgba(212,175,55,.55),0 0 16px rgba(246,211,101,.65)}
+.date-gold{color:#8a6414;font-weight:950;white-space:nowrap}
+.first-tenant-alert{color:#1a1200;background:linear-gradient(100deg,#f6d365,#fff0b3,#d4af37);border-radius:8px;padding:1px 10px;font-weight:950;font-size:19px;box-shadow:0 2px 10px rgba(212,175,55,.5)}
 .date-red{color:#dc2626;font-weight:800;white-space:nowrap}
 .price{color:#2e7d32;font-size:24px;font-weight:800}
 .illus{color:#b45309;font-size:13px}
@@ -371,15 +374,15 @@ uk:{dir:'ltr',back:'‹ Назад',welcome:'Ласкаво просимо до 
  share:'Поділитися',terms:'Щомісячна оренда (30 днів)'}};
 
 const OPENING={
-ar:{first:'أول ساكن',k:'🔥 ترقبوا الافتتاح 🔥',name:'بناية فاطمة',loc:'عجمان - العالية - بناية جديدة',one:'غرفة وصالة - حمامين',two:'غرفتين وصالة - حمامين',month:'درهم / شهر',date:'يبدأ الاستلام 27/12/2026'},
-en:{first:'First tenant',k:'🔥 Stay tuned for the opening 🔥',name:'Fatima Building',loc:'Ajman - Al Alia - Brand-new building',one:'1 Bedroom + Hall - 2 Bathrooms',two:'2 Bedrooms + Hall - 2 Bathrooms',month:'AED / month',date:'Handover starts 27/12/2026'},
-ru:{first:'Первый жилец',k:'🔥 Скоро открытие 🔥',name:'Здание Фатима',loc:'Аджман - Аль-Алия - Новое здание',one:'1 спальня + зал - 2 ванные',two:'2 спальни + зал - 2 ванные',month:'дирхам / месяц',date:'Заселение с 27/12/2026'},
-hi:{first:'पहला किरायेदार',k:'🔥 जल्द ही उद्घाटन 🔥',name:'फातिमा बिल्डिंग',loc:'अजमान - अल आलिया - नई इमारत',one:'1 बेडरूम + हॉल - 2 बाथरूम',two:'2 बेडरूम + हॉल - 2 बाथरूम',month:'दिरहम / महीना',date:'हैंडओवर 27/12/2026 से शुरू'},
-ur:{first:'پہلا کرایہ دار',k:'🔥 افتتاح جلد آ رہا ہے 🔥',name:'فاطمہ بلڈنگ',loc:'عجمان - العالیہ - نئی عمارت',one:'1 بیڈروم + ہال - 2 باتھ روم',two:'2 بیڈروم + ہال - 2 باتھ روم',month:'درہم / مہینہ',date:'حوالگی 27/12/2026 سے شروع'},
-fr:{first:'Premier occupant',k:'🔥 Ouverture prochaine 🔥',name:'Immeuble Fatima',loc:'Ajman - Al Alia - Immeuble neuf',one:'1 chambre + salon - 2 salles de bain',two:'2 chambres + salon - 2 salles de bain',month:'AED / mois',date:'Remise des clés dès le 27/12/2026'},
-es:{first:'Primer inquilino',k:'🔥 Próxima apertura 🔥',name:'Edificio Fatima',loc:'Ajman - Al Alia - Edificio nuevo',one:'1 dormitorio + salón - 2 baños',two:'2 dormitorios + salón - 2 baños',month:'AED / mes',date:'Entrega desde el 27/12/2026'},
-zh:{first:'首位住户',k:'🔥 即将开业 🔥',name:'Fatima 大楼',loc:'阿治曼 - Al Alia - 全新大楼',one:'1间卧室 + 客厅 - 2间浴室',two:'2间卧室 + 客厅 - 2间浴室',month:'迪拉姆 / 月',date:'2026年12月27日起交付'},
-uk:{first:'Перший мешканець',k:'🔥 Скоро відкриття 🔥',name:'Будинок Фатіма',loc:'Аджман - Аль-Алія - Новий будинок',one:'1 спальня + вітальня - 2 ванні',two:'2 спальні + вітальня - 2 ванні',month:'дирхам / місяць',date:'Заселення з 27/12/2026'}};
+ar:{first:'أول ساكن',book:'احجز الآن - أول ساكن',receive:'واستلم شقتك في 27/12/2026',k:'🔥 ترقبوا الافتتاح 🔥',name:'بناية فاطمة',loc:'عجمان - العالية - بناية جديدة',one:'غرفة وصالة - حمامين',two:'غرفتين وصالة - حمامين',month:'درهم / شهر',date:'يبدأ الاستلام 27/12/2026'},
+en:{first:'First tenant',book:'Book now - First tenant',receive:'Receive your apartment on 27/12/2026',k:'🔥 Stay tuned for the opening 🔥',name:'Fatima Building',loc:'Ajman - Al Alia - Brand-new building',one:'1 Bedroom + Hall - 2 Bathrooms',two:'2 Bedrooms + Hall - 2 Bathrooms',month:'AED / month',date:'Handover starts 27/12/2026'},
+ru:{first:'Первый жилец',book:'Бронируйте сейчас - первый жилец',receive:'Получите квартиру 27/12/2026',k:'🔥 Скоро открытие 🔥',name:'Здание Фатима',loc:'Аджман - Аль-Алия - Новое здание',one:'1 спальня + зал - 2 ванные',two:'2 спальни + зал - 2 ванные',month:'дирхам / месяц',date:'Заселение с 27/12/2026'},
+hi:{first:'पहला किरायेदार',book:'अभी बुक करें - पहला किरायेदार',receive:'27/12/2026 को अपना अपार्टमेंट प्राप्त करें',k:'🔥 जल्द ही उद्घाटन 🔥',name:'फातिमा बिल्डिंग',loc:'अजमान - अल आलिया - नई इमारत',one:'1 बेडरूम + हॉल - 2 बाथरूम',two:'2 बेडरूम + हॉल - 2 बाथरूम',month:'दिरहम / महीना',date:'हैंडओवर 27/12/2026 से शुरू'},
+ur:{first:'پہلا کرایہ دار',book:'ابھی بک کریں - پہلا کرایہ دار',receive:'27/12/2026 کو اپنا اپارٹمنٹ حاصل کریں',k:'🔥 افتتاح جلد آ رہا ہے 🔥',name:'فاطمہ بلڈنگ',loc:'عجمان - العالیہ - نئی عمارت',one:'1 بیڈروم + ہال - 2 باتھ روم',two:'2 بیڈروم + ہال - 2 باتھ روم',month:'درہم / مہینہ',date:'حوالگی 27/12/2026 سے شروع'},
+fr:{first:'Premier occupant',book:'Réservez maintenant - Premier occupant',receive:'Recevez votre appartement le 27/12/2026',k:'🔥 Ouverture prochaine 🔥',name:'Immeuble Fatima',loc:'Ajman - Al Alia - Immeuble neuf',one:'1 chambre + salon - 2 salles de bain',two:'2 chambres + salon - 2 salles de bain',month:'AED / mois',date:'Remise des clés dès le 27/12/2026'},
+es:{first:'Primer inquilino',book:'Reserve ahora - Primer inquilino',receive:'Reciba su apartamento el 27/12/2026',k:'🔥 Próxima apertura 🔥',name:'Edificio Fatima',loc:'Ajman - Al Alia - Edificio nuevo',one:'1 dormitorio + salón - 2 baños',two:'2 dormitorios + salón - 2 baños',month:'AED / mes',date:'Entrega desde el 27/12/2026'},
+zh:{first:'首位住户',book:'立即预订 - 首位住户',receive:'2026年12月27日接收您的公寓',k:'🔥 即将开业 🔥',name:'Fatima 大楼',loc:'阿治曼 - Al Alia - 全新大楼',one:'1间卧室 + 客厅 - 2间浴室',two:'2间卧室 + 客厅 - 2间浴室',month:'迪拉姆 / 月',date:'2026年12月27日起交付'},
+uk:{first:'Перший мешканець',book:'Бронюйте зараз - перший мешканець',receive:'Отримайте квартиру 27/12/2026',k:'🔥 Скоро відкриття 🔥',name:'Будинок Фатіма',loc:'Аджман - Аль-Алія - Новий будинок',one:'1 спальня + вітальня - 2 ванні',two:'2 спальні + вітальня - 2 ванні',month:'дирхам / місяць',date:'Заселення з 27/12/2026'}};
 function openingBanner(){const o=OPENING[L]||OPENING.ar;
  const d=document.createElement('div');d.className='opening';
  const ph=document.createElement('div');ph.className='opening-photo';ph.setAttribute('aria-hidden','true');
@@ -433,6 +436,7 @@ fetch('units.json').then(r=>r.json()).then(d=>{U=d.units;UPD=d.updated;
  else if(screen==='type')showType();else if(screen==='area')showArea();
  else if(screen==='list')showList();});
 function areaKey(u){return u.areaEn.replace(/\s*\d+$/,'')}
+function isFatima(u){return areaKey(u)==='Al Alia'}
 function dubaiToday(){try{return new Intl.DateTimeFormat('en-CA',
  {timeZone:'Asia/Dubai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
  catch(e){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}}
@@ -469,7 +473,7 @@ function chip(label,val,cur,fn,c,area){const b=document.createElement('button');
    if(later>0)badge('soonred plain','+'+later,T[L].later);
    if(c.now>0)b.classList.add('has')}}
  if(val===cur)b.classList.add('on');b.onclick=()=>fn(val);return b}
-function legend(c){const d=document.createElement('div');
+function legend(c,hasFatima){const d=document.createElement('div');
  d.className='legend';
  // Inside the list only, one quiet line: available now (now+today)
  // and later (tomorrow included). Today/tomorrow are named on the
@@ -479,6 +483,8 @@ function legend(c){const d=document.createElement('div');
   +' <span class="cnt glow">'+avail+'</span></span>';
  if(later>0)h+='<span class="later"><i class="dot soonred"></i>'+T[L].later
   +' <span class="cnt soonred">+'+later+'</span></span>';
+ if(hasFatima){const o=OPENING[L]||OPENING.ar;
+  h+='<span class="gold-book">'+o.book+'</span>'}
  d.innerHTML=h;return d}
 function applyLang(l){if(!T[l])l='ar';L=l;
  document.documentElement.lang=l;document.documentElement.dir=T[l].dir;
@@ -536,7 +542,7 @@ function showList(){screen='list';$('choose').classList.add('hidden');$('list').
  $('back').textContent=T[L].back;
  const sel=[selT==='all'?T[L].all:T[L].types[selT],selA==='all'?T[L].allA:(T[L].areas[selA]||selA)].join(' - ');
  $('note').textContent=sel+' | '+T[L].note;
- $('listlegend').replaceChildren(legend(count(selT,selA)));render()}
+ $('listlegend').replaceChildren(legend(count(selT,selA),U.some(u=>(selT==='all'||u.type===selT)&&(selA==='all'||areaKey(u)===selA)&&isFatima(u))));render()}
 function render(){const t=T[L],box=$('cards');box.innerHTML='';
  const list=U.filter(u=>(selT==='all'||u.type===selT)&&(selA==='all'||areaKey(u)===selA));
  if(!list.length){box.innerHTML='<p style="text-align:center;padding:30px">'+t.none+'</p>';return}
@@ -545,13 +551,17 @@ function render(){const t=T[L],box=$('cards');box.innerHTML='';
   d.dataset.unit=u.photos;
   let imgs='';for(let i=1;i<=u.n;i++)imgs+='<img loading="lazy" decoding="async" src="photos/'+u.photos+'/'+String(i).padStart(2,'0')+'.webp" alt="">';
   const date=u.date?u.date.split('-').reverse().join('/'):'';
+  const fat=isFatima(u),o=OPENING[L]||OPENING.ar;
   d.innerHTML='<div class="gal">'+imgs+'</div><div class="dots">1 / '+u.n+'</div><div class="body">'
-   +(st==='later'?'<span class="badge">'+t.later+'</span> <span class="date-red">'+t.from+' '+date+'</span> '
+   +(fat?'<span class="badge gold-book">'+o.book+'</span> '
+      +(u.date&&dayDiff(u.date)>=0?'<span class="date-gold">'+o.receive+'</span> ':'')
+     :st==='later'?'<span class="badge">'+t.later+'</span> <span class="date-red">'+t.from+' '+date+'</span> '
      :st==='tomorrow'?'<span class="badge">'+t.tomorrowAvail+'</span> <span class="date-purple">'+t.from+' '+date+'</span> '
             :'<span class="badge">'+(st==='today'?t.todayAvail:t.avail)+'</span> ')
    +(u.illus?'<span class="illus">'+t.illus+'</span>':'')
    +'<div><b>'+t.types[u.type]+' - '+t.ajman+' - '+areaDisp(u)+'</b></div>'
-   +'<div>'+lmDisp(u)+(u.family?' - '+t.fam:'')+' - '+u.bath+' '+t.bath+(u.balcony?' - '+t.balc:'')+'</div>'
+   +'<div>'+(fat?'<strong class="first-tenant-alert">'+o.first+'</strong> - ':'')
+   +lmDisp(u)+(u.family?' - '+t.fam:'')+' - '+u.bath+' '+t.bath+(u.balcony?' - '+t.balc:'')+'</div>'
    +'<div class="price">'+(u.price-1).toLocaleString('en')+' '+t.month+'</div>'
    +'<div>'+t.incl+'</div><div>'+t.dep+': '+u.deposit+'</div>'
    +'<div>'+t.terms+'</div><div>'+t.permit+' '+u.permit+' (09/11/2027)</div>'
@@ -584,9 +594,12 @@ function photoSrc(u,i){return 'photos/'+u.photos+'/'+String(i+1).padStart(2,'0')
 function shareUnit(u){const t=T[L];
  const date=u.date?u.date.split('-').reverse().join('/'):'';
  const link=unitLink(u);
- const txt=[t.types[u.type]+' - '+t.ajman+' - '+areaDisp(u),lmDisp(u),
+ const o=OPENING[L]||OPENING.ar,fat=isFatima(u);
+ const txt=[t.types[u.type]+' - '+t.ajman+' - '+areaDisp(u),
+  (fat?o.first+' - ':'')+lmDisp(u),
   (u.price-1).toLocaleString('en')+' '+t.month,t.incl,
-  t.dep+': '+u.deposit,state(u)==='later'?t.later+' - '+t.from+' '+date
+  t.dep+': '+u.deposit,fat?o.book+' - '+o.receive
+   :state(u)==='later'?t.later+' - '+t.from+' '+date
    :state(u)==='tomorrow'?t.tomorrowAvail+' - '+t.from+' '+date
    :(state(u)==='today'?t.todayAvail:t.avail),link].join('\n');
  if(navigator.share){navigator.share({title:t.types[u.type]+' - '+t.ajman,text:txt,url:link}).catch(()=>{})}
