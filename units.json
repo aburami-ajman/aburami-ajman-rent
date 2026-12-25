@@ -360,6 +360,24 @@
    "deposit": 700,
    "date": "2026-12-29",
    "avail": "later"
+  },
+  {
+   "areaAr": "الراشدية 3",
+   "areaEn": "Al Rashidiya 3",
+   "balcony": true,
+   "bath": 2,
+   "family": true,
+   "illus": false,
+   "lmAr": "قرب حديقة السيدات",
+   "lmEn": "near Ladies Park",
+   "n": 10,
+   "permit": "AJRE 2550",
+   "photos": "rashidiya3-1bhk-prestige104",
+   "type": "1bhk",
+   "price": 4000,
+   "deposit": 500,
+   "date": "2026-12-29",
+   "avail": "later"
   }
  ]
 }
