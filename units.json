@@ -2,6 +2,24 @@
  "updated": "2026-12-25",
  "units": [
   {
+   "areaAr": "النعيمية 3",
+   "areaEn": "Al Nuaimiya 3",
+   "balcony": false,
+   "bath": 3,
+   "family": true,
+   "illus": false,
+   "lmAr": "مقابل غراند مول",
+   "lmEn": "opposite Grand Mall",
+   "n": 13,
+   "permit": "AJRE 2661",
+   "photos": "nuaimiya3-2bhk-1229",
+   "type": "2bhk",
+   "price": 5500,
+   "deposit": 700,
+   "date": "2026-12-29",
+   "avail": "later"
+  },
+  {
    "areaAr": "النعيمية 2",
    "areaEn": "Al Nuaimiya 2",
    "balcony": false,
