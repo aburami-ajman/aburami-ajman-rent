@@ -378,6 +378,24 @@
    "deposit": 500,
    "date": "2026-12-29",
    "avail": "later"
+  },
+  {
+   "areaAr": "الراشدية 3",
+   "areaEn": "Al Rashidiya 3",
+   "balcony": false,
+   "bath": 1,
+   "family": true,
+   "illus": false,
+   "lmAr": "مقابل حديقة السيدات",
+   "lmEn": "opposite Ladies Park",
+   "n": 7,
+   "permit": "AJRE 2550",
+   "photos": "rashidiya3-studio-mir202",
+   "type": "studio",
+   "price": 3200,
+   "deposit": 500,
+   "date": "2026-12-28",
+   "avail": "later"
   }
  ]
 }
