@@ -196,8 +196,8 @@
    "type": "1bhk",
    "price": 4000,
    "deposit": 500,
-   "date": "2026-12-26",
-   "avail": "later"
+   "date": null,
+   "avail": "now"
   },
   {
    "areaAr": "العالية",
