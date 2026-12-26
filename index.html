@@ -102,6 +102,7 @@ header small{display:block;color:#5b6b7a;font-size:12px}
 .opening-row{background:transparent;border:0;outline:0;border-radius:0;box-shadow:none;padding:2px 10px;font-size:15px;font-weight:800;line-height:1.45;color:#fff}
 .opening-row+.opening-row{border-inline-start:1px solid rgba(246,211,101,.4)}
 .opening-price{display:block;color:#f6d365;font-size:32px;font-weight:950;line-height:1.15;direction:ltr;text-shadow:0 2px 0 #6d4c00,0 6px 16px rgba(0,0,0,.65)}
+.opening-price-dual{font-size:clamp(20px,5.6vw,27px);white-space:nowrap}
 .opening-month{color:#ffe9a8;font-size:14px;font-weight:800}
 .opening-date{margin:14px auto 0;background:linear-gradient(100deg,#8a6414,#f6d365 38%,#fff0b3 52%,#d4af37 68%,#8a6414);color:#1a1200;border:1px solid rgba(255,240,179,.8);border-radius:999px;padding:11px 18px;font-size:16px;font-weight:950;box-shadow:0 8px 20px rgba(0,0,0,.4),0 0 18px rgba(212,175,55,.3)}
 #choose .frow button.alia-new{background:#fffdf3;color:#1c2b3a;border:2px solid #d4af37;box-shadow:0 0 12px rgba(212,175,55,.45);font-weight:900}
@@ -392,12 +393,12 @@ function openingBanner(){const o=OPENING[L]||OPENING.ar;
  const name=document.createElement('div');name.className='opening-name';name.textContent=o.name;
  const loc=document.createElement('div');loc.className='opening-loc';loc.textContent=o.loc;
  const prices=document.createElement('div');prices.className='opening-prices';
- const row=(label,price)=>{const r=document.createElement('div');r.className='opening-row';
+ const row=(label,price,dual)=>{const r=document.createElement('div');r.className='opening-row';
   const a=document.createElement('div');a.textContent=label;
-  const b=document.createElement('span');b.className='opening-price';b.textContent=price;
+  const b=document.createElement('span');b.className='opening-price'+(dual?' opening-price-dual':'');b.textContent=price;
   const m=document.createElement('div');m.className='opening-month';m.textContent=o.month;
   r.append(a,b,m);return r};
- prices.append(row(o.one,'4,200'),row(o.two,'5,500'));
+ prices.append(row(o.one,'4,200 / 4,400',true),row(o.two,'5,500'));
  const date=document.createElement('div');date.className='opening-date';date.textContent=o.date;
  bd.append(k,name,loc,prices,date);d.append(first,ph,bd);return d}
 
