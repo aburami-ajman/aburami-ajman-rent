@@ -37,24 +37,7 @@
    "date": null,
    "avail": "now"
   },
-  {
-   "areaAr": "الراشدية 3",
-   "areaEn": "Al Rashidiya 3",
-   "balcony": true,
-   "bath": 2,
-   "family": true,
-   "illus": false,
-   "lmAr": "خلف اتحاد سنتر - قرب مستشفى أمينة",
-   "lmEn": "behind Ittihad Center - near Amina Hospital",
-   "n": 8,
-   "permit": "AJRE 2550",
-   "photos": "rashidiya3-1bhk-1225",
-   "type": "1bhk",
-   "price": 4000,
-   "deposit": 500,
-   "date": null,
-   "avail": "now"
-  },
+  
   {
    "areaAr": "الراشدية 3",
    "areaEn": "Al Rashidiya 3",
@@ -228,6 +211,24 @@
    "lmEn": "near Al Mubarak Markets",
    "n": 9,
    "permit": "AJRE 2615",
+   "photos": "mohammedj106",
+   "type": "1bhk",
+   "price": 3900,
+   "deposit": 500,
+   "date": "2026-12-30",
+   "avail": "later"
+  },
+{
+   "areaAr": "المويهات 3",
+   "areaEn": "Al Mowaihat 3",
+   "balcony": true,
+   "bath": 2,
+   "family": true,
+   "illus": false,
+   "lmAr": "قرب أسواق المبارك",
+   "lmEn": "near Al Mubarak Markets",
+   "n": 9,
+   "permit": "AJRE 2615",
    "photos": "mowaihat3-1bhk",
    "type": "1bhk",
    "price": 3900,
@@ -326,8 +327,8 @@
    "avail": "later"
       },
     {
-      "areaAr": "النعيمية 1",
-      "areaEn": "Al Nuaimiya 1",
+      "areaAr": "النعيمية 2",
+      "areaEn": "Al Nuaimiya 2",
       "balcony": true,
       "bath": 2,
       "family": true,
@@ -344,8 +345,8 @@
       "avail": "later"
     },
     {
-      "areaAr": "النعيمية 1",
-      "areaEn": "Al Nuaimiya 1",
+      "areaAr": "النعيمية 2",
+      "areaEn": "Al Nuaimiya 2",
       "balcony": true,
       "bath": 2,
       "family": true,
