@@ -1,6 +1,24 @@
 {
  "updated": "2026-12-28",
  "units": [
+    {
+      "areaAr": "العالية",
+      "areaEn": "Al Alia",
+      "balcony": true,
+      "bath": 2,
+      "family": true,
+      "illus": true,
+      "lmAr": "خلف تايجر داون تاون - على شارع الشيخ محمد بن زايد",
+      "lmEn": "behind Tiger Downtown - on Sheikh Mohammed bin Zayed Road",
+      "n": 11,
+      "permit": "AJRE 2553",
+      "photos": "alia-1bhk-106",
+      "type": "1bhk",
+      "price": 4200,
+      "deposit": 700,
+      "date": "2026-12-28",
+      "avail": "now"
+    },
   {
    "areaAr": "النعيمية 3",
    "areaEn": "Al Nuaimiya 3",
@@ -110,24 +128,6 @@
    "date": null,
    "avail": "now"
   },
-  {
-      "areaAr": "العالية",
-      "areaEn": "Al Alia",
-      "balcony": true,
-      "bath": 2,
-      "family": true,
-      "illus": true,
-      "lmAr": "خلف تايجر داون تاون - على شارع الشيخ محمد بن زايد",
-      "lmEn": "behind Tiger Downtown - on Sheikh Mohammed bin Zayed Road",
-      "n": 11,
-      "permit": "AJRE 2553",
-      "photos": "alia-1bhk-106",
-      "type": "1bhk",
-      "price": 4200,
-      "deposit": 700,
-      "date": "2026-12-28",
-      "avail": "now"
-    },
     {
    "areaAr": "العالية",
    "areaEn": "Al Alia",
@@ -146,24 +146,6 @@
    "date": "2026-12-28",
    "avail": "later"
   },
-  {
-      "areaAr": "العالية",
-      "areaEn": "Al Alia",
-      "balcony": true,
-      "bath": 2,
-      "family": true,
-      "illus": true,
-      "lmAr": "خلف تايجر داون تاون - على شارع الشيخ محمد بن زايد",
-      "lmEn": "behind Tiger Downtown - on Sheikh Mohammed bin Zayed Road",
-      "n": 11,
-      "permit": "AJRE 2553",
-      "photos": "alia-1bhk-106",
-      "type": "1bhk",
-      "price": 4200,
-      "deposit": 700,
-      "date": "2026-12-28",
-      "avail": "now"
-    },
     {
    "areaAr": "العالية",
    "areaEn": "Al Alia",
@@ -272,24 +254,6 @@
    "date": "2026-12-30",
    "avail": "later"
   },
-  {
-      "areaAr": "العالية",
-      "areaEn": "Al Alia",
-      "balcony": true,
-      "bath": 2,
-      "family": true,
-      "illus": true,
-      "lmAr": "خلف تايجر داون تاون - على شارع الشيخ محمد بن زايد",
-      "lmEn": "behind Tiger Downtown - on Sheikh Mohammed bin Zayed Road",
-      "n": 11,
-      "permit": "AJRE 2553",
-      "photos": "alia-1bhk-106",
-      "type": "1bhk",
-      "price": 4200,
-      "deposit": 700,
-      "date": "2026-12-28",
-      "avail": "now"
-    },
     {
    "areaAr": "العالية",
    "areaEn": "Al Alia",
@@ -362,24 +326,6 @@
    "date": "2026-12-27",
    "avail": "now"
   },
-  {
-      "areaAr": "العالية",
-      "areaEn": "Al Alia",
-      "balcony": true,
-      "bath": 2,
-      "family": true,
-      "illus": true,
-      "lmAr": "خلف تايجر داون تاون - على شارع الشيخ محمد بن زايد",
-      "lmEn": "behind Tiger Downtown - on Sheikh Mohammed bin Zayed Road",
-      "n": 11,
-      "permit": "AJRE 2553",
-      "photos": "alia-1bhk-106",
-      "type": "1bhk",
-      "price": 4200,
-      "deposit": 700,
-      "date": "2026-12-28",
-      "avail": "now"
-    },
     {
    "areaAr": "العالية",
    "areaEn": "Al Alia",
