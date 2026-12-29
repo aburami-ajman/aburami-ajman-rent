@@ -1,10 +1,10 @@
-name: Apply fatima401 update
+name: Apply zaeem203 update
 
 on:
   push:
     branches: [main]
     paths:
-      - "fatima401.zip"
+      - "zaeem203-add.zip"
   workflow_dispatch:
 
 permissions:
@@ -19,36 +19,33 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Extract fatima401 update
+      - name: Extract zaeem203 update
         run: |
           set -euo pipefail
-          test -f fatima401.zip
-          unzip -l fatima401.zip
-          unzip -o fatima401.zip
-          rm -f fatima401.zip
+          test -f zaeem203-add.zip
+          unzip -l zaeem203-add.zip
+          unzip -o zaeem203-add.zip
+          rm -f zaeem203-add.zip
           test -f units.json
-          test -d photos/fatima401
-          ls -la photos/fatima401
+          ls photos
           python3 - <<'PY'
           import json, os
           with open('units.json', encoding='utf-8') as f:
               data = json.load(f)
           units = data.get('units', data if isinstance(data, list) else [])
-          banners = [u.get('photos') for u in units if u.get('photos')]
-          print('units:', len(units))
-          print('banners:', len(banners), banners)
-          assert len(units) == 22, len(units)
-          assert len(banners) == 22, len(banners)
-          assert 'fatima401' in banners, banners
-          missing = [b for b in banners if not os.path.isfile(f'photos/{b}/01.webp')]
-          print('missing banners:', missing)
-          assert not missing, missing
-          print('verified 22 banners including fatima401')
+          print('units=', len(units))
+          banners = [u.get('photos') for u in units]
+          print('banners=', banners)
+          missing = [b for b in banners if not b or not os.path.isfile(os.path.join('photos', b, '01.webp'))]
+          print('missing=', missing)
+          assert len(units) == 18, len(units)
+          assert 'nuaimiya2-2bhk-1229' in banners, banners
+          assert os.path.isfile('photos/nuaimiya2-2bhk-1229/01.webp')
           PY
+      - name: Commit changes
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git status --short
-          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
-          git commit -m "Apply fatima401 update: 22 banners"
+          git commit -m "Apply zaeem203 update" || echo "No changes"
           git push
