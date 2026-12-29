@@ -1,10 +1,10 @@
-name: Apply photos update
+name: Apply sheikha302 update
 
 on:
   push:
     branches: [main]
     paths:
-      - "photos-update.zip"
+      - "sheikha302.zip"
 
 permissions:
   contents: write
@@ -19,41 +19,41 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Extract update and apply deletions
+      - name: Extract sheikha302 update
         run: |
           set -euo pipefail
-          test -f photos-update.zip
-          unzip -o photos-update.zip
-          if [ -f delete.txt ]; then
-            while IFS= read -r path || [ -n "$path" ]; do
-              path="$(printf '%s' "$path" | tr -d '\r' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
-              [ -z "$path" ] && continue
-              case "$path" in
-                photos/*) ;;
-                *) echo "Refusing to delete outside photos/: $path"; exit 1 ;;
-              esac
-              case "$path" in
-                *..*) echo "Refusing path with ..: $path"; exit 1 ;;
-              esac
-              rm -rf -- "$path"
-              echo "Deleted $path"
-            done < delete.txt
-            rm -f delete.txt
-          fi
-          rm -f photos-update.zip
-          # Sanity checks for this update
-          test ! -e photos/nuaimiya2-2bhk-sannara
-          test ! -e photos/mowaihat2-studio
+          test -f sheikha302.zip
+          unzip -l sheikha302.zip
+          unzip -o sheikha302.zip
+          rm -f sheikha302.zip
+          test -f units.json
+          test -d photos/sheikha302
+          ls -la photos/sheikha302
+          python3 - <<'PY'
+          import json
+          with open('units.json', encoding='utf-8') as f:
+              data = json.load(f)
+          units = data.get('units', data if isinstance(data, list) else [])
+          print('units count:', len(units))
+          for u in units:
+              print(u.get('photos'), u.get('type'), u.get('lmEn'))
+          assert len(units) == 21, len(units)
+          assert any('sheikha302' in str(u.get('photos','')) for u in units), 'sheikha302 missing'
+          mir_studio = [u for u in units if 'mir' in (str(u.get('photos','')) + ' ' + str(u.get('lmEn',''))).lower() and str(u.get('type','')).lower() == 'studio']
+          print('mir studio units:', mir_studio)
+          assert not mir_studio, 'mir studio still present'
+          PY
 
       - name: Commit and push
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A photos photos-update.zip delete.txt 2>/dev/null || git add -A photos
+          git add -A units.json photos sheikha302.zip
+          git status --short
           if git diff --cached --quiet; then
             echo "No changes to commit"
             exit 0
           fi
-          git commit -m "Apply photos update: remove zaeem 2bhk and yasi studio"
+          git commit -m "Add sheikha302 photos and update units.json (21 units, no mir studio)"
           git push
