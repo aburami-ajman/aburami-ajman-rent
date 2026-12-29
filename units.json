@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "units": [
   {
    "areaAr": "النعيمية 3",
@@ -19,7 +19,6 @@
    "date": "2026-12-29",
    "avail": "later"
   },
-  
   {
    "areaAr": "الراشدية 3",
    "areaEn": "Al Rashidiya 3",
@@ -35,8 +34,8 @@
    "type": "1bhk",
    "price": 4000,
    "deposit": 500,
-   "date": "2026-12-29",
-   "avail": "later"
+   "date": null,
+   "avail": "now"
   },
   {
    "areaAr": "الراشدية 3",
@@ -92,7 +91,7 @@
    "date": null,
    "avail": "now"
   },
-    {
+  {
    "areaAr": "العالية",
    "areaEn": "Al Alia",
    "balcony": true,
@@ -110,7 +109,7 @@
    "date": "2026-12-28",
    "avail": "later"
   },
-    {
+  {
    "areaAr": "العالية",
    "areaEn": "Al Alia",
    "balcony": true,
@@ -143,7 +142,7 @@
    "type": "1bhk",
    "price": 3900,
    "deposit": 500,
-   "date": "2026-12-28",
+   "date": "2026-12-29",
    "avail": "later"
   },
   {
@@ -182,7 +181,7 @@
    "date": "2026-12-30",
    "avail": "later"
   },
-{
+  {
    "areaAr": "المويهات 3",
    "areaEn": "Al Mowaihat 3",
    "balcony": true,
@@ -200,7 +199,7 @@
    "date": "2026-12-30",
    "avail": "later"
   },
-    {
+  {
    "areaAr": "العالية",
    "areaEn": "Al Alia",
    "balcony": true,
@@ -244,7 +243,25 @@
    "family": true,
    "illus": false,
    "lmAr": "قرب حديقة السيدات",
-   "lmEn": "near Ladies Park", "n": 13, "permit": "AJRE 2550", "photos": "rashidiya3-1bhk-prestige303", "type": "1bhk", "price": 4000, "deposit": 500, "date": "2026-12-29", "avail": "later" }, { "areaAr": "الراشدية 3", "areaEn": "Al Rashidiya 3", "balcony": true, "bath": 2, "family": true, "illus": false, "lmAr": "مقابل حديقة السيدات", "lmEn": "opposite Ladies Park",
+   "lmEn": "near Ladies Park",
+   "n": 13,
+   "permit": "AJRE 2550",
+   "photos": "rashidiya3-1bhk-prestige303",
+   "type": "1bhk",
+   "price": 4000,
+   "deposit": 500,
+   "date": "2026-12-29",
+   "avail": "later"
+  },
+  {
+   "areaAr": "الراشدية 3",
+   "areaEn": "Al Rashidiya 3",
+   "balcony": true,
+   "bath": 2,
+   "family": true,
+   "illus": false,
+   "lmAr": "مقابل حديقة السيدات",
+   "lmEn": "opposite Ladies Park",
    "n": 9,
    "permit": "AJRE 2550",
    "photos": "mir204",
@@ -253,26 +270,8 @@
    "deposit": 500,
    "date": "2026-12-30",
    "avail": "later"
- },
-  {
-   "areaAr": "الراشدية 3",
-   "areaEn": "Al Rashidiya 3",
-   "balcony": false,
-   "bath": 1,
-   "family": true,
-   "illus": false,
-   "lmAr": "مقابل حديقة السيدات",
-   "lmEn": "opposite Ladies Park",
-   "n": 7,
-   "permit": "AJRE 2550",
-   "photos": "rashidiya3-studio-mir202",
-   "type": "studio",
-   "price": 3200,
-   "deposit": 500,
-   "date": "2026-12-27",
-   "avail": "now"
   },
-    {
+  {
    "areaAr": "العالية",
    "areaEn": "Al Alia",
    "balcony": true,
@@ -289,76 +288,96 @@
    "deposit": 700,
    "date": "2026-12-28",
    "avail": "later"
-      },
-    {
-      "areaAr": "النعيمية 2",
-      "areaEn": "Al Nuaimiya 2",
-      "balcony": true,
-      "bath": 2,
-      "family": true,
-      "illus": false,
-      "lmAr": "قرب المدرسة الباكستانية - قرب شارع الكويت",
-      "lmEn": "near Pakistani School - near Kuwait Street",
-      "n": 11,
-      "permit": "AJRE 2661",
-      "photos": "zubair306",
-      "type": "1bhk",
-      "price": 4200,
-      "deposit": 700,
-      "date": "2026-12-28",
-      "avail": "later"
-    },
-    {
-      "areaAr": "النعيمية 2",
-      "areaEn": "Al Nuaimiya 2",
-      "balcony": true,
-      "bath": 2,
-      "family": true,
-      "illus": false,
-      "lmAr": "قرب المدرسة الباكستانية - قرب شارع الكويت",
-      "lmEn": "near Pakistani School - near Kuwait Street",
-      "n": 13,
-      "permit": "AJRE 2661",
-      "photos": "zubair203",
-      "type": "1bhk",
-      "price": 4200,
-      "deposit": 700,
-      "date": "2026-12-30",
-      "avail": "later"
-    },
-    {
-      "areaAr": "النعيمية 2",
-      "areaEn": "Al Nuaimiya 2",
-      "balcony": false,
-      "bath": 2,
-      "family": true,
-      "illus": false,
-      "lmAr": "مقابل سنتر الحوت - قرب شارع الكويت",
-      "lmEn": "opposite Al Hout Center - near Kuwait Street",
-      "n": 17,
-      "permit": "AJRE 2661",
-      "photos": "arabia302",
-      "type": "2bhk",
-      "price": 4800,
-      "deposit": 700,
-      "date": "2026-12-27",
-      "avail": "later"
-    },
-    {
-      "areaAr": "الكورنيش",
-      "areaEn": "Corniche",
-      "balcony": true,
-      "bath": 2,
-      "family": true,
-      "illus": false,
-      "lmAr": "قرب دوار السفينة والبحر",
-      "lmEn": "near Ship Roundabout and the sea",
-      "n": 13,
-      "permit": "AJRE 2546",
-      "photos": "corniche-1bhk-1225",
-      "type": "1bhk",
-      "price": 4500,
-      "deposit": 700,
-      "date": null,
-      "avail": "now"
-    }  ]}
+  },
+  {
+   "areaAr": "النعيمية 2",
+   "areaEn": "Al Nuaimiya 2",
+   "balcony": true,
+   "bath": 2,
+   "family": true,
+   "illus": false,
+   "lmAr": "قرب المدرسة الباكستانية - قرب شارع الكويت",
+   "lmEn": "near Pakistani School - near Kuwait Street",
+   "n": 11,
+   "permit": "AJRE 2661",
+   "photos": "zubair306",
+   "type": "1bhk",
+   "price": 4200,
+   "deposit": 700,
+   "date": "2026-12-28",
+   "avail": "later"
+  },
+  {
+   "areaAr": "النعيمية 2",
+   "areaEn": "Al Nuaimiya 2",
+   "balcony": true,
+   "bath": 2,
+   "family": true,
+   "illus": false,
+   "lmAr": "قرب المدرسة الباكستانية - قرب شارع الكويت",
+   "lmEn": "near Pakistani School - near Kuwait Street",
+   "n": 13,
+   "permit": "AJRE 2661",
+   "photos": "zubair203",
+   "type": "1bhk",
+   "price": 4200,
+   "deposit": 700,
+   "date": "2026-12-30",
+   "avail": "later"
+  },
+  {
+   "areaAr": "النعيمية 2",
+   "areaEn": "Al Nuaimiya 2",
+   "balcony": false,
+   "bath": 2,
+   "family": true,
+   "illus": false,
+   "lmAr": "مقابل سنتر الحوت - قرب شارع الكويت",
+   "lmEn": "opposite Al Hout Center - near Kuwait Street",
+   "n": 17,
+   "permit": "AJRE 2661",
+   "photos": "arabia302",
+   "type": "2bhk",
+   "price": 4800,
+   "deposit": 700,
+   "date": "2026-12-27",
+   "avail": "later"
+  },
+  {
+   "areaAr": "الكورنيش",
+   "areaEn": "Corniche",
+   "balcony": true,
+   "bath": 2,
+   "family": true,
+   "illus": false,
+   "lmAr": "قرب دوار السفينة والبحر",
+   "lmEn": "near Ship Roundabout and the sea",
+   "n": 13,
+   "permit": "AJRE 2546",
+   "photos": "corniche-1bhk-1225",
+   "type": "1bhk",
+   "price": 4500,
+   "deposit": 700,
+   "date": null,
+   "avail": "now"
+  },
+  {
+   "areaAr": "الكورنيش",
+   "areaEn": "Corniche",
+   "balcony": true,
+   "bath": 2,
+   "family": true,
+   "illus": true,
+   "lmAr": "قرب دوار السفينة - خلف مطعم ثمار البحر",
+   "lmEn": "near Ship Roundabout - behind Thimar Al Bahar Restaurant",
+   "n": 15,
+   "permit": "AJRE 2546",
+   "photos": "sheikha302",
+   "type": "2bhk",
+   "price": 5700,
+   "deposit": 700,
+   "date": null,
+   "avail": "now"
+  }
+ ]
+}
