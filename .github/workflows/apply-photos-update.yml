@@ -1,10 +1,10 @@
-name: Apply sheikha302 update
+name: Apply fatima401 update
 
 on:
   push:
     branches: [main]
     paths:
-      - "sheikha302.zip"
+      - "fatima401.zip"
 
 permissions:
   contents: write
@@ -18,42 +18,31 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Extract sheikha302 update
+      - name: Extract fatima401 update
         run: |
           set -euo pipefail
-          test -f sheikha302.zip
-          unzip -l sheikha302.zip
-          unzip -o sheikha302.zip
-          rm -f sheikha302.zip
+          test -f fatima401.zip
+          unzip -l fatima401.zip
+          unzip -o fatima401.zip
+          rm -f fatima401.zip
           test -f units.json
-          test -d photos/sheikha302
-          ls -la photos/sheikha302
+          test -d photos/fatima401
+          ls -la photos/fatima401
           python3 - <<'PY'
           import json
           with open('units.json', encoding='utf-8') as f:
               data = json.load(f)
           units = data.get('units', data if isinstance(data, list) else [])
-          print('units count:', len(units))
-          for u in units:
-              print(u.get('photos'), u.get('type'), u.get('lmEn'))
-          assert len(units) == 21, len(units)
-          assert any('sheikha302' in str(u.get('photos','')) for u in units), 'sheikha302 missing'
-          mir_studio = [u for u in units if 'mir' in (str(u.get('photos','')) + ' ' + str(u.get('lmEn',''))).lower() and str(u.get('type','')).lower() == 'studio']
-          print('mir studio units:', mir_studio)
-          assert not mir_studio, 'mir studio still present'
+          ids = [u.get('id') for u in units if isinstance(u, dict)]
+          print('units:', len(units), ids)
+          assert len(units) == 22, len(units)
+          assert 'fatima401' in ids, ids
+          print('verified 22 units including fatima401')
           PY
-
-      - name: Commit and push
-        run: |
-          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A units.json photos sheikha302.zip
+          git add -A
           git status --short
-          if git diff --cached --quiet; then
-            echo "No changes to commit"
-            exit 0
-          fi
-          git commit -m "Add sheikha302 photos and update units.json (21 units, no mir studio)"
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Apply fatima401 update: 22 units"
           git push
