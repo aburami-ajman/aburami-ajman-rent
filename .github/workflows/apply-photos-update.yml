@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "fatima401.zip"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -29,20 +30,29 @@ jobs:
           test -d photos/fatima401
           ls -la photos/fatima401
           python3 - <<'PY'
-          import json
+          import json, os
           with open('units.json', encoding='utf-8') as f:
               data = json.load(f)
           units = data.get('units', data if isinstance(data, list) else [])
-          ids = [u.get('id') for u in units if isinstance(u, dict)]
-          print('units:', len(units), ids)
+          banners = []
+          for u in units:
+              photos = u.get('photos') or []
+              if photos:
+                  banners.append(photos[0])
+          print('units:', len(units))
+          print('banners:', len(banners), banners)
           assert len(units) == 22, len(units)
-          assert 'fatima401' in ids, ids
-          print('verified 22 units including fatima401')
+          assert len(banners) == 22, len(banners)
+          assert any('fatima401' in b for b in banners), banners
+          missing = [b for b in banners if not os.path.isfile(b)]
+          print('missing banners:', missing)
+          assert not missing, missing
+          print('verified 22 banners including fatima401')
           PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git status --short
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
-          git commit -m "Apply fatima401 update: 22 units"
+          git commit -m "Apply fatima401 update: 22 banners"
           git push
