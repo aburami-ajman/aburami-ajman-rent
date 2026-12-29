@@ -34,17 +34,13 @@ jobs:
           with open('units.json', encoding='utf-8') as f:
               data = json.load(f)
           units = data.get('units', data if isinstance(data, list) else [])
-          banners = []
-          for u in units:
-              photos = u.get('photos') or []
-              if photos:
-                  banners.append(photos[0])
+          banners = [u.get('photos') for u in units if u.get('photos')]
           print('units:', len(units))
           print('banners:', len(banners), banners)
           assert len(units) == 22, len(units)
           assert len(banners) == 22, len(banners)
-          assert any('fatima401' in b for b in banners), banners
-          missing = [b for b in banners if not os.path.isfile(b)]
+          assert 'fatima401' in banners, banners
+          missing = [b for b in banners if not os.path.isfile(f'photos/{b}/01.webp')]
           print('missing banners:', missing)
           assert not missing, missing
           print('verified 22 banners including fatima401')
