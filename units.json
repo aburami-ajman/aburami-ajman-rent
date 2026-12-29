@@ -128,6 +128,24 @@
       "avail": "later"
     },
     {
+      "areaAr": "النعيمية 2",
+      "areaEn": "Al Nuaimiya 2",
+      "balcony": false,
+      "bath": 2,
+      "family": true,
+      "illus": false,
+      "lmAr": "قرب دوار السنارة",
+      "lmEn": "near Al Sannara Roundabout",
+      "n": 15,
+      "permit": "AJRE 2661",
+      "photos": "nuaimiya2-2bhk-1229",
+      "type": "2bhk",
+      "price": 5000,
+      "deposit": 700,
+      "date": "2026-12-29",
+      "avail": "later"
+    },
+    {
       "areaAr": "المويهات 3",
       "areaEn": "Al Mowaihat 3",
       "balcony": true,
