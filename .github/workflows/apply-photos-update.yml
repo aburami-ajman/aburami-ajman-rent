@@ -25,21 +25,22 @@ jobs:
           test -f photos-update.zip
           unzip -o photos-update.zip
           rm -f photos-update.zip
+          rm -rf photos/nuaimiya1-2bhk-1226
           python3 - <<'PY'
           import json, os, sys
           d=json.load(open('units.json'))
           units=d['units']
           assert d['updated']=='2026-12-30', d['updated']
-          assert len(units)==21, len(units)
+          assert len(units)==20, len(units)
           slugs={u['photos'] for u in units}
-          for gone in ['alia-2bhk-101','nuaimiya2-1bhk-sannara-1228','mohammedj106']:
+          for gone in ['alia-2bhk-101','alia-1bhk-102','alia-1bhk-104','nuaimiya2-1bhk-sannara-1228','mohammedj106','nuaimiya1-2bhk-1226']:
               assert gone not in slugs, gone
           for u in units:
               folder=os.path.join('photos',u['photos'])
               assert os.path.isdir(folder), folder
               count=len([f for f in os.listdir(folder) if f.endswith('.webp')])
               assert count>=u['n'], (folder,count,u['n'])
-          print('verified 21 units')
+          print('verified 20 units')
           PY
 
       - name: Commit and push
@@ -52,5 +53,5 @@ jobs:
             echo "No changes to commit"
             exit 0
           fi
-          git commit -m "Apply update 2026-12-30: 21 units"
+          git commit -m "Apply update 2026-12-30: 20 units, Sireen 201 removed"
           git push
