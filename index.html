@@ -125,6 +125,16 @@ header{padding-inline:clamp(1rem,4vw,2.5rem)}
 .card .sharebtn{margin-top:auto;transform:translateY(8px)}
 @media(max-width:560px){#cards{grid-template-columns:1fr;gap:.85rem}}
 @media(min-width:700px){body{background:#e9efe9}}
+.card.open{grid-column:1/-1}
+.summary{display:block;width:100%;padding:0;border:0;background:#fff;color:inherit;text-align:start;cursor:pointer}
+.summary img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#e8eee8}
+.summary-body{padding:12px 16px 14px;line-height:1.75}
+.summary-title{font-weight:800;font-size:17px}
+.tap-hint{color:#1e3a5f;font-weight:800}
+.details{border-top:1px solid #d7e0d7}
+.details[hidden]{display:none!important}
+@media(min-width:701px){.card.open .gal img{aspect-ratio:16/9}}
+
 
 </style></head><body>
 <!-- Insert immediately after <body> in index.html. v2: hard lock.
@@ -392,6 +402,7 @@ uk:{dir:'ltr',back:'‹ Назад',welcome:'Ласкаво просимо до 
  upd:'Останнє оновлення',ajman:'Аджман',none:'Зараз немає квартир за цим вибором',
  share:'Поділитися',terms:'Щомісячна оренда (30 днів)'}};
 
+const DETAIL_TXT={ar:['اضغط لعرض التفاصيل والصور','اضغط لإخفاء التفاصيل'],en:['Tap to show details and photos','Tap to hide details'],ru:['Нажмите, чтобы показать детали и фото','Нажмите, чтобы скрыть детали'],hi:['विवरण और फ़ोटो देखने के लिए टैप करें','विवरण छिपाने के लिए टैप करें'],ur:['تفصیلات اور تصاویر دیکھنے کے لیے دبائیں','تفصیلات چھپانے کے لیے دبائیں'],fr:['Touchez pour voir les détails et les photos','Touchez pour masquer les détails'],es:['Toca para ver detalles y fotos','Toca para ocultar detalles'],zh:['点击查看详情和照片','点击隐藏详情'],uk:['Натисніть, щоб показати деталі та фото','Натисніть, щоб приховати деталі']};
 const OPENING={
 ar:{first:'أول ساكن',book:'بناية جديدة - أول ساكن',receive:'متاح الآن',k:'غرفة وصالة وبينت هاوس دوبليكس متاح الآن',name:'بناية فاطمة',loc:'عجمان - العالية - بناية جديدة',one:'غرفة وصالة - لم يتبق إلا القليل، سارع إلى الحجز',booked:'تم حجز جميع الغرفتين وصالة',four:'بينت هاوس 3 غرف وصالة دوبليكس - وحدة واحدة',month:'درهم / شهر',date:'✅ متاح الآن'},
 en:{first:'First tenant',book:'New building - First tenant',receive:'Available now',k:'1 Bedroom and 3-bedroom penthouse duplex available now',name:'Fatima Building',loc:'Ajman - Al Alia - Brand-new building',one:'1 Bedroom - only a few left, hurry to book',booked:'All 2-bedroom apartments are booked',four:'3-Bedroom Penthouse Duplex - 1 unit left',month:'AED / month',date:'✅ Available now'},
@@ -531,7 +542,7 @@ function openDeep(deep,initial){
  showList();
  requestAnimationFrame(()=>{const el=document.querySelector(
    '.card[data-unit="'+CSS.escape(u.photos)+'"]');
-  if(el){el.classList.add('target');
+  if(el){const sum=el.querySelector('.summary');if(sum&&!el.classList.contains('open'))sum.click();el.classList.add('target');
    el.scrollIntoView({behavior:'smooth',block:'start'});
    setTimeout(()=>el.classList.remove('target'),3200)}})}
 if(DEEP&&T[DEEP.lang])applyLang(DEEP.lang); // no language-screen flash
@@ -573,20 +584,30 @@ function render(){const t=T[L],box=$('cards');box.innerHTML='';
   let imgs='';for(let i=1;i<=u.n;i++)imgs+='<img loading="lazy" decoding="async" src="photos/'+u.photos+'/'+String(i).padStart(2,'0')+'.webp" alt="">';
   const date=u.date?u.date.split('-').reverse().join('/'):'';
   const fat=isFatima(u),o=OPENING[L]||OPENING.ar;
-  d.innerHTML='<div class="gal">'+imgs+'</div><div class="dots">1 / '+u.n+'</div><div class="body">'
-   +(fat?'<span class="badge gold-book">'+o.book+'</span> '
+  const badge=(fat?'<span class="badge gold-book">'+o.book+'</span> '
       +(u.date&&dayDiff(u.date)>=0?'<span class="date-gold">'+o.receive+'</span> ':'')
      :st==='later'?'<span class="badge">'+t.later+'</span> <span class="date-red">'+t.from+' '+date+'</span> '
      :st==='tomorrow'?'<span class="badge">'+t.tomorrowAvail+'</span> <span class="date-purple">'+t.from+' '+date+'</span> '
             :'<span class="badge">'+(st==='today'?t.todayAvail:t.avail)+'</span> ')
-   +(u.illus?'<span class="illus">'+t.illus+'</span>':'')
-   +'<div><b>'+t.types[u.type]+' - '+t.ajman+' - '+areaDisp(u)+'</b></div>'
+   +(u.illus?'<span class="illus">'+t.illus+'</span>':'');
+  const title=t.types[u.type]+' - '+t.ajman+' - '+areaDisp(u);
+  const price=(u.price-1).toLocaleString('en')+' '+t.month;
+  const hint=(DETAIL_TXT[L]||DETAIL_TXT.ar)[0];
+  d.innerHTML='<button type="button" class="summary" aria-expanded="false">'
+   +'<img loading="lazy" decoding="async" src="photos/'+u.photos+'/01.webp" alt="">'
+   +'<span class="summary-body" style="display:block">'+badge
+   +'<span class="summary-title" style="display:block">'+title+'</span>'
+   +'<span class="price" style="display:block">'+price+'</span>'
+   +'<span class="tap-hint">'+hint+' ▾</span></span></button>'
+   +'<div class="details" hidden><div class="gal">'+imgs+'</div><div class="dots">1 / '+u.n+'</div><div class="body">'
+   +badge
+   +'<div><b>'+title+'</b></div>'
    +'<div>'+(fat?'<strong class="first-tenant-alert">'+o.first+'</strong> - ':'')
    +lmDisp(u)+(u.family?' - '+t.fam:'')+' - '+u.bath+' '+t.bath+(u.balcony?' - '+t.balc:'')+'</div>'
-   +'<div class="price">'+(u.price-1).toLocaleString('en')+' '+t.month+'</div>'
+   +'<div class="price">'+price+'</div>'
    +'<div>'+t.incl+'</div><div>'+t.dep+': '+u.deposit+'</div>'
    +'<div>'+t.terms+'</div><div>'+t.permit+' '+u.permit+' (09/11/2027)</div>'
-   +'<button class="sharebtn">'+t.share+'</button></div>';
+   +'<button class="sharebtn">'+t.share+'</button></div></div>';
   const gal=d.querySelector('.gal'),dots=d.querySelector('.dots');
   let cur=0,downX=null,downT=0;
   const go=idx=>{const wrap=idx<0||idx>=u.n;cur=((idx%u.n)+u.n)%u.n;
@@ -603,8 +624,18 @@ function render(){const t=T[L],box=$('cards');box.innerHTML='';
    if(downX!==null&&Math.abs(e.clientX-downX)>12)return; // was a swipe, not a tap
    if(Date.now()-downT>600)return;
    openViewer(u,cur)});
-  d.querySelector('.body').addEventListener('click',e=>{
-   if(e.target.closest('.sharebtn'))return;openViewer(u,cur)});
+  const summary=d.querySelector('.summary'),details=d.querySelector('.details'),hintEl=d.querySelector('.tap-hint');
+  summary.addEventListener('click',()=>{
+   const opening=!d.classList.contains('open');
+   box.querySelectorAll('.card.open').forEach(other=>{if(other!==d){
+    other.classList.remove('open');
+    other.querySelector('.details').hidden=true;
+    other.querySelector('.summary').setAttribute('aria-expanded','false');
+    other.querySelector('.tap-hint').textContent=(DETAIL_TXT[L]||DETAIL_TXT.ar)[0]+' ▾'}});
+   d.classList.toggle('open',opening);details.hidden=!opening;
+   summary.setAttribute('aria-expanded',String(opening));
+   hintEl.textContent=(DETAIL_TXT[L]||DETAIL_TXT.ar)[opening?1:0]+(opening?' ▴':' ▾');
+   if(opening)requestAnimationFrame(()=>d.scrollIntoView({behavior:'smooth',block:'start'}))});
   d.querySelector('.sharebtn').addEventListener('click',e=>{
    e.stopPropagation();shareUnit(u)});
   box.append(d)})}
