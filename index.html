@@ -403,6 +403,8 @@ uk:{dir:'ltr',back:'‹ Назад',welcome:'Ласкаво просимо до 
  share:'Поділитися',terms:'Щомісячна оренда (30 днів)'}};
 
 const DETAIL_TXT={ar:['اضغط لعرض التفاصيل والصور','اضغط لإخفاء التفاصيل'],en:['Tap to show details and photos','Tap to hide details'],ru:['Нажмите, чтобы показать детали и фото','Нажмите, чтобы скрыть детали'],hi:['विवरण और फ़ोटो देखने के लिए टैप करें','विवरण छिपाने के लिए टैप करें'],ur:['تفصیلات اور تصاویر دیکھنے کے لیے دبائیں','تفصیلات چھپانے کے لیے دبائیں'],fr:['Touchez pour voir les détails et les photos','Touchez pour masquer les détails'],es:['Toca para ver detalles y fotos','Toca para ocultar detalles'],zh:['点击查看详情和照片','点击隐藏详情'],uk:['Натисніть, щоб показати деталі та фото','Натисніть, щоб приховати деталі']};
+
+const SHARE_TXT={ar:['مشاركة الصور والوصف','جاري تجهيز الصور...'],en:['Share photos and description','Preparing photos...'],ru:['Поделиться фото и описанием','Подготовка фото...'],hi:['फ़ोटो और विवरण साझा करें','फ़ोटो तैयार हो रहे हैं...'],ur:['تصاویر اور تفصیل شیئر کریں','تصاویر تیار ہو رہی ہیں...'],fr:['Partager les photos et la description','Préparation des photos...'],es:['Compartir fotos y descripción','Preparando fotos...'],zh:['分享照片和描述','正在准备照片...'],uk:['Поділитися фото й описом','Підготовка фото...']};
 const OPENING={
 ar:{first:'أول ساكن',book:'بناية جديدة - أول ساكن',receive:'متاح الآن',k:'غرفة وصالة وبينت هاوس دوبليكس متاح الآن',name:'بناية فاطمة',loc:'عجمان - العالية - بناية جديدة',one:'غرفة وصالة - لم يتبق إلا القليل، سارع إلى الحجز',booked:'تم حجز جميع الغرفتين وصالة',four:'بينت هاوس 3 غرف وصالة دوبليكس - وحدة واحدة',month:'درهم / شهر',date:'✅ متاح الآن'},
 en:{first:'First tenant',book:'New building - First tenant',receive:'Available now',k:'1 Bedroom and 3-bedroom penthouse duplex available now',name:'Fatima Building',loc:'Ajman - Al Alia - Brand-new building',one:'1 Bedroom - only a few left, hurry to book',booked:'All 2-bedroom apartments are booked',four:'3-Bedroom Penthouse Duplex - 1 unit left',month:'AED / month',date:'✅ Available now'},
@@ -607,7 +609,7 @@ function render(){const t=T[L],box=$('cards');box.innerHTML='';
    +'<div class="price">'+price+'</div>'
    +'<div>'+t.incl+'</div><div>'+t.dep+': '+u.deposit+'</div>'
    +'<div>'+t.terms+'</div><div>'+t.permit+' '+u.permit+' (09/11/2027)</div>'
-   +'<button class="sharebtn">'+t.share+'</button></div></div>';
+   +'<button class="sharebtn">'+(SHARE_TXT[L]||SHARE_TXT.ar)[0]+'</button></div></div>';
   const gal=d.querySelector('.gal'),dots=d.querySelector('.dots');
   let cur=0,downX=null,downT=0;
   const go=idx=>{const wrap=idx<0||idx>=u.n;cur=((idx%u.n)+u.n)%u.n;
@@ -635,31 +637,85 @@ function render(){const t=T[L],box=$('cards');box.innerHTML='';
    d.classList.toggle('open',opening);details.hidden=!opening;
    summary.setAttribute('aria-expanded',String(opening));
    hintEl.textContent=(DETAIL_TXT[L]||DETAIL_TXT.ar)[opening?1:0]+(opening?' ▴':' ▾');
-   if(opening)requestAnimationFrame(()=>d.scrollIntoView({behavior:'smooth',block:'start'}))});
+   if(opening){prefetchShareFiles(u);requestAnimationFrame(()=>d.scrollIntoView({behavior:'smooth',block:'start'}))}});
   d.querySelector('.sharebtn').addEventListener('click',e=>{
-   e.stopPropagation();shareUnit(u)});
+   e.stopPropagation();shareUnit(u,e.currentTarget)});
   box.append(d)})}
 
 // ---- full-screen photo viewer + share (no phone number) ----
 let V=null;
 function photoSrc(u,i){return 'photos/'+u.photos+'/'+String(i+1).padStart(2,'0')+'.webp'}
-function shareUnit(u){const t=T[L];
+// Share the actual photos + description from inside the site, so the
+// client does not need to open any link. Photos are converted to JPEG
+// (WhatsApp-friendly) and prefetched when a card/viewer opens, so the
+// share sheet still counts as a direct tap.
+const shareCache=new Map();
+async function toJpegFile(blob,name){
+ try{const bmp=await createImageBitmap(blob);
+  const c=document.createElement('canvas');c.width=bmp.width;c.height=bmp.height;
+  c.getContext('2d').drawImage(bmp,0,0);if(bmp.close)bmp.close();
+  const jpg=await new Promise(r=>c.toBlob(r,'image/jpeg',0.88));
+  if(jpg)return new File([jpg],name+'.jpg',{type:'image/jpeg'})}catch(e){}
+ return new File([blob],name+'.webp',{type:blob.type||'image/webp'})}
+function prefetchShareFiles(u){
+ if(!shareCache.has(u.photos)){
+  const job=(async()=>{const files=[];
+   for(let i=0;i<u.n;i++){
+    const r=await fetch(photoSrc(u,i));if(!r.ok)throw new Error('photo');
+    files.push(await toJpegFile(await r.blob(),
+     'apartment-'+String(i+1).padStart(2,'0')))}
+   return files})();
+  job.catch(()=>shareCache.delete(u.photos));
+  shareCache.set(u.photos,job)}
+ return shareCache.get(u.photos)}
+function unitText(u,withLink){const t=T[L];
  const date=u.date?u.date.split('-').reverse().join('/'):'';
- const link=unitLink(u);
  const o=OPENING[L]||OPENING.ar,fat=isFatima(u);
- const txt=[t.types[u.type]+' - '+t.ajman+' - '+areaDisp(u),
-  (fat?o.first+' - ':'')+lmDisp(u),
+ const lines=[t.types[u.type]+' - '+t.ajman+' - '+areaDisp(u),
+  (fat?o.first+' - ':'')+lmDisp(u)
+   +(u.family?' - '+t.fam:'')+' - '+u.bath+' '+t.bath
+   +(u.balcony?' - '+t.balc:''),
   (u.price-1).toLocaleString('en')+' '+t.month,t.incl,
-  t.dep+': '+u.deposit,fat?o.book+' - '+o.receive
+  t.dep+': '+u.deposit,t.terms,
+  fat?o.book+' - '+o.receive
    :state(u)==='later'?t.later+' - '+t.from+' '+date
    :state(u)==='tomorrow'?t.tomorrowAvail+' - '+t.from+' '+date
-   :(state(u)==='today'?t.todayAvail:t.avail),link].join('\n');
- if(navigator.share){navigator.share({title:t.types[u.type]+' - '+t.ajman,text:txt,url:link}).catch(()=>{})}
- else{window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')}}
+   :(state(u)==='today'?t.todayAvail:t.avail),
+  t.permit+' '+u.permit+' (09/11/2027)'];
+ if(u.illus)lines.push(t.illus);
+ if(withLink)lines.push(unitLink(u));
+ return lines.join('\n')}
+async function shareUnit(u,btn){const t=T[L];
+ const title=t.types[u.type]+' - '+t.ajman+' - '+areaDisp(u);
+ const txt=unitText(u,false),link=unitLink(u);
+ const label=btn?btn.textContent:'';
+ if(btn){btn.disabled=true;btn.textContent=(SHARE_TXT[L]||SHARE_TXT.ar)[1]}
+ try{
+  if(navigator.share){
+   // Backup: some apps drop the caption when several photos are
+   // shared, so keep the description on the clipboard for pasting.
+   try{await Promise.race([navigator.clipboard.writeText(txt),
+    new Promise(r=>setTimeout(r,300))])}catch(e){}
+   try{
+    const files=await prefetchShareFiles(u);
+    const counts=[...new Set([files.length,10,5,1])]
+     .filter(c=>c>=1&&c<=files.length);
+    for(const c of counts){
+     const subset=files.slice(0,c);
+     if(navigator.canShare&&!navigator.canShare({files:subset}))continue;
+     try{await navigator.share({title:title,text:txt,files:subset});return}
+     catch(e){if(e&&e.name==='AbortError')return}}
+   }catch(e){if(e&&e.name==='AbortError')return}
+   // Fallback only if photo sharing is unsupported: text + link.
+   await navigator.share({title:title,text:unitText(u,true),url:link});
+  }else{
+   window.open('https://wa.me/?text='+encodeURIComponent(unitText(u,true)),'_blank')}
+ }catch(e){/* user cancelled the share sheet */}
+ finally{if(btn){btn.disabled=false;btn.textContent=label}}}
 function vApply(){const img=$('vimg');
  img.style.transform='translate('+V.tx+'px,'+V.ty+'px) scale('+V.scale+')';
  $('vcounter').textContent=(V.idx+1)+' / '+V.u.n;
- $('vshare').textContent=T[L].share}
+ $('vshare').textContent=(SHARE_TXT[L]||SHARE_TXT.ar)[0]}
 function vShow(){V.scale=1;V.tx=0;V.ty=0;$('vimg').src=photoSrc(V.u,V.idx);vApply();
  // preload neighbours for smooth swipe
  [V.idx-1,V.idx+1].forEach(i=>{const im=new Image();
@@ -667,14 +723,14 @@ function vShow(){V.scale=1;V.tx=0;V.ty=0;$('vimg').src=photoSrc(V.u,V.idx);vAppl
 function vGo(d){V.idx=((V.idx+d)%V.u.n+V.u.n)%V.u.n;vShow()}
 function openViewer(u,idx){V={u:u,idx:idx,scale:1,tx:0,ty:0};
  $('viewer').classList.remove('hidden');document.body.style.overflow='hidden';
- history.pushState({s:'viewer'},'');vShow()}
+ history.pushState({s:'viewer'},'');prefetchShareFiles(u);vShow()}
 function closeViewer(fromPop){if(!V)return;V=null;
  $('viewer').classList.add('hidden');document.body.style.overflow='';
  if(!fromPop)history.back()}
 $('vclose').onclick=()=>closeViewer(false);
 $('vprev').onclick=e=>{e.stopPropagation();vGo(-1)};
 $('vnext').onclick=e=>{e.stopPropagation();vGo(1)};
-$('vshare').onclick=()=>{if(V)shareUnit(V.u)};
+$('vshare').onclick=e=>{if(V)shareUnit(V.u,e.currentTarget)};
 document.addEventListener('keydown',e=>{if(!V)return;
  if(e.key==='Escape')closeViewer(false);
  else if(e.key==='ArrowLeft')vGo(document.dir==='rtl'?1:-1);
