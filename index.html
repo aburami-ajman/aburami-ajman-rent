@@ -133,7 +133,19 @@ header{padding-inline:clamp(1rem,4vw,2.5rem)}
 .tap-hint{color:#1e3a5f;font-weight:800}
 .details{border-top:1px solid #d7e0d7}
 .details[hidden]{display:none!important}
+/* Open card: gallery already starts with the cover photo and the body
+   repeats badge/title/price, so hide the summary cover + duplicated
+   text and keep only the slim "tap to hide" bar above the gallery. */
+.card.open .summary img{display:none}
+.card.open .summary-body{padding:8px 16px}
+.card.open .summary-body>*:not(.tap-hint){display:none!important}
 @media(min-width:701px){.card.open .gal img{aspect-ratio:16/9}}
+/* Single-apartment page: only this apartment, rest hidden, with back */
+#detail{width:min(860px,calc(100% - 2rem));margin:0 auto;padding:14px 0 28px}
+#detail .card{height:auto}
+#detail .summary{display:none!important}
+.detail-back{display:inline-block;background:#1e3a5f;border:2px solid #1e3a5f;color:#fff;border-radius:14px;padding:12px 28px;margin-bottom:14px;font-size:19px;font-weight:800;min-height:52px;box-shadow:0 2px 8px rgba(30,58,95,.35)}
+@media(min-width:701px){#detail .gal img{aspect-ratio:16/9}}
 
 
 </style></head><body>
@@ -319,6 +331,7 @@ header{padding-inline:clamp(1rem,4vw,2.5rem)}
  <button id="back" onclick="history.back()"></button></header>
  <div id="choose"></div>
  <div id="list" class="hidden"><div id="note"></div><div id="listlegend"></div><div id="cards"></div></div>
+ <div id="detail" class="hidden"></div>
 </section>
 
 
@@ -328,7 +341,7 @@ header{padding-inline:clamp(1rem,4vw,2.5rem)}
 </div>
 
 <script>
-let L='ar',U=[],selT='all',selA='all',screen='lang',UPD='';
+let L='ar',U=[],selT='all',selA='all',screen='lang',UPD='',currentUnit=null,listScroll=0;
 const T={ar:{dir:'rtl',back:'‹ رجوع',welcome:'أهلًا وسهلًا بك في أبو رامي للعقارات',welcomesub:'يسعدنا خدمتك، اختر نوع الشقة المناسبة لك',what:'عن ماذا تبحث؟',where:'المنطقة',area:'المنطقة',show:'عرض الشقق',all:'الكل',allA:'كل المناطق',
  types:{studio:'استديو', '1bhk':'غرفة وصالة','2bhk':'غرفتين وصالة','3bhk':'3 غرف وصالة'},
  areas:{'Al Nuaimiya':'النعيمية','Al Rawda':'الروضة','Al Rashidiya':'الراشدية','Corniche':'الكورنيش','Al Mowaihat':'المويهات','Al Sinaeya':'الصناعية','Al Alia':'العالية'},
@@ -540,17 +553,15 @@ function openDeep(deep,initial){
  if(initial){history.replaceState({s:'lang'},'',location.pathname);
   history.pushState({s:'type'},'',location.pathname);
   history.pushState({s:'area'},'',location.pathname)}
- history.pushState({s:'list',u:u.photos},'',unitLink(u));
+ history.pushState({s:'list'},'',location.pathname);
  showList();
- requestAnimationFrame(()=>{const el=document.querySelector(
-   '.card[data-unit="'+CSS.escape(u.photos)+'"]');
-  if(el){const sum=el.querySelector('.summary');if(sum&&!el.classList.contains('open'))sum.click();el.classList.add('target');
-   el.scrollIntoView({behavior:'smooth',block:'start'});
-   setTimeout(()=>el.classList.remove('target'),3200)}})}
+ history.pushState({s:'unit',u:u.photos},'',unitLink(u));
+ showUnit(u)}
 if(DEEP&&T[DEEP.lang])applyLang(DEEP.lang); // no language-screen flash
 addEventListener('hashchange',()=>{const d=parseDeep();
  if(d&&U.length)openDeep(d,false)});
-function showType(){screen='type';
+function showType(){screen='type';currentUnit=null;
+ $('detail').classList.add('hidden');$('detail').innerHTML='';
  $('list').classList.add('hidden');$('back').textContent=T[L].back;
  const c=$('choose');c.classList.remove('hidden');c.innerHTML='';
  const w=document.createElement('div');w.className='welcome';w.textContent=T[L].welcome;
@@ -560,7 +571,8 @@ function showType(){screen='type';
  c.append(w,ws,h,t,openingBanner());
  const pick=v=>{selT=v;selA='all';history.pushState({s:'area'},'',location.pathname);showArea()};
  for(const k in T[L].types)t.append(chip(T[L].types[k],k,selT,pick,count(k,'all')))}
-function showArea(){screen='area';
+function showArea(){screen='area';currentUnit=null;
+ $('detail').classList.add('hidden');$('detail').innerHTML='';
  $('list').classList.add('hidden');$('back').textContent=T[L].back;
  const c=$('choose');c.classList.remove('hidden');c.innerHTML='';
  const h=document.createElement('h2');h.textContent=T[L].where;
@@ -568,15 +580,37 @@ function showArea(){screen='area';
  sub.textContent=selT==='all'?T[L].all:T[L].types[selT];
  const a=document.createElement('div');a.className='frow';
  c.append(h,sub,a);
- const pick=v=>{selA=v;history.pushState({s:'list'},'',location.pathname);showList()};
+ const pick=v=>{selA=v;listScroll=0;history.pushState({s:'list'},'',location.pathname);showList()};
  a.append(chip(T[L].allA+(selT==='all'?'':' - '+T[L].types[selT]),'all',selA,pick,count(selT,'all'),true));
  Object.entries(T[L].areas).forEach(([k,v])=>{const b=chip(v,k,selA,pick,count(selT,k),true);
   if(k==='Al Alia')b.classList.add('alia-new');a.append(b)})}
-function showList(){screen='list';$('choose').classList.add('hidden');$('list').classList.remove('hidden');
+function showList(restore){screen='list';currentUnit=null;
+ $('detail').classList.add('hidden');$('detail').innerHTML='';
+ $('choose').classList.add('hidden');$('list').classList.remove('hidden');
  $('back').textContent=T[L].back;
  const sel=[selT==='all'?T[L].all:T[L].types[selT],selA==='all'?T[L].allA:(T[L].areas[selA]||selA)].join(' - ');
  $('note').textContent=sel+' | '+T[L].note;
- $('listlegend').replaceChildren(legend(count(selT,selA),U.some(u=>(selT==='all'||u.type===selT)&&(selA==='all'||areaKey(u)===selA)&&isFatima(u))));render()}
+ $('listlegend').replaceChildren(legend(count(selT,selA),U.some(u=>(selT==='all'||u.type===selT)&&(selA==='all'||areaKey(u)===selA)&&isFatima(u))));render();
+ if(restore&&listScroll)requestAnimationFrame(()=>window.scrollTo(0,listScroll))}
+// Apartment alone on its own page: list and all other apartments
+// hidden, only this card (photos + details + share) with a back button.
+function openUnit(u){listScroll=window.scrollY;
+ history.pushState({s:'unit',u:u.photos},'',unitLink(u));showUnit(u)}
+function showUnit(u){screen='unit';currentUnit=u.photos;
+ $('choose').classList.add('hidden');$('list').classList.add('hidden');
+ $('back').textContent=T[L].back;
+ let el=document.querySelector('#cards .card[data-unit="'+CSS.escape(u.photos)+'"]');
+ if(!el){selT=u.type;selA=areaKey(u);render();
+  el=document.querySelector('#cards .card[data-unit="'+CSS.escape(u.photos)+'"]')}
+ const box=$('detail');box.innerHTML='';box.classList.remove('hidden');
+ const bk=document.createElement('button');bk.type='button';
+ bk.className='detail-back';bk.textContent=T[L].back;
+ bk.onclick=()=>history.back();box.append(bk);
+ if(el){el.classList.add('open');
+  el.querySelector('.details').hidden=false;
+  el.querySelector('.summary').setAttribute('aria-expanded','true');
+  box.append(el)}
+ window.scrollTo(0,0);prefetchShareFiles(u)}
 function render(){const t=T[L],box=$('cards');box.innerHTML='';
  const list=U.filter(u=>(selT==='all'||u.type===selT)&&(selA==='all'||areaKey(u)===selA));
  if(!list.length){box.innerHTML='<p style="text-align:center;padding:30px">'+t.none+'</p>';return}
@@ -626,18 +660,7 @@ function render(){const t=T[L],box=$('cards');box.innerHTML='';
    if(downX!==null&&Math.abs(e.clientX-downX)>12)return; // was a swipe, not a tap
    if(Date.now()-downT>600)return;
    openViewer(u,cur)});
-  const summary=d.querySelector('.summary'),details=d.querySelector('.details'),hintEl=d.querySelector('.tap-hint');
-  summary.addEventListener('click',()=>{
-   const opening=!d.classList.contains('open');
-   box.querySelectorAll('.card.open').forEach(other=>{if(other!==d){
-    other.classList.remove('open');
-    other.querySelector('.details').hidden=true;
-    other.querySelector('.summary').setAttribute('aria-expanded','false');
-    other.querySelector('.tap-hint').textContent=(DETAIL_TXT[L]||DETAIL_TXT.ar)[0]+' ▾'}});
-   d.classList.toggle('open',opening);details.hidden=!opening;
-   summary.setAttribute('aria-expanded',String(opening));
-   hintEl.textContent=(DETAIL_TXT[L]||DETAIL_TXT.ar)[opening?1:0]+(opening?' ▴':' ▾');
-   if(opening){prefetchShareFiles(u);requestAnimationFrame(()=>d.scrollIntoView({behavior:'smooth',block:'start'}))}});
+  d.querySelector('.summary').addEventListener('click',()=>openUnit(u));
   d.querySelector('.sharebtn').addEventListener('click',e=>{
    e.stopPropagation();shareUnit(u,e.currentTarget)});
   box.append(d)})}
@@ -773,7 +796,10 @@ document.addEventListener('keydown',e=>{if(!V)return;
   if(V.scale===1){V.tx=0;V.ty=0}vApply()},{passive:false});
 })();
 onpopstate=e=>{if(V&&!(e.state&&e.state.s==='viewer'))closeViewer(true);const s=e.state&&e.state.s;
- if(s==='list')showList();else if(s==='area')showArea();
+ if(s==='unit'){const u=U.find(x=>x.photos===(e.state&&e.state.u));
+  if(u&&currentUnit!==u.photos)showUnit(u);
+  else if(!u)showList(true)}
+ else if(s==='viewer'){}else if(s==='list')showList(true);else if(s==='area')showArea();
  else if(s==='type')showType();
  else{$('main').classList.add('hidden');
   $('lang').classList.remove('hidden');screen='lang'}};
