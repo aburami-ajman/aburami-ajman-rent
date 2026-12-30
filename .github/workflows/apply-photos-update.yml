@@ -1,11 +1,10 @@
-name: Apply zaeem203 update
+name: Apply photos update
 
 on:
   push:
     branches: [main]
     paths:
-      - "zaeem203-add.zip"
-  workflow_dispatch:
+      - "photos-update.zip"
 
 permissions:
   contents: write
@@ -19,33 +18,39 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Extract zaeem203 update
+
+      - name: Extract update and verify
         run: |
           set -euo pipefail
-          test -f zaeem203-add.zip
-          unzip -l zaeem203-add.zip
-          unzip -o zaeem203-add.zip
-          rm -f zaeem203-add.zip
-          test -f units.json
-          ls photos
+          test -f photos-update.zip
+          unzip -o photos-update.zip
+          rm -f photos-update.zip
           python3 - <<'PY'
-          import json, os
-          with open('units.json', encoding='utf-8') as f:
-              data = json.load(f)
-          units = data.get('units', data if isinstance(data, list) else [])
-          print('units=', len(units))
-          banners = [u.get('photos') for u in units]
-          print('banners=', banners)
-          missing = [b for b in banners if not b or not os.path.isfile(os.path.join('photos', b, '01.webp'))]
-          print('missing=', missing)
-          assert len(units) == 18, len(units)
-          assert 'nuaimiya2-2bhk-1229' in banners, banners
-          assert os.path.isfile('photos/nuaimiya2-2bhk-1229/01.webp')
+          import json, os, sys
+          d=json.load(open('units.json'))
+          units=d['units']
+          assert d['updated']=='2026-12-30', d['updated']
+          assert len(units)==19, len(units)
+          slugs={u['photos'] for u in units}
+          for gone in ['alia-2bhk-101','nuaimiya2-1bhk-sannara-1228','mohammedj106']:
+              assert gone not in slugs, gone
+          for u in units:
+              folder=os.path.join('photos',u['photos'])
+              assert os.path.isdir(folder), folder
+              count=len([f for f in os.listdir(folder) if f.endswith('.webp')])
+              assert count>=u['n'], (folder,count,u['n'])
+          print('verified 19 units')
           PY
-      - name: Commit changes
+
+      - name: Commit and push
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -m "Apply zaeem203 update" || echo "No changes"
+          git add -A photos units.json photos-update.zip
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          git commit -m "Apply update 2026-12-30: 19 units"
           git push
