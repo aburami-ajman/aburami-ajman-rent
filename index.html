@@ -108,6 +108,9 @@ header small{display:block;color:#5b6b7a;font-size:12px}
 .opening-date{margin:14px auto 0;background:linear-gradient(100deg,#8a6414,#f6d365 38%,#fff0b3 52%,#d4af37 68%,#8a6414);color:#1a1200;border:1px solid rgba(255,240,179,.8);border-radius:999px;padding:11px 18px;font-size:16px;font-weight:950;box-shadow:0 8px 20px rgba(0,0,0,.4),0 0 18px rgba(212,175,55,.3)}
 #choose .frow button.alia-new{background:#fffdf3;color:#1c2b3a;border:2px solid #d4af37;box-shadow:0 0 12px rgba(212,175,55,.45);font-weight:900}
 @media(max-width:380px){.opening-photo{height:160px}.opening-row{font-size:14px;padding:2px 6px}.opening-price{font-size:25px}}
+/* Desktop: keep the mobile layout centred instead of stretching full width */
+header,#list{max-width:540px;margin-inline:auto}
+@media(min-width:700px){body{background:#e9efe9}header{border-inline:1px solid #d7e0d7}#list{background:#f6f8f6;min-height:100dvh;box-shadow:0 0 32px rgba(30,58,95,.12)}}
 
 </style></head><body>
 <!-- Insert immediately after <body> in index.html. v2: hard lock.
