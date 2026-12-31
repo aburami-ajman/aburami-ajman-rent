@@ -154,15 +154,15 @@ button:active:not(:disabled){transform:scale(.98)}
 @keyframes page-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @keyframes image-in{from{opacity:.25}to{opacity:1}}
 @keyframes viewer-in{from{opacity:0}to{opacity:1}}
-.card{animation:card-in .45s cubic-bezier(.22,.61,.36,1) both}
+.card{content-visibility:auto;contain-intrinsic-size:auto 520px;animation:card-in .35s cubic-bezier(.22,.61,.36,1) both}
 .gal{scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
 .gal img{animation:image-in .45s ease both}
 #viewer{animation:viewer-in .28s ease both}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.gal img,#viewer{animation:none}button{transition:none}}
 
 #choose,#list,#detail{animation:page-in .35s ease both}
-.summary img{animation:image-in .45s ease both}
-header{backdrop-filter:blur(10px)}
+.summary img{animation:image-in .45s ease both}.nophoto{aspect-ratio:4/3;display:grid;place-items:center;background:linear-gradient(145deg,#16365c,#1d6b4f);color:#fff;font-size:24px;font-weight:900;text-align:center;padding:20px}
+header{background:rgba(255,255,255,.98)}
 </style></head><body>
 <!-- Insert immediately after <body> in index.html. v2: hard lock.
      Bug fixed: v1 only replaced body once every 30s, so back/scroll/
@@ -446,32 +446,33 @@ es:{first:'Primer inquilino',book:'Edificio nuevo - Primer inquilino',receive:'D
 zh:{first:'首位住户',book:'新楼 - 首位住户',receive:'现已开放入住'},
 uk:{first:'Перший мешканець',book:'Новий будинок - перший мешканець',receive:'Доступно зараз'}};
 
+const NO_PHOTO_TXT={ar:'الصور الجديدة قريبًا',en:'New photos coming soon',ru:'Новые фото скоро',hi:'नई फ़ोटो जल्द आ रहे हैं',ur:'نئی تصاویر جلد آ رہی ہیں',fr:'Nouvelles photos bientôt',es:'Fotos nuevas muy pronto',zh:'新照片即将推出',uk:'Нові фото незабаром'};
 const NY_GREET={ar:'كل عام وأنتم بخير',en:'Happy New Year',ru:'С Новым годом',hi:'नव वर्ष की शुभकामनाएँ',ur:'نیا سال مبارک ہو',fr:'Bonne année',es:'Feliz Año Nuevo',zh:'新年快乐',uk:'З Новим роком'};
 const NY_END=new Date('2027-01-08T00:00:00+04:00');
-function nyFireworks(cv){const ctx=cv.getContext('2d');let W,H,parts=[],rockets=[],stars=[],raf,last=0;const DPR=devicePixelRatio||1;
+function nyFireworks(cv){const ctx=cv.getContext('2d');let W,H,parts=[],rockets=[],stars=[],raf,last=0;const DPR=Math.min(devicePixelRatio||1,1);let visible=true,lastFrame=0;
  const cols=[['#f6d365','#fff3b0'],['#ffd700','#ffffff'],['#69f0ae','#eafff1'],['#4fc3f7','#e1f5fe'],['#ff8a80','#ffe0db'],['#ea80fc','#fbe5ff'],['#ffffff','#f6d365']];
  function size(){const r=cv.getBoundingClientRect();W=cv.width=Math.max(300,r.width*DPR);H=cv.height=210*DPR;
-  stars=Array.from({length:70},()=>({x:Math.random()*W,y:Math.random()*H*0.85,r:(0.6+Math.random()*1.4)*DPR,p:Math.random()*7}))}
+  stars=Array.from({length:35},()=>({x:Math.random()*W,y:Math.random()*H*0.85,r:(0.6+Math.random()*1.4)*DPR,p:Math.random()*7}))}
  function boom(x,y){const pair=cols[Math.floor(Math.random()*cols.length)];
-  for(let ring=0;ring<2;ring++){const n=ring?44:76,sp=ring?1.5:3.1;
+  for(let ring=0;ring<2;ring++){const n=ring?18:34,sp=ring?1.5:3.1;
    for(let i=0;i<n;i++){const a=(i/n)*Math.PI*2+Math.random()*0.12,s=(sp+Math.random()*1.1)*DPR;
     parts.push({x,y,px:x,py:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,decay:0.008+Math.random()*0.008,c:Math.random()<0.75?pair[0]:pair[1],r:(1.4+Math.random()*1.6)*DPR})}}}
  function launch(){rockets.push({x:(0.08+Math.random()*0.84)*W,y:H,vy:-(6+Math.random()*2.2)*DPR,target:(0.14+Math.random()*0.42)*H})}
- function frame(ts){if(!cv.isConnected){cancelAnimationFrame(raf);return}
+ function frame(ts){if(!cv.isConnected){cancelAnimationFrame(raf);return}if(!visible||document.hidden){raf=requestAnimationFrame(frame);return}if(ts-lastFrame<33){raf=requestAnimationFrame(frame);return}lastFrame=ts;
   ctx.clearRect(0,0,W,H);ctx.lineCap='round';
   for(const s of stars){ctx.globalAlpha=0.35+0.55*Math.abs(Math.sin(ts/700+s.p));ctx.fillStyle='#fff8d6';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,7);ctx.fill()}
   ctx.globalAlpha=1;
-  if(ts-last>480){launch();last=ts}
+  if(ts-last>900){launch();last=ts}
   rockets=rockets.filter(r=>{r.y+=r.vy;
-   ctx.strokeStyle='rgba(255,224,130,.85)';ctx.lineWidth=2.4*DPR;ctx.shadowColor='#ffd700';ctx.shadowBlur=12*DPR;
+   ctx.strokeStyle='rgba(255,224,130,.85)';ctx.lineWidth=2.4*DPR;ctx.shadowColor='#ffd700';ctx.shadowBlur=0;
    ctx.beginPath();ctx.moveTo(r.x,r.y+16*DPR);ctx.lineTo(r.x,r.y);ctx.stroke();ctx.shadowBlur=0;
    if(r.y<=r.target){boom(r.x,r.y);return false}return true});
   parts=parts.filter(p=>{p.px=p.x;p.py=p.y;p.x+=p.vx;p.y+=p.vy;p.vy+=0.032*DPR;p.vx*=0.986;p.vy*=0.992;p.life-=p.decay;
    if(p.life<=0)return false;
-   ctx.globalAlpha=Math.max(p.life,0);ctx.strokeStyle=p.c;ctx.lineWidth=p.r;ctx.shadowColor=p.c;ctx.shadowBlur=9*DPR;
+   ctx.globalAlpha=Math.max(p.life,0);ctx.strokeStyle=p.c;ctx.lineWidth=p.r;ctx.shadowColor=p.c;ctx.shadowBlur=0;
    ctx.beginPath();ctx.moveTo(p.px-p.vx*2.2,p.py-p.vy*2.2);ctx.lineTo(p.x,p.y);ctx.stroke();return true});
   ctx.globalAlpha=1;ctx.shadowBlur=0;raf=requestAnimationFrame(frame)}
- size();launch();setTimeout(launch,220);setTimeout(launch,460);setTimeout(launch,760);raf=requestAnimationFrame(frame)}
+ size();launch();if('IntersectionObserver' in window)new IntersectionObserver(es=>{visible=es[0].isIntersecting}).observe(cv);raf=requestAnimationFrame(frame)}
 
 function newYearBanner(){if(new Date()>=NY_END)return null;
  const d=document.createElement('div');d.className='nybanner';
@@ -641,21 +642,18 @@ function showUnit(u){screen='unit';currentUnit=u.photos;
  if(!el){selT=u.type;selA=areaKey(u);render();
   el=document.querySelector('#cards .card[data-unit="'+CSS.escape(u.photos)+'"]')}
  const box=$('detail');box.innerHTML='';box.classList.remove('hidden');
- const bk=document.createElement('button');bk.type='button';
- bk.className='detail-back';bk.textContent=T[L].back;
- bk.onclick=()=>history.back();box.append(bk);
  if(el){el.classList.add('open');
   el.querySelector('.details').hidden=false;
   el.querySelector('.summary').setAttribute('aria-expanded','true');
   box.append(el)}
- window.scrollTo(0,0);prefetchShareFiles(u)}
+ if(el)el.querySelectorAll('.gal img[data-src]').forEach(im=>{im.src=im.dataset.src;im.removeAttribute('data-src')});window.scrollTo(0,0);prefetchShareFiles(u)}
 function render(){const t=T[L],box=$('cards');box.innerHTML='';
  const list=U.filter(u=>(selT==='all'||u.type===selT)&&(selA==='all'||areaKey(u)===selA));
  if(!list.length){box.innerHTML='<p style="text-align:center;padding:30px">'+t.none+'</p>';return}
- list.forEach((u,idx)=>{const st=state(u);const d=document.createElement('div');d.style.animationDelay=Math.min(idx*45,360)+'ms';
+ list.forEach((u,idx)=>{const st=state(u);const d=document.createElement('div');d.style.animationDelay=Math.min(idx*30,180)+'ms';
   d.className='card '+(st==='later'?'soon':st==='tomorrow'?'tomorrow':st==='today'?'today':'avail');
   d.dataset.unit=u.photos;
-  let imgs='';for(let i=1;i<=u.n;i++)imgs+='<img loading="lazy" decoding="async" src="photos/'+u.photos+'/'+String(i).padStart(2,'0')+'.webp" alt="">';
+  let imgs='';for(let i=1;i<=u.n;i++)imgs+='<img loading="lazy" decoding="async" fetchpriority="low" data-src="photos/'+u.photos+'/'+String(i).padStart(2,'0')+'.webp" alt="">';const noPhoto='<div class="nophoto">'+(NO_PHOTO_TXT[L]||NO_PHOTO_TXT.ar)+'</div>';
   const date=u.date?u.date.split('-').reverse().join('/'):'';
   const fat=isFatima(u),o=OPENING[L]||OPENING.ar;
   const badge=(fat?'<span class="badge gold-book">'+o.book+'</span> '
@@ -668,12 +666,12 @@ function render(){const t=T[L],box=$('cards');box.innerHTML='';
   const price=(u.price-1).toLocaleString('en')+' '+t.month;
   const hint=(DETAIL_TXT[L]||DETAIL_TXT.ar)[0];
   d.innerHTML='<button type="button" class="summary" aria-expanded="false">'
-   +'<img loading="lazy" decoding="async" src="photos/'+u.photos+'/01.webp" alt="">'
+   +(u.n?'<img loading="'+(idx<2?'eager':'lazy')+'" decoding="async" '+(idx<2?'fetchpriority="high"':'fetchpriority="low"')+' src="photos/'+u.photos+'/01.webp" alt="">':noPhoto)
    +'<span class="summary-body" style="display:block">'+badge
    +'<span class="summary-title" style="display:block">'+title+'</span>'
    +'<span class="price" style="display:block">'+price+'</span>'
    +'<span class="tap-hint">'+hint+' ▾</span></span></button>'
-   +'<div class="details" hidden><div class="gal">'+imgs+'</div><div class="dots">1 / '+u.n+'</div><div class="body">'
+   +'<div class="details" hidden>'+(u.n?'<div class="gal">'+imgs+'</div><div class="dots">1 / '+u.n+'</div>':noPhoto)+'<div class="body">'
    +badge
    +'<div><b>'+title+'</b></div>'
    +'<div>'+(fat?'<strong class="first-tenant-alert">'+o.first+'</strong> - ':'')
@@ -681,8 +679,8 @@ function render(){const t=T[L],box=$('cards');box.innerHTML='';
    +'<div class="price">'+price+'</div>'
    +'<div>'+t.incl+'</div><div>'+t.dep+': '+u.deposit+'</div>'
    +'<div>'+t.terms+'</div><div>'+fifteen(u)+'</div><div>'+t.permit+' '+u.permit+' (09/11/2027)</div>'
-   +'<button class="sharebtn">'+(SHARE_TXT[L]||SHARE_TXT.ar)[0]+'</button></div></div>';
-  const gal=d.querySelector('.gal'),dots=d.querySelector('.dots');
+   +(u.n?'<button class="sharebtn">'+(SHARE_TXT[L]||SHARE_TXT.ar)[0]+'</button>':'')+'</div></div>';
+  const gal=d.querySelector('.gal'),dots=d.querySelector('.dots');if(gal){
   let cur=0,downX=null,downT=0;
   const go=idx=>{const wrap=idx<0||idx>=u.n;cur=((idx%u.n)+u.n)%u.n;
    dots.textContent=(cur+1)+' / '+u.n;
@@ -698,10 +696,12 @@ function render(){const t=T[L],box=$('cards');box.innerHTML='';
    if(downX!==null&&Math.abs(e.clientX-downX)>12)return; // was a swipe, not a tap
    if(Date.now()-downT>600)return;
    openViewer(u,cur)});
+  }
   d.querySelector('.summary').addEventListener('click',()=>openUnit(u));
-  d.querySelector('.sharebtn').addEventListener('click',e=>{
-   e.stopPropagation();shareUnit(u,e.currentTarget)});
-  box.append(d)});scheduleSharePrefetch(list)}
+  d.querySelector('.summary').addEventListener('pointerdown',()=>prefetchShareFiles(u),{passive:true});
+  const sb=d.querySelector('.sharebtn');if(sb){sb.addEventListener('pointerdown',()=>prefetchShareFiles(u),{passive:true});
+   sb.addEventListener('click',e=>{e.stopPropagation();shareUnit(u,e.currentTarget)})}
+  box.append(d)})}
 
 // ---- full-screen photo viewer + share (no phone number) ----
 let V=null;
@@ -747,13 +747,6 @@ function prefetchShareFiles(u){
 function readyShareFiles(u){
  if(!u.n)return[];
  const e=shareCache.get(u.photos);return e&&e.files?e.files:null}
-let sharePrefetchToken=0;
-function scheduleSharePrefetch(units){
- const tok=++sharePrefetchToken;
- setTimeout(async()=>{
-  for(const u of units){if(tok!==sharePrefetchToken)return;
-   try{await prefetchShareFiles(u)}catch(e){}
-   await new Promise(r=>setTimeout(r,60))}},250)}
 function unitText(u,withLink){const t=T[L];
  const date=u.date?u.date.split('-').reverse().join('/'):'';
  const o=OPENING[L]||OPENING.ar,fat=isFatima(u);
@@ -773,7 +766,7 @@ function unitText(u,withLink){const t=T[L];
  return lines.join('\n')}
 const shareLevel=new Map();
 function setShareLoading(btn,label){if(!btn)return;btn.disabled=true;btn.classList.add('share-loading');btn.setAttribute('aria-busy','true');btn.innerHTML='<span class="share-spinner" aria-hidden="true"></span><span>'+label+'</span>'}
-function shareUnit(u,btn){const t=T[L],st=SHARE_TXT[L]||SHARE_TXT.ar;
+function shareUnit(u,btn){if(!u.n)return;const t=T[L],st=SHARE_TXT[L]||SHARE_TXT.ar;
  const title=t.types[u.type]+' - '+t.ajman+' - '+areaDisp(u);
  const txt=unitText(u,false),link=unitLink(u);
  const done=label=>{if(btn){btn.disabled=false;btn.classList.remove('share-loading');btn.removeAttribute('aria-busy');btn.textContent=label}};
