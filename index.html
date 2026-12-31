@@ -691,11 +691,11 @@ function photoSrc(u,i){return 'photos/'+u.photos+'/'+String(i+1).padStart(2,'0')
 const shareCache=new Map();
 async function toJpegFile(blob,name){
  try{const bmp=await createImageBitmap(blob);
-  const sc=Math.min(1,1600/Math.max(bmp.width,bmp.height));
+  const sc=Math.min(1,1280/Math.max(bmp.width,bmp.height));
   const c=document.createElement('canvas');
   c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);
   c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);if(bmp.close)bmp.close();
-  const jpg=await new Promise(r=>c.toBlob(r,'image/jpeg',0.85));
+  const jpg=await new Promise(r=>c.toBlob(r,'image/jpeg',0.78));
   if(jpg)return new File([jpg],name+'.jpg',{type:'image/jpeg'})}catch(e){}
  return new File([blob],name+'.webp',{type:blob.type||'image/webp'})}
 /* Photos must be ready BEFORE the tap: navigator.share only works inside
@@ -708,15 +708,20 @@ function prefetchShareFiles(u){
  let e=shareCache.get(u.photos);if(e)return e.promise;
  e={files:null,promise:null};
  e.promise=(async()=>{const files=[];
-  for(let i=0;i<u.n;i+=4)
-   files.push(...await Promise.all(
+  for(let i=0;i<u.n;i+=4){
+   const settled=await Promise.allSettled(
     Array.from({length:Math.min(4,u.n-i)},async(_,k)=>{
      const r=await fetch(photoSrc(u,i+k));if(!r.ok)throw new Error('photo');
      return toJpegFile(await r.blob(),
-      'apartment-'+String(i+k+1).padStart(2,'0'))})));
+      'apartment-'+String(i+k+1).padStart(2,'0'))}));
+   for(const s of settled)if(s.status==='fulfilled')files.push(s.value)}
+  if(!files.length)throw new Error('photo');
   e.files=files;return files})();
  e.promise.catch(()=>shareCache.delete(u.photos));
- shareCache.set(u.photos,e);return e.promise}
+ shareCache.set(u.photos,e);
+ while(shareCache.size>4){const k=shareCache.keys().next().value;
+  if(k===u.photos)break;shareCache.delete(k)}
+ return e.promise}
 function readyShareFiles(u){
  if(!u.n)return[];
  const e=shareCache.get(u.photos);return e&&e.files?e.files:null}
@@ -744,6 +749,7 @@ function unitText(u,withLink){const t=T[L];
  if(u.illus)lines.push(t.illus);
  if(withLink)lines.push(unitLink(u));
  return lines.join('\n')}
+const shareLevel=new Map();
 function shareUnit(u,btn){const t=T[L],st=SHARE_TXT[L]||SHARE_TXT.ar;
  const title=t.types[u.type]+' - '+t.ajman+' - '+areaDisp(u);
  const txt=unitText(u,false),link=unitLink(u);
@@ -753,29 +759,32 @@ function shareUnit(u,btn){const t=T[L],st=SHARE_TXT[L]||SHARE_TXT.ar;
   return}
  const files=readyShareFiles(u);
  if(files===null){
-  // Not prepared yet: prepare now, then ask for a second tap so the
-  // actual share runs inside that tap gesture.
   if(btn){btn.disabled=true;btn.textContent=st[1]}
   prefetchShareFiles(u).then(()=>done(st[2]),()=>done(st[3]));
   return}
- if(btn)btn.disabled=true;
- // Backup: some apps drop the caption when several photos are shared,
- // so keep the description on the clipboard for pasting. Fire-and-forget:
- // awaiting anything here would expire the tap gesture.
- try{navigator.clipboard.writeText(txt).catch(()=>{})}catch(e){}
+ /* ONE share() call per tap. The old code copied to the clipboard first
+    and, when share() rejected (too many/large files on some phones),
+    retried smaller sets inside the same tap - those retries have no
+    fresh tap gesture, so they all rejected too, and the next tap
+    repeated the same failing first attempt forever. Now a rejection
+    remembers the next smaller attempt for the next tap. */
  const counts=[...new Set([files.length,10,5,1])]
   .filter(c=>c>=1&&c<=files.length);
  const attempts=[];
- for(const c of counts)attempts.push({title:title,text:txt,files:files.slice(0,c)});
+ for(const c of counts)attempts.push({text:txt,files:files.slice(0,c)});
  for(const c of counts)attempts.push({files:files.slice(0,c)});
  attempts.push({title:title,text:unitText(u,true),url:link});
- const tryNext=i=>{
-  if(i>=attempts.length){done(st[3]);return}
-  const a=attempts[i];
-  if(navigator.canShare&&!navigator.canShare(a)){tryNext(i+1);return}
-  navigator.share(a).then(()=>done(st[0]),e=>{
-   if(e&&e.name==='AbortError')done(st[0]);else tryNext(i+1)})};
- tryNext(0)}
+ let i=Math.min(shareLevel.get(u.photos)||0,attempts.length-1);
+ while(i<attempts.length-1&&navigator.canShare&&!navigator.canShare(attempts[i]))i++;
+ shareLevel.set(u.photos,i);
+ if(btn)btn.disabled=true;
+ let p;
+ try{p=navigator.share(attempts[i])}catch(e){p=Promise.reject(e)}
+ /* Clipboard backup AFTER share() is called, never before it. */
+ try{navigator.clipboard.writeText(txt).catch(()=>{})}catch(e){}
+ p.then(()=>done(st[0]),e=>{
+  if(e&&e.name==='AbortError')done(st[0]);
+  else{shareLevel.set(u.photos,Math.min(i+1,attempts.length-1));done(st[3])}})}
 function vApply(){const img=$('vimg');
  img.style.transform='translate('+V.tx+'px,'+V.ty+'px) scale('+V.scale+')';
  $('vcounter').textContent=(V.idx+1)+' / '+V.u.n;
@@ -787,7 +796,7 @@ function vShow(){V.scale=1;V.tx=0;V.ty=0;$('vimg').src=photoSrc(V.u,V.idx);vAppl
 function vGo(d){V.idx=((V.idx+d)%V.u.n+V.u.n)%V.u.n;vShow()}
 function openViewer(u,idx){V={u:u,idx:idx,scale:1,tx:0,ty:0};
  $('viewer').classList.remove('hidden');document.body.style.overflow='hidden';
- history.pushState({s:'viewer'},'');prefetchShareFiles(u);vShow()}
+ history.pushState({s:'viewer'},'');sharePrefetchToken++;prefetchShareFiles(u);vShow()}
 function closeViewer(fromPop){if(!V)return;V=null;
  $('viewer').classList.add('hidden');document.body.style.overflow='';
  if(!fromPop)history.back()}
