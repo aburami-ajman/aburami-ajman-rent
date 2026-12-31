@@ -141,6 +141,28 @@ header{padding-inline:clamp(1rem,4vw,2.5rem)}
 @media(min-width:701px){#detail .gal img{aspect-ratio:16/9}}
 
 
+
+/* Smooth motion + share loading spinner */
+html{scroll-behavior:smooth}
+body{-webkit-tap-highlight-color:transparent}
+button{transition:transform .16s ease,opacity .16s ease,background-color .16s ease,box-shadow .16s ease}
+button:active:not(:disabled){transform:scale(.98)}
+.share-spinner{display:inline-block;width:20px;height:20px;flex:0 0 20px;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:share-spin .75s linear infinite;vertical-align:-4px}
+.share-loading{display:inline-flex!important;align-items:center;justify-content:center;gap:9px;cursor:wait!important}
+@keyframes share-spin{to{transform:rotate(360deg)}}
+@keyframes card-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes page-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes image-in{from{opacity:.25}to{opacity:1}}
+@keyframes viewer-in{from{opacity:0}to{opacity:1}}
+.card{animation:card-in .45s cubic-bezier(.22,.61,.36,1) both}
+.gal{scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+.gal img{animation:image-in .45s ease both}
+#viewer{animation:viewer-in .28s ease both}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.gal img,#viewer{animation:none}button{transition:none}}
+
+#choose,#list,#detail{animation:page-in .35s ease both}
+.summary img{animation:image-in .45s ease both}
+header{backdrop-filter:blur(10px)}
 </style></head><body>
 <!-- Insert immediately after <body> in index.html. v2: hard lock.
      Bug fixed: v1 only replaced body once every 30s, so back/scroll/
@@ -630,7 +652,7 @@ function showUnit(u){screen='unit';currentUnit=u.photos;
 function render(){const t=T[L],box=$('cards');box.innerHTML='';
  const list=U.filter(u=>(selT==='all'||u.type===selT)&&(selA==='all'||areaKey(u)===selA));
  if(!list.length){box.innerHTML='<p style="text-align:center;padding:30px">'+t.none+'</p>';return}
- list.forEach(u=>{const st=state(u);const d=document.createElement('div');
+ list.forEach((u,idx)=>{const st=state(u);const d=document.createElement('div');d.style.animationDelay=Math.min(idx*45,360)+'ms';
   d.className='card '+(st==='later'?'soon':st==='tomorrow'?'tomorrow':st==='today'?'today':'avail');
   d.dataset.unit=u.photos;
   let imgs='';for(let i=1;i<=u.n;i++)imgs+='<img loading="lazy" decoding="async" src="photos/'+u.photos+'/'+String(i).padStart(2,'0')+'.webp" alt="">';
@@ -750,16 +772,17 @@ function unitText(u,withLink){const t=T[L];
  if(withLink)lines.push(unitLink(u));
  return lines.join('\n')}
 const shareLevel=new Map();
+function setShareLoading(btn,label){if(!btn)return;btn.disabled=true;btn.classList.add('share-loading');btn.setAttribute('aria-busy','true');btn.innerHTML='<span class="share-spinner" aria-hidden="true"></span><span>'+label+'</span>'}
 function shareUnit(u,btn){const t=T[L],st=SHARE_TXT[L]||SHARE_TXT.ar;
  const title=t.types[u.type]+' - '+t.ajman+' - '+areaDisp(u);
  const txt=unitText(u,false),link=unitLink(u);
- const done=label=>{if(btn){btn.disabled=false;btn.textContent=label}};
+ const done=label=>{if(btn){btn.disabled=false;btn.classList.remove('share-loading');btn.removeAttribute('aria-busy');btn.textContent=label}};
  if(!navigator.share){
   window.open('https://wa.me/?text='+encodeURIComponent(unitText(u,true)),'_blank');
   return}
  const files=readyShareFiles(u);
  if(files===null){
-  if(btn){btn.disabled=true;btn.textContent=st[1]}
+  setShareLoading(btn,st[1])
   prefetchShareFiles(u).then(()=>done(st[2]),()=>done(st[3]));
   return}
  /* ONE share() call per tap. The old code copied to the clipboard first
@@ -777,7 +800,7 @@ function shareUnit(u,btn){const t=T[L],st=SHARE_TXT[L]||SHARE_TXT.ar;
  let i=Math.min(shareLevel.get(u.photos)||0,attempts.length-1);
  while(i<attempts.length-1&&navigator.canShare&&!navigator.canShare(attempts[i]))i++;
  shareLevel.set(u.photos,i);
- if(btn)btn.disabled=true;
+ setShareLoading(btn,st[1]);
  let p;
  try{p=navigator.share(attempts[i])}catch(e){p=Promise.reject(e)}
  /* Clipboard backup AFTER share() is called, never before it. */
@@ -788,7 +811,7 @@ function shareUnit(u,btn){const t=T[L],st=SHARE_TXT[L]||SHARE_TXT.ar;
 function vApply(){const img=$('vimg');
  img.style.transform='translate('+V.tx+'px,'+V.ty+'px) scale('+V.scale+')';
  $('vcounter').textContent=(V.idx+1)+' / '+V.u.n;
- $('vshare').textContent=(SHARE_TXT[L]||SHARE_TXT.ar)[0]}
+ const vs=$('vshare');if(!vs.classList.contains('share-loading'))vs.textContent=(SHARE_TXT[L]||SHARE_TXT.ar)[0]}
 function vShow(){V.scale=1;V.tx=0;V.ty=0;$('vimg').src=photoSrc(V.u,V.idx);vApply();
  // preload neighbours for smooth swipe
  [V.idx-1,V.idx+1].forEach(i=>{const im=new Image();
