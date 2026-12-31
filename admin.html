@@ -24,6 +24,11 @@ label{display:block;font-size:18px;font-weight:700;color:#f5e6c4;margin-top:8px}
 .lrow .btns{display:flex;gap:8px}
 .lrow .btns button{flex:1;padding:12px 4px;font-size:17px}
 .lrow .cp{background:#222;color:#f5e6c4;border:1px solid #d4af37}
+.lrow .del{background:#8f1d1d;color:#fff;border:1px solid #e05252}
+#linksTools{display:flex;gap:8px;margin:0 0 4px}
+#linksTools button{flex:1;padding:12px 4px;font-size:17px}
+#linksRefresh{background:#222;color:#f5e6c4;border:1px solid #d4af37}
+#clearDead{background:#8f1d1d;color:#fff;border:1px solid #e05252;display:none}
 #paste{direction:ltr;font-size:14px}
 .empty{color:#9a8f6d;text-align:center;line-height:1.9}
 
@@ -55,7 +60,12 @@ label{display:block;font-size:18px;font-weight:700;color:#f5e6c4;margin-top:8px}
 <div id="linksBox">
 <h2>الروابط اللي أنشأتها</h2>
 <p class="note">كل رابط بتنشئو بينحط هون، وتحت كل واحد العدّاد بالدقيقة والثانية.
-القائمة محفوظة بهاد الجهاز والمتصفح بس، يعني روابط أخوك من جهازو ما بتظهر عندك.</p>
+القائمة محفوظة بهاد الجهاز والمتصفح بس، يعني روابط أخوك من جهازو ما بتظهر عندك.
+الحذف بيشيل الرابط من قائمتك هون بس.</p>
+<div id="linksTools">
+<button type="button" id="linksRefresh">تحديث</button>
+<button type="button" id="clearDead">مسح المنتهية كلها</button>
+</div>
 <div id="linksList"></div>
 <label for="paste">عندك رابط جاهز؟ الصقو لتشوف باقيلو</label>
 <input id="paste" type="text" placeholder="https://...?t=..." autocomplete="off">
@@ -106,6 +116,9 @@ function clock(exp){return new Date(exp*1000).toLocaleTimeString('ar-AE',
  {timeZone:'Asia/Dubai',hour:'2-digit',minute:'2-digit'})}
 function renderLinks(){
  const a=loadLinks(),box=$('linksList');if(!box)return;
+ const now=Math.floor(Date.now()/1000);
+ const cdBtn=$('clearDead');
+ if(cdBtn)cdBtn.style.display=a.some(x=>x.exp<=now)?'block':'none';
  if(!a.length){box.innerHTML='<p class="empty">لسا ما في روابط بالقائمة.<br>أنشئ رابط وبيظهر هون مع عدّادو.</p>';return}
  box.innerHTML='';
  a.slice().sort((x,y)=>y.exp-x.exp).forEach(it=>{
@@ -122,16 +135,28 @@ function renderLinks(){
   cp.onclick=async()=>{try{await navigator.clipboard.writeText(it.url);
    $('msg').style.color='#9be29b';$('msg').textContent='اننسخ الرابط'}
    catch(e){$('msg').style.color='#ffb4b4';$('msg').textContent='انسخو يدوي من القائمة'}};
-  btns.append(cp);row.append(cd,meta,url,btns);box.appendChild(row)});
+  const del=document.createElement('button');del.type='button';del.className='del';del.textContent='حذف';
+  del.onclick=()=>{saveLinks(loadLinks().filter(x=>x.url!==it.url));renderLinks();
+   $('msg').style.color='#9be29b';$('msg').textContent='انحذف الرابط من القائمة'};
+  btns.append(cp,del);row.append(cd,meta,url,btns);box.appendChild(row)});
 }
 function addLink(url,exp,mins){
  const a=loadLinks().filter(x=>x.url!==url);
  a.push({url,exp,mins:mins||0,created:Math.floor(Date.now()/1000)});
  saveLinks(a);renderLinks()}
+$('linksRefresh').onclick=()=>{renderLinks();
+ $('msg').style.color='#9be29b';$('msg').textContent='اتحدثت القائمة'};
+$('clearDead').onclick=()=>{
+ const now=Math.floor(Date.now()/1000);
+ const a=loadLinks(),keep=a.filter(x=>x.exp>now);
+ saveLinks(keep);renderLinks();
+ $('msg').style.color='#9be29b';
+ $('msg').textContent='انمسحت الروابط المنتهية ('+(a.length-keep.length)+')'};
 setInterval(()=>{document.querySelectorAll('.lrow .cd').forEach(el=>{
  const exp=Number(el.dataset.exp),dead=exp<=Math.floor(Date.now()/1000);
  el.textContent=dead?'انتهى':fmtCd(exp);
- el.parentElement.classList.toggle('dead',dead)})},1000);
+ el.parentElement.classList.toggle('dead',dead);
+ if(dead){const b=$('clearDead');if(b)b.style.display='block'}})},1000);
 $('pasteBtn').onclick=()=>{
  const v=$('paste').value.trim();if(!v)return;
  let t='';try{t=new URL(v).searchParams.get('t')||''}catch(e){
