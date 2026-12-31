@@ -88,24 +88,13 @@ header small{display:block;color:#5b6b7a;font-size:12px}
 
 
 
-/* Fatima opening card: separate below navigation, photo inside card only */
-.opening{position:relative;isolation:isolate;overflow:hidden;margin:26px auto 4px;max-width:520px;text-align:center;color:#fff;background:#0a0a0a;border:1px solid rgba(212,175,55,.8);border-radius:26px;box-shadow:0 18px 42px rgba(30,58,95,.28),inset 0 0 0 1px rgba(255,230,160,.16)}
-.opening-first{position:absolute;z-index:3;top:14px;left:50%;transform:translateX(-50%);white-space:nowrap;background:rgba(0,0,0,.72);color:#ffe27a;border:2px solid #f6d365;border-radius:999px;padding:8px 22px;font-size:clamp(20px,6vw,28px);font-weight:950;line-height:1.25;animation:firstTenantBlink 1s ease-in-out infinite alternate}
-@keyframes firstTenantBlink{from{opacity:.35;text-shadow:none;box-shadow:0 0 2px rgba(246,211,101,.25)}to{opacity:1;text-shadow:0 0 14px rgba(255,226,122,.95);box-shadow:0 0 24px rgba(246,211,101,.95)}}
-.opening-photo{height:190px;background:url('fatima-building.webp') center 28%/cover no-repeat;position:relative}
-.opening-photo:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(10,10,10,.88) 100%)}
-.opening-body{position:relative;padding:0 18px 20px;margin-top:-26px}
-.opening-kicker{display:inline-block;position:relative;z-index:1;background:linear-gradient(100deg,#8a6414,#f6d365 38%,#fff0b3 52%,#d4af37 68%,#8a6414);color:#1a1200;border-radius:999px;padding:8px 20px;font-size:17px;font-weight:950;line-height:1.3;box-shadow:0 6px 20px rgba(0,0,0,.45),0 0 20px rgba(212,175,55,.4)}
-.opening-name{margin-top:12px;font-size:clamp(34px,10vw,48px);line-height:1.2;font-weight:950;color:#f6d365;text-shadow:0 3px 0 #6d4c00,0 8px 22px rgba(0,0,0,.7)}
-.opening-loc{font-size:18px;font-weight:900;color:#fff;margin:4px 0 14px}
-.opening-prices{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid rgba(246,211,101,.5);border-bottom:1px solid rgba(246,211,101,.5);padding:12px 0 10px;background:transparent}
-.opening-row{background:transparent;border:0;outline:0;border-radius:0;box-shadow:none;padding:2px 10px;font-size:15px;font-weight:800;line-height:1.45;color:#fff}
-.opening-row+.opening-row{border-inline-start:1px solid rgba(246,211,101,.4)}
-.opening-price{display:block;color:#f6d365;font-size:32px;font-weight:950;line-height:1.15;direction:ltr;text-shadow:0 2px 0 #6d4c00,0 6px 16px rgba(0,0,0,.65)}
-.opening-price-dual{font-size:clamp(20px,5.6vw,27px);white-space:nowrap}
-.opening-month{color:#ffe9a8;font-size:14px;font-weight:800}
-.opening-booked{margin-top:12px;font-size:16px;font-weight:950;line-height:1.45;color:#ffe9a8}
-.opening-date{margin:14px auto 0;background:linear-gradient(100deg,#8a6414,#f6d365 38%,#fff0b3 52%,#d4af37 68%,#8a6414);color:#1a1200;border:1px solid rgba(255,240,179,.8);border-radius:999px;padding:11px 18px;font-size:16px;font-weight:950;box-shadow:0 8px 20px rgba(0,0,0,.4),0 0 18px rgba(212,175,55,.3)}
+
+/* Happy New Year 2027 banner: one week only, auto-hides 08/01/2027 Dubai */
+.nybanner{position:relative;overflow:hidden;margin:22px auto 6px;max-width:860px;text-align:center;color:#fff;background:radial-gradient(circle at 12% 18%,rgba(246,211,101,.95) 0 3px,transparent 4px),radial-gradient(circle at 88% 14%,rgba(155,231,181,.95) 0 3px,transparent 4px),radial-gradient(circle at 78% 82%,rgba(246,211,101,.9) 0 3px,transparent 4px),radial-gradient(circle at 18% 86%,rgba(155,231,181,.9) 0 3px,transparent 4px),linear-gradient(135deg,#0d2c4f,#16365c 55%,#1d6b4f);border:1px solid rgba(246,211,101,.75);border-radius:26px;box-shadow:0 18px 42px rgba(22,54,92,.28);padding:26px 18px 24px}
+.nybanner .ny-year{font-size:clamp(52px,12vw,84px);font-weight:950;line-height:1.05;color:#f6d365;letter-spacing:2px;text-shadow:0 3px 0 rgba(109,76,0,.55),0 10px 26px rgba(0,0,0,.45);direction:ltr}
+.nybanner .ny-greet{margin-top:8px;font-size:clamp(28px,7vw,44px);font-weight:950;line-height:1.35}
+.nybanner .ny-en{margin-top:4px;font-size:clamp(18px,4.5vw,26px);font-weight:900;color:#d9f2e2;direction:ltr}
+
 #choose .frow button.alia-new{background:#fffdf3;color:#1c2b3a;border:2px solid #d4af37;box-shadow:0 0 12px rgba(212,175,55,.45);font-weight:900}
 @media(max-width:380px){.opening-photo{height:160px}.opening-row{font-size:14px;padding:2px 6px}.opening-price{font-size:25px}}
 /* Width matched to Golden Ghazal: content min(1180px,100% - 2rem),
@@ -115,8 +104,6 @@ header{padding-inline:clamp(1rem,4vw,2.5rem)}
 #choose,#list{width:min(1180px,calc(100% - 2rem));max-width:none;margin-inline:auto}
 #choose{padding-inline:0}
 #choose .frow{max-width:860px;margin-inline:auto}
-.opening{max-width:860px}
-.opening-photo{height:clamp(190px,32vw,340px)}
 #cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem;align-items:stretch}
 #cards>p{grid-column:1/-1}
 .card{margin:0;height:100%;display:flex;flex-direction:column}
@@ -420,33 +407,25 @@ const DETAIL_TXT={ar:['اضغط لعرض التفاصيل والصور','اضغ�
 
 const SHARE_TXT={ar:['مشاركة الصور والوصف','جاري تجهيز الصور...','جاهز - اضغط للإرسال','ما فتحت المشاركة، اضغط مرة تانية'],en:['Share photos and description','Preparing photos...','Ready - tap to send','Share did not open, tap again'],ru:['Поделиться фото и описанием','Подготовка фото...','Готово - нажмите отправить','Не открылось, нажмите ещё раз'],hi:['फ़ोटो और विवरण साझा करें','फ़ोटो तैयार हो रहे हैं...','तैयार - भेजने के लिए दबाएँ','शेयर नहीं खुला, फिर दबाएँ'],ur:['تصاویر اور تفصیل شیئر کریں','تصاویر تیار ہو رہی ہیں...','تیار - بھیجنے کے لیے دبائیں','شیئر نہیں کھلا، دوبارہ دبائیں'],fr:['Partager les photos et la description','Préparation des photos...','Prêt - touchez pour envoyer','Le partage ne s\'est pas ouvert, réessayez'],es:['Compartir fotos y descripción','Preparando fotos...','Listo - toca para enviar','No se abrió, toca otra vez'],zh:['分享照片和描述','正在准备照片...','已准备 - 点击发送','分享未打开，请再点一次'],uk:['Поділитися фото й описом','Підготовка фото...','Готово - натисніть надіслати','Не відкрилося, натисніть ще раз']};
 const OPENING={
-ar:{two:'بينت هاوس 3 غرف وصالتين دوبلكس - متاح الآن',first:'أول ساكن',book:'بناية جديدة - أول ساكن',receive:'متاح الآن',k:'غرفة وصالة وبينت هاوس دوبليكس متاح الآن',name:'بناية فاطمة',loc:'عجمان - العالية - بناية جديدة',one:'غرفة وصالة - لم يتبق إلا القليل، سارع إلى الحجز',booked:'',four:'بينت هاوس 3 غرف وصالة دوبليكس - وحدة واحدة',month:'درهم / شهر',date:'✅ متاح الآن'},
-en:{two:'3-Bedroom, 2-Living-Room Penthouse Duplex - available now',first:'First tenant',book:'New building - First tenant',receive:'Available now',k:'1 Bedroom and 3-bedroom penthouse duplex available now',name:'Fatima Building',loc:'Ajman - Al Alia - Brand-new building',one:'1 Bedroom - only a few left, hurry to book',booked:'',four:'3-Bedroom Penthouse Duplex - 1 unit left',month:'AED / month',date:'✅ Available now'},
-ru:{two:'Пентхаус-дуплекс, 3 спальни и 2 гостиные - доступно сейчас',first:'Первый жилец',book:'Новое здание - первый жилец',receive:'Доступно сейчас',k:'1 спальня и пентхаус-дуплексы доступны сейчас',name:'Здание Фатима',loc:'Аджман - Аль-Алия - Новое здание',one:'1 спальня - осталось мало, спешите бронировать',booked:'',four:'Пентхаус-дуплекс, 3 спальни - осталась 1',month:'дирхам / месяц',date:'✅ Доступно сейчас'},
-hi:{two:'3 बेडरूम, 2 लिविंग रूम पेंटहाउस डुप्लेक्स - अभी उपलब्ध',first:'पहला किरायेदार',book:'नई इमारत - पहला किरायेदार',receive:'अभी उपलब्ध है',k:'1 बेडरूम और पेंटहाउस डुप्लेक्स अभी उपलब्ध हैं',name:'फातिमा बिल्डिंग',loc:'अजमान - अल आलिया - नई इमारत',one:'1 बेडरूम - केवल कुछ ही बचे हैं, जल्दी बुक करें',booked:'',four:'3 बेडरूम पेंटहाउस डुप्लेक्स - 1 बचा है',month:'दिरहम / महीना',date:'✅ अभी उपलब्ध है'},
-ur:{two:'3 بیڈروم، 2 لیونگ روم پینٹ ہاؤس ڈوپلیکس - ابھی دستیاب',first:'پہلا کرایہ دار',book:'نئی عمارت - پہلا کرایہ دار',receive:'ابھی دستیاب ہے',k:'1 بیڈروم اور پینٹ ہاؤس ڈوپلیکس ابھی دستیاب ہیں',name:'فاطمہ بلڈنگ',loc:'عجمان - العالیہ - نئی عمارت',one:'1 بیڈروم - صرف چند باقی، جلدی بک کریں',booked:'',four:'3 بیڈروم پینٹ ہاؤس ڈوپلیکس - 1 باقی',month:'درہم / مہینہ',date:'✅ ابھی دستیاب ہے'},
-fr:{two:'Penthouse duplex 3 chambres, 2 salons - disponible maintenant',first:'Premier occupant',book:'Immeuble neuf - Premier occupant',receive:'Disponible maintenant',k:'1 chambre et penthouses duplex disponibles maintenant',name:'Immeuble Fatima',loc:'Ajman - Al Alia - Immeuble neuf',one:'1 chambre - il n’en reste que quelques-unes, réservez vite',booked:'',four:'Penthouse duplex 3 chambres - 1 restant',month:'AED / mois',date:'✅ Disponible maintenant'},
-es:{two:'Ático dúplex de 3 dormitorios y 2 salones - disponible ahora',first:'Primer inquilino',book:'Edificio nuevo - Primer inquilino',receive:'Disponible ahora',k:'1 dormitorio y áticos dúplex disponibles ahora',name:'Edificio Fatima',loc:'Ajman - Al Alia - Edificio nuevo',one:'1 dormitorio - quedan pocos, reserva pronto',booked:'',four:'Ático dúplex de 3 dormitorios - queda 1',month:'AED / mes',date:'✅ Disponible ahora'},
-zh:{two:'三卧室双客厅复式顶层公寓 - 现在可入住',first:'首位住户',book:'新楼 - 首位住户',receive:'现已开放入住',k:'一居室和复式顶层公寓现已开放',name:'Fatima 大楼',loc:'阿治曼 - Al Alia - 全新大楼',one:'一居室 - 仅剩少量，请尽快预订',booked:'',four:'三居室复式顶层公寓 - 仅剩1套',month:'迪拉姆 / 月',date:'✅ 现已开放入住'},
-uk:{two:'Пентхаус-дуплекс, 3 спальні і 2 вітальні - доступно зараз',first:'Перший мешканець',book:'Новий будинок - перший мешканець',receive:'Доступно зараз',k:'1 спальня і пентхаус-дуплекси доступні зараз',name:'Будинок Фатіма',loc:'Аджман - Аль-Алія - Новий будинок',one:'1 спальня - залишилося мало, поспішайте бронювати',booked:'',four:'Пентхаус-дуплекс, 3 спальні - залишився 1',month:'дирхам / місяць',date:'✅ Доступно зараз'}};
-function openingBanner(){const o=OPENING[L]||OPENING.ar;
- const d=document.createElement('div');d.className='opening';
- const ph=document.createElement('div');ph.className='opening-photo';ph.setAttribute('aria-hidden','true');
- const bd=document.createElement('div');bd.className='opening-body';
- const first=document.createElement('div');first.className='opening-first';first.textContent=o.first||'';
- const k=document.createElement('div');k.className='opening-kicker';k.textContent=o.k;
- const name=document.createElement('div');name.className='opening-name';name.textContent=o.name;
- const loc=document.createElement('div');loc.className='opening-loc';loc.textContent=o.loc;
- const prices=document.createElement('div');prices.className='opening-prices';
- const row=(label,price,dual)=>{const r=document.createElement('div');r.className='opening-row';
-  const a=document.createElement('div');a.textContent=label;
-  const b=document.createElement('span');b.className='opening-price'+(dual?' opening-price-dual':'');b.textContent=price;
-  const m=document.createElement('div');m.className='opening-month';m.textContent=o.month;
-  r.append(a,b,m);return r};
- prices.append(row(o.one,'4,199'),row(o.two,'7,499'));
- const booked=document.createElement('div');booked.className='opening-booked';booked.textContent=o.booked||'';
- const date=document.createElement('div');date.className='opening-date';date.textContent=o.date;
- bd.append(k,name,loc,prices,booked,date);d.append(first,ph,bd);return d}
+ar:{first:'أول ساكن',book:'بناية جديدة - أول ساكن',receive:'متاح الآن'},
+en:{first:'First tenant',book:'New building - First tenant',receive:'Available now'},
+ru:{first:'Первый жилец',book:'Новое здание - первый жилец',receive:'Доступно сейчас'},
+hi:{first:'पहला किरायेदार',book:'नई इमारत - पहला किरायेदार',receive:'अभी उपलब्ध है'},
+ur:{first:'پہلا کرایہ دار',book:'نئی عمارت - پہلا کرایہ دار',receive:'ابھی دستیاب ہے'},
+fr:{first:'Premier occupant',book:'Immeuble neuf - Premier occupant',receive:'Disponible maintenant'},
+es:{first:'Primer inquilino',book:'Edificio nuevo - Primer inquilino',receive:'Disponible ahora'},
+zh:{first:'首位住户',book:'新楼 - 首位住户',receive:'现已开放入住'},
+uk:{first:'Перший мешканець',book:'Новий будинок - перший мешканець',receive:'Доступно зараз'}};
+
+const NY_GREET={ar:'كل عام وأنتم بخير',en:'Happy New Year',ru:'С Новым годом',hi:'नव वर्ष की शुभकामनाएँ',ur:'نیا سال مبارک ہو',fr:'Bonne année',es:'Feliz Año Nuevo',zh:'新年快乐',uk:'З Новим роком'};
+const NY_END=new Date('2027-01-08T00:00:00+04:00');
+function newYearBanner(){if(new Date()>=NY_END)return null;
+ const d=document.createElement('div');d.className='nybanner';
+ const y=document.createElement('div');y.className='ny-year';y.textContent='2027';
+ const g=document.createElement('div');g.className='ny-greet';g.textContent=NY_GREET[L]||NY_GREET.ar;
+ d.append(y,g);
+ if(L!=='en'){const e=document.createElement('div');e.className='ny-en';e.textContent='Happy New Year 2027';d.append(e)}
+ return d}
 
 const LM={
 'behind Al Saj Hotel - opposite Al Ain Markets and Nesto':{ru:'за отелем Al Saj - напротив Al Ain Markets и Nesto',hi:'Al Saj होटल के पीछे - Al Ain Markets और Nesto के सामने',ur:'الساج ہوٹل کے پیچھے - العین مارکیٹس اور نیسٹو کے سامنے',fr:'derrière l’hôtel Al Saj - en face de Al Ain Markets et Nesto',es:'detrás del hotel Al Saj - frente a Al Ain Markets y Nesto',zh:'在 Al Saj 酒店后面 - Al Ain Markets 和 Nesto 对面',uk:'за готелем Al Saj - навпроти Al Ain Markets і Nesto'},
@@ -569,7 +548,7 @@ function showType(){screen='type';currentUnit=null;
  const ws=document.createElement('p');ws.className='welcomesub';ws.textContent=T[L].welcomesub;
  const h=document.createElement('h2');h.textContent=T[L].what;
  const t=document.createElement('div');t.className='frow';
- c.append(w,ws,h,t,openingBanner());
+ c.append(w,ws,h,t);const nyb=newYearBanner();if(nyb)c.append(nyb);
  const pick=v=>{selT=v;selA='all';history.pushState({s:'area'},'',location.pathname);showArea()};
  for(const k in T[L].types)t.append(chip(T[L].types[k],k,selT,pick,count(k,'all')))}
 function showArea(){screen='area';currentUnit=null;
