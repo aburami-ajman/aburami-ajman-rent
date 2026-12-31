@@ -418,7 +418,7 @@ uk:{dir:'ltr',back:'‹ Назад',welcome:'Ласкаво просимо до 
 function fifteen(u){return (T[L].d15||'').replace('{p}',(Math.floor((u.price/2+200)/100)*100).toLocaleString('en'))}
 const DETAIL_TXT={ar:['اضغط لعرض التفاصيل والصور','اضغط لإخفاء التفاصيل'],en:['Tap to show details and photos','Tap to hide details'],ru:['Нажмите, чтобы показать детали и фото','Нажмите, чтобы скрыть детали'],hi:['विवरण और फ़ोटो देखने के लिए टैप करें','विवरण छिपाने के लिए टैप करें'],ur:['تفصیلات اور تصاویر دیکھنے کے لیے دبائیں','تفصیلات چھپانے کے لیے دبائیں'],fr:['Touchez pour voir les détails et les photos','Touchez pour masquer les détails'],es:['Toca para ver detalles y fotos','Toca para ocultar detalles'],zh:['点击查看详情和照片','点击隐藏详情'],uk:['Натисніть, щоб показати деталі та фото','Натисніть, щоб приховати деталі']};
 
-const SHARE_TXT={ar:['مشاركة الصور والوصف','جاري تجهيز الصور...'],en:['Share photos and description','Preparing photos...'],ru:['Поделиться фото и описанием','Подготовка фото...'],hi:['फ़ोटो और विवरण साझा करें','फ़ोटो तैयार हो रहे हैं...'],ur:['تصاویر اور تفصیل شیئر کریں','تصاویر تیار ہو رہی ہیں...'],fr:['Partager les photos et la description','Préparation des photos...'],es:['Compartir fotos y descripción','Preparando fotos...'],zh:['分享照片和描述','正在准备照片...'],uk:['Поділитися фото й описом','Підготовка фото...']};
+const SHARE_TXT={ar:['مشاركة الصور والوصف','جاري تجهيز الصور...','جاهز - اضغط للإرسال','ما فتحت المشاركة، اضغط مرة تانية'],en:['Share photos and description','Preparing photos...','Ready - tap to send','Share did not open, tap again'],ru:['Поделиться фото и описанием','Подготовка фото...','Готово - нажмите отправить','Не открылось, нажмите ещё раз'],hi:['फ़ोटो और विवरण साझा करें','फ़ोटो तैयार हो रहे हैं...','तैयार - भेजने के लिए दबाएँ','शेयर नहीं खुला, फिर दबाएँ'],ur:['تصاویر اور تفصیل شیئر کریں','تصاویر تیار ہو رہی ہیں...','تیار - بھیجنے کے لیے دبائیں','شیئر نہیں کھلا، دوبارہ دبائیں'],fr:['Partager les photos et la description','Préparation des photos...','Prêt - touchez pour envoyer','Le partage ne s\'est pas ouvert, réessayez'],es:['Compartir fotos y descripción','Preparando fotos...','Listo - toca para enviar','No se abrió, toca otra vez'],zh:['分享照片和描述','正在准备照片...','已准备 - 点击发送','分享未打开，请再点一次'],uk:['Поділитися фото й описом','Підготовка фото...','Готово - натисніть надіслати','Не відкрилося, натисніть ще раз']};
 const OPENING={
 ar:{two:'بينت هاوس 3 غرف وصالتين دوبلكس - متاح الآن',first:'أول ساكن',book:'بناية جديدة - أول ساكن',receive:'متاح الآن',k:'غرفة وصالة وبينت هاوس دوبليكس متاح الآن',name:'بناية فاطمة',loc:'عجمان - العالية - بناية جديدة',one:'غرفة وصالة - لم يتبق إلا القليل، سارع إلى الحجز',booked:'',four:'بينت هاوس 3 غرف وصالة دوبليكس - وحدة واحدة',month:'درهم / شهر',date:'✅ متاح الآن'},
 en:{two:'3-Bedroom, 2-Living-Room Penthouse Duplex - available now',first:'First tenant',book:'New building - First tenant',receive:'Available now',k:'1 Bedroom and 3-bedroom penthouse duplex available now',name:'Fatima Building',loc:'Ajman - Al Alia - Brand-new building',one:'1 Bedroom - only a few left, hurry to book',booked:'',four:'3-Bedroom Penthouse Duplex - 1 unit left',month:'AED / month',date:'✅ Available now'},
@@ -664,7 +664,7 @@ function render(){const t=T[L],box=$('cards');box.innerHTML='';
   d.querySelector('.summary').addEventListener('click',()=>openUnit(u));
   d.querySelector('.sharebtn').addEventListener('click',e=>{
    e.stopPropagation();shareUnit(u,e.currentTarget)});
-  box.append(d)})}
+  box.append(d)});scheduleSharePrefetch(list)}
 
 // ---- full-screen photo viewer + share (no phone number) ----
 let V=null;
@@ -676,22 +676,42 @@ function photoSrc(u,i){return 'photos/'+u.photos+'/'+String(i+1).padStart(2,'0')
 const shareCache=new Map();
 async function toJpegFile(blob,name){
  try{const bmp=await createImageBitmap(blob);
-  const c=document.createElement('canvas');c.width=bmp.width;c.height=bmp.height;
-  c.getContext('2d').drawImage(bmp,0,0);if(bmp.close)bmp.close();
-  const jpg=await new Promise(r=>c.toBlob(r,'image/jpeg',0.88));
+  const sc=Math.min(1,1600/Math.max(bmp.width,bmp.height));
+  const c=document.createElement('canvas');
+  c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);
+  c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);if(bmp.close)bmp.close();
+  const jpg=await new Promise(r=>c.toBlob(r,'image/jpeg',0.85));
   if(jpg)return new File([jpg],name+'.jpg',{type:'image/jpeg'})}catch(e){}
  return new File([blob],name+'.webp',{type:blob.type||'image/webp'})}
+/* Photos must be ready BEFORE the tap: navigator.share only works inside
+   the tap gesture, and fetching/converting after the tap (the old code did
+   it sequentially, full-size) lets that gesture expire, so share() fails
+   silently and the button looks unavailable. Same approach as the
+   Available Rent site: prefetch in the background, share synchronously. */
 function prefetchShareFiles(u){
- if(!shareCache.has(u.photos)){
-  const job=(async()=>{const files=[];
-   for(let i=0;i<u.n;i++){
-    const r=await fetch(photoSrc(u,i));if(!r.ok)throw new Error('photo');
-    files.push(await toJpegFile(await r.blob(),
-     'apartment-'+String(i+1).padStart(2,'0')))}
-   return files})();
-  job.catch(()=>shareCache.delete(u.photos));
-  shareCache.set(u.photos,job)}
- return shareCache.get(u.photos)}
+ if(!u.n)return Promise.resolve([]);
+ let e=shareCache.get(u.photos);if(e)return e.promise;
+ e={files:null,promise:null};
+ e.promise=(async()=>{const files=[];
+  for(let i=0;i<u.n;i+=4)
+   files.push(...await Promise.all(
+    Array.from({length:Math.min(4,u.n-i)},async(_,k)=>{
+     const r=await fetch(photoSrc(u,i+k));if(!r.ok)throw new Error('photo');
+     return toJpegFile(await r.blob(),
+      'apartment-'+String(i+k+1).padStart(2,'0'))})));
+  e.files=files;return files})();
+ e.promise.catch(()=>shareCache.delete(u.photos));
+ shareCache.set(u.photos,e);return e.promise}
+function readyShareFiles(u){
+ if(!u.n)return[];
+ const e=shareCache.get(u.photos);return e&&e.files?e.files:null}
+let sharePrefetchToken=0;
+function scheduleSharePrefetch(units){
+ const tok=++sharePrefetchToken;
+ setTimeout(async()=>{
+  for(const u of units){if(tok!==sharePrefetchToken)return;
+   try{await prefetchShareFiles(u)}catch(e){}
+   await new Promise(r=>setTimeout(r,60))}},250)}
 function unitText(u,withLink){const t=T[L];
  const date=u.date?u.date.split('-').reverse().join('/'):'';
  const o=OPENING[L]||OPENING.ar,fat=isFatima(u);
@@ -709,33 +729,38 @@ function unitText(u,withLink){const t=T[L];
  if(u.illus)lines.push(t.illus);
  if(withLink)lines.push(unitLink(u));
  return lines.join('\n')}
-async function shareUnit(u,btn){const t=T[L];
+function shareUnit(u,btn){const t=T[L],st=SHARE_TXT[L]||SHARE_TXT.ar;
  const title=t.types[u.type]+' - '+t.ajman+' - '+areaDisp(u);
  const txt=unitText(u,false),link=unitLink(u);
- const label=btn?btn.textContent:'';
- if(btn){btn.disabled=true;btn.textContent=(SHARE_TXT[L]||SHARE_TXT.ar)[1]}
- try{
-  if(navigator.share){
-   // Backup: some apps drop the caption when several photos are
-   // shared, so keep the description on the clipboard for pasting.
-   try{await Promise.race([navigator.clipboard.writeText(txt),
-    new Promise(r=>setTimeout(r,300))])}catch(e){}
-   try{
-    const files=await prefetchShareFiles(u);
-    const counts=[...new Set([files.length,10,5,1])]
-     .filter(c=>c>=1&&c<=files.length);
-    for(const c of counts){
-     const subset=files.slice(0,c);
-     if(navigator.canShare&&!navigator.canShare({files:subset}))continue;
-     try{await navigator.share({title:title,text:txt,files:subset});return}
-     catch(e){if(e&&e.name==='AbortError')return}}
-   }catch(e){if(e&&e.name==='AbortError')return}
-   // Fallback only if photo sharing is unsupported: text + link.
-   await navigator.share({title:title,text:unitText(u,true),url:link});
-  }else{
-   window.open('https://wa.me/?text='+encodeURIComponent(unitText(u,true)),'_blank')}
- }catch(e){/* user cancelled the share sheet */}
- finally{if(btn){btn.disabled=false;btn.textContent=label}}}
+ const done=label=>{if(btn){btn.disabled=false;btn.textContent=label}};
+ if(!navigator.share){
+  window.open('https://wa.me/?text='+encodeURIComponent(unitText(u,true)),'_blank');
+  return}
+ const files=readyShareFiles(u);
+ if(files===null){
+  // Not prepared yet: prepare now, then ask for a second tap so the
+  // actual share runs inside that tap gesture.
+  if(btn){btn.disabled=true;btn.textContent=st[1]}
+  prefetchShareFiles(u).then(()=>done(st[2]),()=>done(st[3]));
+  return}
+ if(btn)btn.disabled=true;
+ // Backup: some apps drop the caption when several photos are shared,
+ // so keep the description on the clipboard for pasting. Fire-and-forget:
+ // awaiting anything here would expire the tap gesture.
+ try{navigator.clipboard.writeText(txt).catch(()=>{})}catch(e){}
+ const counts=[...new Set([files.length,10,5,1])]
+  .filter(c=>c>=1&&c<=files.length);
+ const attempts=[];
+ for(const c of counts)attempts.push({title:title,text:txt,files:files.slice(0,c)});
+ for(const c of counts)attempts.push({files:files.slice(0,c)});
+ attempts.push({title:title,text:unitText(u,true),url:link});
+ const tryNext=i=>{
+  if(i>=attempts.length){done(st[3]);return}
+  const a=attempts[i];
+  if(navigator.canShare&&!navigator.canShare(a)){tryNext(i+1);return}
+  navigator.share(a).then(()=>done(st[0]),e=>{
+   if(e&&e.name==='AbortError')done(st[0]);else tryNext(i+1)})};
+ tryNext(0)}
 function vApply(){const img=$('vimg');
  img.style.transform='translate('+V.tx+'px,'+V.ty+'px) scale('+V.scale+')';
  $('vcounter').textContent=(V.idx+1)+' / '+V.u.n;
