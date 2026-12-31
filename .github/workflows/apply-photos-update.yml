@@ -31,9 +31,9 @@ jobs:
           d=json.load(open('units.json')); units=d['units']
           assert d['updated']=='2027-01-01', d['updated']
           assert len(units)==14, len(units)
+          slugs={u['photos'] for u in units}
           assert 'arabia302' not in slugs
           assert not os.path.isdir('photos/arabia302')
-          slugs={u['photos'] for u in units}
           for gone in ['alia-1bhk-106','alia-1bhk-305','alia-1bhk-405','alia-1bhk-406','alia-penthouse-1231','mir204','rawda2-1bhk-1226']:
               assert gone not in slugs, gone
           assert 'alia-1bhk-403' in slugs and 'corniche-1bhk-m08-1231' in slugs and 'rashidiya3-1bhk-ameera303-1231' in slugs
