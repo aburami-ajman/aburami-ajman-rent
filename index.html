@@ -75,14 +75,14 @@ header small{display:block;color:#5b6b7a;font-size:12px}
 #show{background:#1e3a5f;color:#fff;border:0;border-radius:14px;padding:14px 44px;font-size:19px;font-weight:800;margin-top:20px}
 .hidden{display:none!important}
 .sharebtn{background:#25d366;color:#fff;border:0;border-radius:12px;padding:10px 22px;font-size:16px;font-weight:800;margin-top:8px}
-#viewer{position:fixed;inset:0;z-index:50;background:#000;display:flex;flex-direction:column}
+#viewer{position:fixed;inset:0;z-index:50;background:#eef3ee;display:flex;flex-direction:column}
 #viewer.hidden{display:none!important}
-#vtop{display:flex;align-items:center;gap:10px;padding:10px 12px;color:#fff;background:rgba(0,0,0,.85)}
-#vcounter{font-size:17px;font-weight:700;direction:ltr}
+#vtop{display:flex;align-items:center;gap:10px;padding:10px 12px;color:#fff;background:#16365c}
+#vcounter{font-size:17px;font-weight:800;direction:ltr;background:rgba(255,255,255,.16);border-radius:999px;padding:8px 14px;min-width:74px;text-align:center}
 #vclose{margin-inline-start:auto;background:#fff;color:#000;border:0;border-radius:12px;width:48px;height:48px;font-size:24px;font-weight:800}
 #vshare{background:#25d366;color:#fff;border:0;border-radius:12px;padding:12px 18px;font-size:16px;font-weight:800}
-#vstage{flex:1;position:relative;overflow:hidden;touch-action:none}
-#vimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none;will-change:transform}
+#vstage{flex:1;position:relative;overflow:hidden;touch-action:none;background:#eef3ee}
+#vimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none;will-change:transform;opacity:1;transition:opacity .3s ease}#vimg.loading{opacity:.45}
 .vnav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;background:rgba(255,255,255,.85);color:#000;border:0;border-radius:50%;width:52px;height:52px;font-size:32px;font-weight:800;line-height:1}
 #vprev{left:10px}#vnext{right:10px}
 
@@ -147,16 +147,19 @@ html{scroll-behavior:smooth}
 body{-webkit-tap-highlight-color:transparent}
 button{transition:transform .16s ease,opacity .16s ease,background-color .16s ease,box-shadow .16s ease}
 button:active:not(:disabled){transform:scale(.98)}
-.share-spinner{display:inline-block;width:20px;height:20px;flex:0 0 20px;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:share-spin .75s linear infinite;vertical-align:-4px}
-.share-loading{display:inline-flex!important;align-items:center;justify-content:center;gap:9px;cursor:wait!important}
-@keyframes share-spin{to{transform:rotate(360deg)}}
+.share-loading{position:relative;overflow:hidden;cursor:wait!important}
+.share-progress-line{position:absolute;left:0;bottom:0;height:5px;width:8%;border-radius:0 999px 999px 0;background:linear-gradient(90deg,#fff,#f6d365,#fff);background-size:200% 100%;animation:share-progress-shimmer 1s linear infinite;transition:width .25s ease}
+@keyframes share-progress-shimmer{to{background-position:-200% 0}}
+#vprogress{position:absolute;top:0;left:0;height:5px;width:45%;z-index:5;background:linear-gradient(90deg,#16a34a,#f6d365,#16a34a);background-size:200% 100%;animation:vprogress-slide 1.1s ease-in-out infinite;transition:opacity .25s ease}
+#vprogress.done{opacity:0}
+@keyframes vprogress-slide{0%{transform:translateX(-110%)}100%{transform:translateX(240%)}}
 @keyframes card-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 @keyframes page-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @keyframes image-in{from{opacity:.25}to{opacity:1}}
 @keyframes viewer-in{from{opacity:0}to{opacity:1}}
-.card{content-visibility:auto;contain-intrinsic-size:auto 520px;animation:card-in .35s cubic-bezier(.22,.61,.36,1) both}
+.card{animation:card-in .35s cubic-bezier(.22,.61,.36,1) both}
 .gal{scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
-.gal img{animation:image-in .45s ease both}
+.gal img{animation:image-in .45s ease both;transition:opacity .3s ease}.gal img:not(.loaded),.summary img:not(.loaded){opacity:.55}
 #viewer{animation:viewer-in .28s ease both}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.gal img,#viewer{animation:none}button{transition:none}}
 
@@ -353,7 +356,7 @@ header{background:rgba(255,255,255,.98)}
 
 <div id="viewer" class="hidden" role="dialog" aria-modal="true">
  <div id="vtop"><span id="vcounter"></span><button id="vshare"></button><button id="vclose" aria-label="Close">✕</button></div>
- <div id="vstage"><img id="vimg" alt=""><button class="vnav" id="vprev">‹</button><button class="vnav" id="vnext">›</button></div>
+ <div id="vstage"><div id="vprogress" class="done"></div><img id="vimg" alt="" loading="eager" decoding="async" fetchpriority="high"><button class="vnav" id="vprev">‹</button><button class="vnav" id="vnext">›</button></div>
 </div>
 
 <script>
@@ -520,7 +523,8 @@ fetch('units.json').then(r=>r.json()).then(d=>{U=d.units;UPD=d.updated;
  $('upd').textContent=T[L].upd+': '+UPD;
  if(DEEP)openDeep(DEEP,true);
  else if(screen==='type')showType();else if(screen==='area')showArea();
- else if(screen==='list')showList();});
+ else if(screen==='list')showList();
+ requestAnimationFrame(()=>preloadAllPhotos(U))});
 function areaKey(u){return u.areaEn.replace(/\s*\d+$/,'')}
 function isFatima(u){return areaKey(u)==='Al Alia'}
 function dubaiToday(){try{return new Intl.DateTimeFormat('en-CA',
@@ -646,14 +650,14 @@ function showUnit(u){screen='unit';currentUnit=u.photos;
   el.querySelector('.details').hidden=false;
   el.querySelector('.summary').setAttribute('aria-expanded','true');
   box.append(el)}
- if(el)el.querySelectorAll('.gal img[data-src]').forEach(im=>{im.src=im.dataset.src;im.removeAttribute('data-src')});window.scrollTo(0,0);prefetchShareFiles(u)}
+ if(el)el.querySelectorAll('.gal img[data-src]').forEach((im,i)=>{im.loading='eager';im.fetchPriority=i===0?'high':'auto';im.src=im.dataset.src;im.removeAttribute('data-src');markLoaded(im)});window.scrollTo(0,0);prioritizeUnit(u)}
 function render(){const t=T[L],box=$('cards');box.innerHTML='';
  const list=U.filter(u=>(selT==='all'||u.type===selT)&&(selA==='all'||areaKey(u)===selA));
  if(!list.length){box.innerHTML='<p style="text-align:center;padding:30px">'+t.none+'</p>';return}
  list.forEach((u,idx)=>{const st=state(u);const d=document.createElement('div');d.style.animationDelay=Math.min(idx*30,180)+'ms';
   d.className='card '+(st==='later'?'soon':st==='tomorrow'?'tomorrow':st==='today'?'today':'avail');
   d.dataset.unit=u.photos;
-  let imgs='';for(let i=1;i<=u.n;i++)imgs+='<img loading="lazy" decoding="async" fetchpriority="low" data-src="photos/'+u.photos+'/'+String(i).padStart(2,'0')+'.webp" alt="">';const noPhoto='<div class="nophoto">'+(NO_PHOTO_TXT[L]||NO_PHOTO_TXT.ar)+'</div>';
+  let imgs='';for(let i=1;i<=u.n;i++)imgs+='<img loading="eager" decoding="async" fetchpriority="'+(i===1?'high':'low')+'" data-src="photos/'+u.photos+'/'+String(i).padStart(2,'0')+'.webp" alt="">';const noPhoto='<div class="nophoto">'+(NO_PHOTO_TXT[L]||NO_PHOTO_TXT.ar)+'</div>';
   const date=u.date?u.date.split('-').reverse().join('/'):'';
   const fat=isFatima(u),o=OPENING[L]||OPENING.ar;
   const badge=(fat?'<span class="badge gold-book">'+o.book+'</span> '
@@ -666,7 +670,7 @@ function render(){const t=T[L],box=$('cards');box.innerHTML='';
   const price=(u.price-1).toLocaleString('en')+' '+t.month;
   const hint=(DETAIL_TXT[L]||DETAIL_TXT.ar)[0];
   d.innerHTML='<button type="button" class="summary" aria-expanded="false">'
-   +(u.n?'<img loading="'+(idx<2?'eager':'lazy')+'" decoding="async" '+(idx<2?'fetchpriority="high"':'fetchpriority="low"')+' src="photos/'+u.photos+'/01.webp" alt="">':noPhoto)
+   +(u.n?'<img loading="eager" decoding="async" '+(idx<2?'fetchpriority="high"':'fetchpriority="low"')+' src="photos/'+u.photos+'/01.webp" alt="">':noPhoto)
    +'<span class="summary-body" style="display:block">'+badge
    +'<span class="summary-title" style="display:block">'+title+'</span>'
    +'<span class="price" style="display:block">'+price+'</span>'
@@ -697,11 +701,13 @@ function render(){const t=T[L],box=$('cards');box.innerHTML='';
    if(Date.now()-downT>600)return;
    openViewer(u,cur)});
   }
+  d.querySelectorAll('img').forEach(markLoaded);
   d.querySelector('.summary').addEventListener('click',()=>openUnit(u));
-  d.querySelector('.summary').addEventListener('pointerdown',()=>prefetchShareFiles(u),{passive:true});
-  const sb=d.querySelector('.sharebtn');if(sb){sb.addEventListener('pointerdown',()=>prefetchShareFiles(u),{passive:true});
+  d.querySelector('.summary').addEventListener('pointerdown',()=>prioritizeUnit(u),{passive:true});
+  d.querySelector('.summary').addEventListener('pointerenter',()=>prioritizeUnit(u),{passive:true});
+  const sb=d.querySelector('.sharebtn');if(sb){sb.addEventListener('pointerdown',()=>prioritizeUnit(u),{passive:true});
    sb.addEventListener('click',e=>{e.stopPropagation();shareUnit(u,e.currentTarget)})}
-  box.append(d)})}
+  box.append(d)});preloadAllPhotos(list)}
 
 // ---- full-screen photo viewer + share (no phone number) ----
 let V=null;
@@ -728,7 +734,7 @@ async function toJpegFile(blob,name){
 function prefetchShareFiles(u){
  if(!u.n)return Promise.resolve([]);
  let e=shareCache.get(u.photos);if(e)return e.promise;
- e={files:null,promise:null};
+ e={files:null,promise:null,progress:0};
  e.promise=(async()=>{const files=[];
   for(let i=0;i<u.n;i+=4){
    const settled=await Promise.allSettled(
@@ -736,17 +742,63 @@ function prefetchShareFiles(u){
      const r=await fetch(photoSrc(u,i+k));if(!r.ok)throw new Error('photo');
      return toJpegFile(await r.blob(),
       'apartment-'+String(i+k+1).padStart(2,'0'))}));
-   for(const s of settled)if(s.status==='fulfilled')files.push(s.value)}
+   for(const s of settled)if(s.status==='fulfilled')files.push(s.value);e.progress=Math.min(1,(i+4)/u.n)}
   if(!files.length)throw new Error('photo');
   e.files=files;return files})();
  e.promise.catch(()=>shareCache.delete(u.photos));
  shareCache.set(u.photos,e);
- while(shareCache.size>4){const k=shareCache.keys().next().value;
+ while(shareCache.size>20){const k=shareCache.keys().next().value;
   if(k===u.photos)break;shareCache.delete(k)}
  return e.promise}
 function readyShareFiles(u){
  if(!u.n)return[];
  const e=shareCache.get(u.photos);return e&&e.files?e.files:null}
+
+/* Preload ALL photos + prepare ALL share files in a smooth background
+   queue: covers first, then filtered/current units, then the rest.
+   Max 4 image loads at once, started on idle after first paint, so
+   scrolling stays smooth and opening a unit never shows black. */
+const photoPreload={queue:[],queued:new Set(),loaded:new Set(),active:0,scheduled:false};
+function markLoaded(im){if(!im)return;const done=()=>im.classList.add('loaded');
+ if(im.complete&&im.naturalWidth)done();else{im.addEventListener('load',done,{once:true});im.addEventListener('error',done,{once:true})}}
+function queuePhoto(src,front){if(!src||photoPreload.loaded.has(src))return;
+ const at=photoPreload.queue.indexOf(src);
+ if(at>=0){if(!front)return;photoPreload.queue.splice(at,1)}
+ photoPreload.queued.add(src);
+ if(front)photoPreload.queue.unshift(src);else photoPreload.queue.push(src)}
+function schedulePhotoPump(){if(photoPreload.scheduled)return;photoPreload.scheduled=true;
+ const run=()=>{photoPreload.scheduled=false;pumpPhotoPreload()};
+ if('requestIdleCallback' in window)requestIdleCallback(run,{timeout:800});
+ else setTimeout(run,50)}
+function pumpPhotoPreload(){while(photoPreload.active<4&&photoPreload.queue.length){
+  const src=photoPreload.queue.shift();photoPreload.active++;
+  const im=new Image();im.decoding='async';try{im.fetchPriority='low'}catch(e){}
+  let finished=false;const done=()=>{if(finished)return;finished=true;
+   photoPreload.active--;photoPreload.queued.delete(src);photoPreload.loaded.add(src);
+   schedulePhotoPump()};
+  im.onload=()=>{if(im.decode)im.decode().then(done,done);else done()};
+  im.onerror=done;im.src=src}}
+function preloadUnitPhotos(u,front){if(!u||!u.n)return;
+ const srcs=Array.from({length:u.n},(_,i)=>photoSrc(u,i));
+ if(front)srcs.reverse().forEach(src=>queuePhoto(src,true));
+ else srcs.forEach(src=>queuePhoto(src,false));
+ schedulePhotoPump()}
+let sharePrepQueue=[],sharePrepRunning=false;
+function scheduleSharePrepAll(priority){const seen=new Set(sharePrepQueue.map(u=>u.photos));
+ [...(priority||[]),...U].forEach(u=>{if(u.n&&!seen.has(u.photos)&&!readyShareFiles(u)){sharePrepQueue.push(u);seen.add(u.photos)}});
+ if(sharePrepRunning)return;sharePrepRunning=true;
+ const step=()=>{const u=sharePrepQueue.shift();
+  if(!u){sharePrepRunning=false;return}
+  prefetchShareFiles(u).catch(()=>{}).finally(()=>{
+   if('requestIdleCallback' in window)requestIdleCallback(step,{timeout:1200});
+   else setTimeout(step,120)})};
+ if('requestIdleCallback' in window)requestIdleCallback(step,{timeout:1200});
+ else setTimeout(step,120)}
+function preloadAllPhotos(priority){U.forEach(u=>{if(u.n)queuePhoto(photoSrc(u,0),false)});
+ (priority||[]).forEach(u=>preloadUnitPhotos(u,false));
+ U.forEach(u=>preloadUnitPhotos(u,false));
+ schedulePhotoPump();scheduleSharePrepAll(priority)}
+function prioritizeUnit(u){preloadUnitPhotos(u,true);prefetchShareFiles(u)}
 function unitText(u,withLink){const t=T[L];
  const date=u.date?u.date.split('-').reverse().join('/'):'';
  const o=OPENING[L]||OPENING.ar,fat=isFatima(u);
@@ -765,18 +817,17 @@ function unitText(u,withLink){const t=T[L];
  if(withLink)lines.push(unitLink(u));
  return lines.join('\n')}
 const shareLevel=new Map();
-function setShareLoading(btn,label){if(!btn)return;btn.disabled=true;btn.classList.add('share-loading');btn.setAttribute('aria-busy','true');btn.innerHTML='<span class="share-spinner" aria-hidden="true"></span><span>'+label+'</span>'}
-function shareUnit(u,btn){if(!u.n)return;const t=T[L],st=SHARE_TXT[L]||SHARE_TXT.ar;
+function setShareLoading(btn,label,u){if(!btn)return;btn.disabled=true;btn.classList.add('share-loading');btn.setAttribute('aria-busy','true');btn.innerHTML='<span>'+label+'</span><span class="share-progress-line" aria-hidden="true"></span>';const line=btn.querySelector('.share-progress-line');const upd=()=>{const e=u?shareCache.get(u.photos):null;const pct=e&&e.files?100:Math.max(8,Math.round(((e&&e.progress)||0)*100));if(line)line.style.width=pct+'%'};upd();clearInterval(btn._progressTimer);btn._progressTimer=setInterval(upd,120)}
+function clearShareLoading(btn){if(!btn)return;clearInterval(btn._progressTimer);btn.disabled=false;btn.classList.remove('share-loading');btn.removeAttribute('aria-busy')}
+function shareUnit(u,btn,fromPrep){if(!u.n)return;const t=T[L],st=SHARE_TXT[L]||SHARE_TXT.ar;
  const title=t.types[u.type]+' - '+t.ajman+' - '+areaDisp(u);
  const txt=unitText(u,false),link=unitLink(u);
- const done=label=>{if(btn){btn.disabled=false;btn.classList.remove('share-loading');btn.removeAttribute('aria-busy');btn.textContent=label}};
- if(!navigator.share){
-  window.open('https://wa.me/?text='+encodeURIComponent(unitText(u,true)),'_blank');
-  return}
+ const done=label=>{if(btn){clearShareLoading(btn);btn.textContent=label}};
+ if(!navigator.share){done(st[3]);return}
  const files=readyShareFiles(u);
  if(files===null){
-  setShareLoading(btn,st[1])
-  prefetchShareFiles(u).then(()=>done(st[2]),()=>done(st[3]));
+  setShareLoading(btn,st[1],u);prioritizeUnit(u);
+  prefetchShareFiles(u).then(()=>{if(fromPrep)done(st[2]);else shareUnit(u,btn,true)},()=>done(st[3]));
   return}
  /* ONE share() call per tap. The old code copied to the clipboard first
     and, when share() rejected (too many/large files on some phones),
@@ -786,18 +837,14 @@ function shareUnit(u,btn){if(!u.n)return;const t=T[L],st=SHARE_TXT[L]||SHARE_TXT
     remembers the next smaller attempt for the next tap. */
  const counts=[...new Set([files.length,10,5,1])]
   .filter(c=>c>=1&&c<=files.length);
- const attempts=[];
+ const attempts=[];/* photos + description together, never alone */
  for(const c of counts)attempts.push({text:txt,files:files.slice(0,c)});
- for(const c of counts)attempts.push({files:files.slice(0,c)});
- attempts.push({title:title,text:unitText(u,true),url:link});
  let i=Math.min(shareLevel.get(u.photos)||0,attempts.length-1);
  while(i<attempts.length-1&&navigator.canShare&&!navigator.canShare(attempts[i]))i++;
  shareLevel.set(u.photos,i);
- setShareLoading(btn,st[1]);
+ setShareLoading(btn,st[1],u);
  let p;
  try{p=navigator.share(attempts[i])}catch(e){p=Promise.reject(e)}
- /* Clipboard backup AFTER share() is called, never before it. */
- try{navigator.clipboard.writeText(txt).catch(()=>{})}catch(e){}
  p.then(()=>done(st[0]),e=>{
   if(e&&e.name==='AbortError')done(st[0]);
   else{shareLevel.set(u.photos,Math.min(i+1,attempts.length-1));done(st[3])}})}
@@ -805,14 +852,23 @@ function vApply(){const img=$('vimg');
  img.style.transform='translate('+V.tx+'px,'+V.ty+'px) scale('+V.scale+')';
  $('vcounter').textContent=(V.idx+1)+' / '+V.u.n;
  const vs=$('vshare');if(!vs.classList.contains('share-loading'))vs.textContent=(SHARE_TXT[L]||SHARE_TXT.ar)[0]}
-function vShow(){V.scale=1;V.tx=0;V.ty=0;$('vimg').src=photoSrc(V.u,V.idx);vApply();
- // preload neighbours for smooth swipe
- [V.idx-1,V.idx+1].forEach(i=>{const im=new Image();
-  im.src=photoSrc(V.u,((i%V.u.n)+V.u.n)%V.u.n)})}
+function vShow(){V.scale=1;V.tx=0;V.ty=0;vApply();
+ const img=$('vimg'),bar=$('vprogress'),src=photoSrc(V.u,V.idx);
+ const ready=photoPreload.loaded.has(src)||(img.src&&img.src.endsWith(src)&&img.complete&&img.naturalWidth);
+ img.classList.toggle('loading',!ready);bar.classList.toggle('done',!!ready);
+ img.onload=()=>{img.classList.remove('loading');bar.classList.add('done')};
+ img.onerror=()=>{img.classList.remove('loading');bar.classList.add('done')};
+ if(!img.src||!img.src.endsWith(src))img.src=src;
+ if(img.complete&&img.naturalWidth){img.classList.remove('loading');bar.classList.add('done')}
+ preloadUnitPhotos(V.u,true)}
 function vGo(d){V.idx=((V.idx+d)%V.u.n+V.u.n)%V.u.n;vShow()}
 function openViewer(u,idx){V={u:u,idx:idx,scale:1,tx:0,ty:0};
+ /* counter + share label + already-loaded cover BEFORE unhiding */
+ $('vcounter').textContent=(idx+1)+' / '+u.n;
+ $('vshare').textContent=(SHARE_TXT[L]||SHARE_TXT.ar)[0];
+ $('vimg').src=photoSrc(u,idx);
  $('viewer').classList.remove('hidden');document.body.style.overflow='hidden';
- history.pushState({s:'viewer'},'');sharePrefetchToken++;prefetchShareFiles(u);vShow()}
+ history.pushState({s:'viewer'},'');prioritizeUnit(u);vShow()}
 function closeViewer(fromPop){if(!V)return;V=null;
  $('viewer').classList.add('hidden');document.body.style.overflow='';
  if(!fromPop)history.back()}
