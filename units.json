@@ -286,8 +286,8 @@
    "type": "1bhk",
    "price": 4500,
    "deposit": 700,
-   "date": "2026-12-30",
-   "avail": "later"
+   "date": null,
+   "avail": "now"
   },
   {
    "areaAr": "الصناعية",
