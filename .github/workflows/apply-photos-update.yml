@@ -53,7 +53,9 @@ jobs:
           assert 'Math.floor((u.price/2+200)/100)*100' in h and '2,200' not in h and '2 200' not in h, '15-day floor/no-example'
           assert 'نصف الإيجار' not in h and 'half the monthly rent' not in h and '+ 200)' not in h, '15-day formula text must be removed'
           assert 'sharePdf' not in h and '- PDF' not in h, 'rejected PDF share present'
-          print('verified Dorra now + Fatima G2 only 7499, no 6999')
+          assert 'scheduleSharePrefetch(list)' in h and 'readyShareFiles' in h and 'جاهز - اضغط للإرسال' in h, 'share prefetch fix missing'
+          assert 'await prefetchShareFiles(u)' not in h.split('function shareUnit')[1].split('function vApply')[0], 'share must not await after tap'
+          print('verified Dorra now + Fatima G2 only 7499, no 6999, share prefetch fix')
           PY
 
       - name: Commit and push
@@ -66,5 +68,5 @@ jobs:
             echo "No changes to commit"
             exit 0
           fi
-          git commit -m "Apply update 2026-12-31: Fatima G2 penthouse photos 22 + 15-day price only"
+          git commit -m "Apply update 2026-12-31: fix share photos/description (prefetch before tap)"
           git push
