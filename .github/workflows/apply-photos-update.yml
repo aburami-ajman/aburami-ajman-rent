@@ -25,6 +25,7 @@ jobs:
           test -f photos-update.zip
           unzip -o photos-update.zip
           rm -f photos-update.zip
+          rm -rf photos/corniche-1bhk-m08-1231
           python3 - <<'PY'
           import json, os, hashlib
           d=json.load(open('units.json')); units=d['units']
