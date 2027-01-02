@@ -814,7 +814,7 @@ function unitText(u,withLink){const t=T[L];
    :state(u)==='later'?t.later+' - '+t.from+' '+date
    :state(u)==='tomorrow'?t.tomorrowAvail+' - '+t.from+' '+date
    :(state(u)==='today'?t.todayAvail:t.avail),
-  t.permit+' '+u.permit+' (09/11/2027)'];
+  u.permit?t.permit+' '+u.permit+' (09/11/2027)':''];
  if(u.illus)lines.push(t.illus);
  if(withLink)lines.push(unitLink(u));
  return lines.join('\n')}
