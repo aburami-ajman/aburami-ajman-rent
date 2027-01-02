@@ -538,6 +538,7 @@ function dayDiff(date){const a=Date.parse(dubaiToday()+'T00:00:00Z'),
 function state(u){if(u.date){const d=dayDiff(u.date);
   if(d!==null)return d<=0?'today':d===1?'tomorrow':'later'}
  return u.avail||'now'}
+function fatState(u,t,o,date){const st=state(u);return st==='tomorrow'?t.tomorrowAvail+' - '+t.from+' '+date:st==='later'?t.later+' - '+t.from+' '+date:st==='today'?t.todayAvail:o.receive} /* fatima-date-fix */
 function count(t,a){const m=U.filter(u=>(t==='all'||u.type===t)&&(a==='all'||areaKey(u)===a));
  return{now:m.filter(u=>state(u)==='now').length,
   today:m.filter(u=>state(u)==='today').length,
@@ -661,7 +662,9 @@ function render(){const t=T[L],box=$('cards');box.innerHTML='';
   const date=u.date?u.date.split('-').reverse().join('/'):'';
   const fat=isFatima(u),o=OPENING[L]||OPENING.ar;
   const badge=(fat?'<span class="badge gold-book">'+o.book+'</span> '
-      +(u.date&&dayDiff(u.date)>=0?'<span class="date-gold">'+o.receive+'</span> ':'')
+      +(st==='tomorrow'?'<span class="badge">'+t.tomorrowAvail+'</span> <span class="date-purple">'+t.from+' '+date+'</span> '
+       :st==='later'?'<span class="badge">'+t.later+'</span> <span class="date-red">'+t.from+' '+date+'</span> '
+       :'<span class="date-gold">'+fatState(u,t,o,date)+'</span> ')
      :st==='later'?'<span class="badge">'+t.later+'</span> <span class="date-red">'+t.from+' '+date+'</span> '
      :st==='tomorrow'?'<span class="badge">'+t.tomorrowAvail+'</span> <span class="date-purple">'+t.from+' '+date+'</span> '
             :'<span class="badge">'+(st==='today'?t.todayAvail:t.avail)+'</span> ')
@@ -807,7 +810,7 @@ function unitText(u,withLink){const t=T[L];
    +(u.balcony?' - '+t.balc:''),
   (u.price-1).toLocaleString('en')+' '+t.month,t.incl,
   t.dep+': '+u.deposit,t.terms,fifteen(u),
-  fat?o.book+' - '+o.receive
+  fat?o.book+' - '+fatState(u,t,o,date)
    :state(u)==='later'?t.later+' - '+t.from+' '+date
    :state(u)==='tomorrow'?t.tomorrowAvail+' - '+t.from+' '+date
    :(state(u)==='today'?t.todayAvail:t.avail),
