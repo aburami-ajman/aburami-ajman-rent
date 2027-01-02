@@ -110,24 +110,6 @@
    "avail": "now"
   },
   {
-   "areaAr": "الروضة 3",
-   "areaEn": "Al Rawda 3",
-   "balcony": false,
-   "bath": 1,
-   "family": true,
-   "illus": false,
-   "lmAr": "شارع السلام - جانب ايفري دي مول",
-   "lmEn": "Al Salam Street - next to Every Day Mall",
-   "n": 12,
-   "permit": "AJRE 2545",
-   "photos": "rawda3-studio-1230",
-   "type": "studio",
-   "price": 3000,
-   "deposit": 500,
-   "date": null,
-   "avail": "now"
-  },
-  {
    "areaAr": "النعيمية 1",
    "areaEn": "Al Nuaimiya 1",
    "balcony": true,
@@ -234,24 +216,6 @@
    "deposit": 500,
    "date": null,
    "avail": "now"
-  },
-  {
-   "areaAr": "العالية",
-   "areaEn": "Al Alia",
-   "balcony": true,
-   "bath": 2,
-   "family": true,
-   "illus": false,
-   "lmAr": "خلف تايجر داون تاون - على شارع الشيخ محمد بن زايد",
-   "lmEn": "behind Tiger Downtown - on Sheikh Mohammed bin Zayed Road",
-   "permit": "AJRE 2553",
-   "type": "1bhk",
-   "price": 4200,
-   "deposit": 700,
-   "avail": "now",
-   "n": 11,
-   "photos": "alia-1bhk-505",
-   "date": null
   },
   {
    "areaAr": "العالية",
